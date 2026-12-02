@@ -44,6 +44,7 @@ import uniffi.matrix_sdk.BackupDownloadStrategy
 import uniffi.matrix_sdk.FfiConverterTypeBackupDownloadStrategy
 import uniffi.matrix_sdk.FfiConverterTypeOAuthAuthorizationData
 import uniffi.matrix_sdk.FfiConverterTypePaginationStatus
+import uniffi.matrix_sdk.FfiConverterTypeRoomKeyImportError
 import uniffi.matrix_sdk.FfiConverterTypeRoomMemberRole
 import uniffi.matrix_sdk.FfiConverterTypeRoomPowerLevelChanges
 import uniffi.matrix_sdk.FfiConverterTypeSearchBackfillStrategy
@@ -53,6 +54,7 @@ import uniffi.matrix_sdk.FfiConverterTypeVirtualElementCallWidgetConfig
 import uniffi.matrix_sdk.FfiConverterTypeVirtualElementCallWidgetProperties
 import uniffi.matrix_sdk.OAuthAuthorizationData
 import uniffi.matrix_sdk.PaginationStatus
+import uniffi.matrix_sdk.RoomKeyImportException
 import uniffi.matrix_sdk.RoomMemberRole
 import uniffi.matrix_sdk.RoomPowerLevelChanges
 import uniffi.matrix_sdk.SearchBackfillStrategy
@@ -121,6 +123,7 @@ import uniffi.ruma_events.StateEventType
 import uniffi.matrix_sdk.RustBuffer as RustBufferBackupDownloadStrategy
 import uniffi.matrix_sdk.RustBuffer as RustBufferOAuthAuthorizationData
 import uniffi.matrix_sdk.RustBuffer as RustBufferPaginationStatus
+import uniffi.matrix_sdk.RustBuffer as RustBufferRoomKeyImportError
 import uniffi.matrix_sdk.RustBuffer as RustBufferRoomMemberRole
 import uniffi.matrix_sdk.RustBuffer as RustBufferRoomPowerLevelChanges
 import uniffi.matrix_sdk.RustBuffer as RustBufferSearchBackfillStrategy
@@ -869,6 +872,9 @@ internal interface UniffiCallbackInterfaceQrLoginProgressListenerMethod0 : com.s
 internal interface UniffiCallbackInterfaceCallDeclineListenerMethod0 : com.sun.jna.Callback {
     fun callback(`uniffiHandle`: Long,`declinerUserId`: RustBuffer.ByValue,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,)
 }
+internal interface UniffiCallbackInterfaceEffectiveRetentionListenerMethod0 : com.sun.jna.Callback {
+    fun callback(`uniffiHandle`: Long,`retention`: RustBuffer.ByValue,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,)
+}
 internal interface UniffiCallbackInterfaceIdentityStatusChangeListenerMethod0 : com.sun.jna.Callback {
     fun callback(`uniffiHandle`: Long,`identityStatusChange`: RustBuffer.ByValue,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,)
 }
@@ -955,6 +961,9 @@ internal interface UniffiCallbackInterfaceSyncServiceStateObserverMethod0 : com.
 }
 internal interface UniffiCallbackInterfaceSyncListenerV2Method0 : com.sun.jna.Callback {
     fun callback(`uniffiHandle`: Long,`response`: RustBuffer.ByValue,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,)
+}
+internal interface UniffiCallbackInterfaceFullyReadEventIdListenerMethod0 : com.sun.jna.Callback {
+    fun callback(`uniffiHandle`: Long,`eventId`: RustBuffer.ByValue,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,)
 }
 internal interface UniffiCallbackInterfacePaginationStatusListenerMethod0 : com.sun.jna.Callback {
     fun callback(`uniffiHandle`: Long,`status`: RustBufferPaginationStatus.ByValue,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,)
@@ -1541,6 +1550,25 @@ internal open class UniffiVTableCallbackInterfaceCallDeclineListener(
 
 }
 @Structure.FieldOrder("uniffiFree", "uniffiClone", "call")
+internal open class UniffiVTableCallbackInterfaceEffectiveRetentionListener(
+    @JvmField internal var `uniffiFree`: UniffiCallbackInterfaceFree? = null,
+    @JvmField internal var `uniffiClone`: UniffiCallbackInterfaceClone? = null,
+    @JvmField internal var `call`: UniffiCallbackInterfaceEffectiveRetentionListenerMethod0? = null,
+) : Structure() {
+    class UniffiByValue(
+        `uniffiFree`: UniffiCallbackInterfaceFree? = null,
+        `uniffiClone`: UniffiCallbackInterfaceClone? = null,
+        `call`: UniffiCallbackInterfaceEffectiveRetentionListenerMethod0? = null,
+    ): UniffiVTableCallbackInterfaceEffectiveRetentionListener(`uniffiFree`,`uniffiClone`,`call`,), Structure.ByValue
+
+   internal fun uniffiSetValue(other: UniffiVTableCallbackInterfaceEffectiveRetentionListener) {
+        `uniffiFree` = other.`uniffiFree`
+        `uniffiClone` = other.`uniffiClone`
+        `call` = other.`call`
+    }
+
+}
+@Structure.FieldOrder("uniffiFree", "uniffiClone", "call")
 internal open class UniffiVTableCallbackInterfaceIdentityStatusChangeListener(
     @JvmField internal var `uniffiFree`: UniffiCallbackInterfaceFree? = null,
     @JvmField internal var `uniffiClone`: UniffiCallbackInterfaceClone? = null,
@@ -1996,6 +2024,25 @@ internal open class UniffiVTableCallbackInterfaceSyncListenerV2(
 
 }
 @Structure.FieldOrder("uniffiFree", "uniffiClone", "onUpdate")
+internal open class UniffiVTableCallbackInterfaceFullyReadEventIdListener(
+    @JvmField internal var `uniffiFree`: UniffiCallbackInterfaceFree? = null,
+    @JvmField internal var `uniffiClone`: UniffiCallbackInterfaceClone? = null,
+    @JvmField internal var `onUpdate`: UniffiCallbackInterfaceFullyReadEventIdListenerMethod0? = null,
+) : Structure() {
+    class UniffiByValue(
+        `uniffiFree`: UniffiCallbackInterfaceFree? = null,
+        `uniffiClone`: UniffiCallbackInterfaceClone? = null,
+        `onUpdate`: UniffiCallbackInterfaceFullyReadEventIdListenerMethod0? = null,
+    ): UniffiVTableCallbackInterfaceFullyReadEventIdListener(`uniffiFree`,`uniffiClone`,`onUpdate`,), Structure.ByValue
+
+   internal fun uniffiSetValue(other: UniffiVTableCallbackInterfaceFullyReadEventIdListener) {
+        `uniffiFree` = other.`uniffiFree`
+        `uniffiClone` = other.`uniffiClone`
+        `onUpdate` = other.`onUpdate`
+    }
+
+}
+@Structure.FieldOrder("uniffiFree", "uniffiClone", "onUpdate")
 internal open class UniffiVTableCallbackInterfacePaginationStatusListener(
     @JvmField internal var `uniffiFree`: UniffiCallbackInterfaceFree? = null,
     @JvmField internal var `uniffiClone`: UniffiCallbackInterfaceClone? = null,
@@ -2173,6 +2220,8 @@ internal object IntegrityCheckingUniffiLib {
         uniffiCheckContractApiVersion(this)
         uniffiCheckApiChecksums(this)
     }
+
+    internal fun ensureInitialized() = Unit
     external fun uniffi_matrix_sdk_ffi_checksum_func_sdk_git_sha(
     ): Int
     external fun uniffi_matrix_sdk_ffi_checksum_func_gen_transaction_id(
@@ -2189,6 +2238,8 @@ internal object IntegrityCheckingUniffiLib {
     ): Int
     external fun uniffi_matrix_sdk_ffi_checksum_func_log_event(
     ): Int
+    external fun uniffi_matrix_sdk_ffi_checksum_func_matrix_room_alias_permalink(
+    ): Int
     external fun uniffi_matrix_sdk_ffi_checksum_func_matrix_to_room_alias_permalink(
     ): Int
     external fun uniffi_matrix_sdk_ffi_checksum_func_is_room_alias_format_valid(
@@ -2196,6 +2247,8 @@ internal object IntegrityCheckingUniffiLib {
     external fun uniffi_matrix_sdk_ffi_checksum_func_room_alias_name_from_room_display_name(
     ): Int
     external fun uniffi_matrix_sdk_ffi_checksum_func_matrix_to_user_permalink(
+    ): Int
+    external fun uniffi_matrix_sdk_ffi_checksum_func_matrix_user_permalink(
     ): Int
     external fun uniffi_matrix_sdk_ffi_checksum_func_suggested_power_level_for_role(
     ): Int
@@ -2293,6 +2346,14 @@ internal object IntegrityCheckingUniffiLib {
     ): Int
     external fun uniffi_matrix_sdk_ffi_checksum_method_client_fetch_media_preview_config(
     ): Int
+    external fun uniffi_matrix_sdk_ffi_checksum_method_client_fetch_presence(
+    ): Int
+    external fun uniffi_matrix_sdk_ffi_checksum_method_client_fetch_retention_configuration(
+    ): Int
+    external fun uniffi_matrix_sdk_ffi_checksum_method_client_get_cached_media_content(
+    ): Int
+    external fun uniffi_matrix_sdk_ffi_checksum_method_client_get_cached_media_thumbnail(
+    ): Int
     external fun uniffi_matrix_sdk_ffi_checksum_method_client_get_dm_room(
     ): Int
     external fun uniffi_matrix_sdk_ffi_checksum_method_client_get_dm_rooms(
@@ -2327,8 +2388,6 @@ internal object IntegrityCheckingUniffiLib {
     ): Int
     external fun uniffi_matrix_sdk_ffi_checksum_method_client_get_store_sizes(
     ): Int
-    external fun uniffi_matrix_sdk_ffi_checksum_method_client_get_url(
-    ): Int
     external fun uniffi_matrix_sdk_ffi_checksum_method_client_get_url_preview(
     ): Int
     external fun uniffi_matrix_sdk_ffi_checksum_method_client_has_encrypted_rooms(
@@ -2338,6 +2397,8 @@ internal object IntegrityCheckingUniffiLib {
     external fun uniffi_matrix_sdk_ffi_checksum_method_client_homeserver_capabilities(
     ): Int
     external fun uniffi_matrix_sdk_ffi_checksum_method_client_homeserver_login_details(
+    ): Int
+    external fun uniffi_matrix_sdk_ffi_checksum_method_client_http_client(
     ): Int
     external fun uniffi_matrix_sdk_ffi_checksum_method_client_ignore_user(
     ): Int
@@ -2350,6 +2411,8 @@ internal object IntegrityCheckingUniffiLib {
     external fun uniffi_matrix_sdk_ffi_checksum_method_client_is_profiles_sliding_sync_extension_supported(
     ): Int
     external fun uniffi_matrix_sdk_ffi_checksum_method_client_is_report_room_api_supported(
+    ): Int
+    external fun uniffi_matrix_sdk_ffi_checksum_method_client_is_report_user_api_supported(
     ): Int
     external fun uniffi_matrix_sdk_ffi_checksum_method_client_is_room_alias_available(
     ): Int
@@ -2395,6 +2458,8 @@ internal object IntegrityCheckingUniffiLib {
     ): Int
     external fun uniffi_matrix_sdk_ffi_checksum_method_client_remove_avatar(
     ): Int
+    external fun uniffi_matrix_sdk_ffi_checksum_method_client_report_user(
+    ): Int
     external fun uniffi_matrix_sdk_ffi_checksum_method_client_request_openid_token(
     ): Int
     external fun uniffi_matrix_sdk_ffi_checksum_method_client_reset_supported_versions(
@@ -2408,6 +2473,8 @@ internal object IntegrityCheckingUniffiLib {
     external fun uniffi_matrix_sdk_ffi_checksum_method_client_restore_session_with(
     ): Int
     external fun uniffi_matrix_sdk_ffi_checksum_method_client_resume(
+    ): Int
+    external fun uniffi_matrix_sdk_ffi_checksum_method_client_retention_configuration(
     ): Int
     external fun uniffi_matrix_sdk_ffi_checksum_method_client_room_alias_exists(
     ): Int
@@ -2541,8 +2608,6 @@ internal object IntegrityCheckingUniffiLib {
     ): Int
     external fun uniffi_matrix_sdk_ffi_checksum_method_rawx509verifier_verify(
     ): Int
-    external fun uniffi_matrix_sdk_ffi_checksum_method_clientbuilder_add_root_certificates(
-    ): Int
     external fun uniffi_matrix_sdk_ffi_checksum_method_clientbuilder_auto_enable_backups(
     ): Int
     external fun uniffi_matrix_sdk_ffi_checksum_method_clientbuilder_auto_enable_cross_signing(
@@ -2557,10 +2622,6 @@ internal object IntegrityCheckingUniffiLib {
     ): Int
     external fun uniffi_matrix_sdk_ffi_checksum_method_clientbuilder_disable_automatic_token_refresh(
     ): Int
-    external fun uniffi_matrix_sdk_ffi_checksum_method_clientbuilder_disable_built_in_root_certificates(
-    ): Int
-    external fun uniffi_matrix_sdk_ffi_checksum_method_clientbuilder_disable_ssl_verification(
-    ): Int
     external fun uniffi_matrix_sdk_ffi_checksum_method_clientbuilder_disable_well_known_lookup(
     ): Int
     external fun uniffi_matrix_sdk_ffi_checksum_method_clientbuilder_dm_room_definition(
@@ -2571,9 +2632,9 @@ internal object IntegrityCheckingUniffiLib {
     ): Int
     external fun uniffi_matrix_sdk_ffi_checksum_method_clientbuilder_homeserver_url(
     ): Int
-    external fun uniffi_matrix_sdk_ffi_checksum_method_clientbuilder_in_memory_store(
+    external fun uniffi_matrix_sdk_ffi_checksum_method_clientbuilder_http_settings(
     ): Int
-    external fun uniffi_matrix_sdk_ffi_checksum_method_clientbuilder_proxy(
+    external fun uniffi_matrix_sdk_ffi_checksum_method_clientbuilder_in_memory_store(
     ): Int
     external fun uniffi_matrix_sdk_ffi_checksum_method_clientbuilder_request_config(
     ): Int
@@ -2596,8 +2657,6 @@ internal object IntegrityCheckingUniffiLib {
     external fun uniffi_matrix_sdk_ffi_checksum_method_clientbuilder_system_is_memory_constrained(
     ): Int
     external fun uniffi_matrix_sdk_ffi_checksum_method_clientbuilder_threads_enabled(
-    ): Int
-    external fun uniffi_matrix_sdk_ffi_checksum_method_clientbuilder_user_agent(
     ): Int
     external fun uniffi_matrix_sdk_ffi_checksum_method_clientbuilder_with_raw_x509_signer(
     ): Int
@@ -2629,7 +2688,11 @@ internal object IntegrityCheckingUniffiLib {
     ): Int
     external fun uniffi_matrix_sdk_ffi_checksum_method_encryption_enable_recovery(
     ): Int
+    external fun uniffi_matrix_sdk_ffi_checksum_method_encryption_export_room_keys(
+    ): Int
     external fun uniffi_matrix_sdk_ffi_checksum_method_encryption_has_devices_to_verify_against(
+    ): Int
+    external fun uniffi_matrix_sdk_ffi_checksum_method_encryption_import_room_keys(
     ): Int
     external fun uniffi_matrix_sdk_ffi_checksum_method_encryption_import_secrets_bundle(
     ): Int
@@ -2698,6 +2761,8 @@ internal object IntegrityCheckingUniffiLib {
     external fun uniffi_matrix_sdk_ffi_checksum_method_timelineevent_thread_root_event_id(
     ): Int
     external fun uniffi_matrix_sdk_ffi_checksum_method_timelineevent_timestamp(
+    ): Int
+    external fun uniffi_matrix_sdk_ffi_checksum_method_httpclient_get_url(
     ): Int
     external fun uniffi_matrix_sdk_ffi_checksum_method_livelocationsobserver_subscribe(
     ): Int
@@ -2897,6 +2962,10 @@ internal object IntegrityCheckingUniffiLib {
     ): Int
     external fun uniffi_matrix_sdk_ffi_checksum_method_room_mark_as_read(
     ): Int
+    external fun uniffi_matrix_sdk_ffi_checksum_method_room_matrix_event_permalink(
+    ): Int
+    external fun uniffi_matrix_sdk_ffi_checksum_method_room_matrix_permalink(
+    ): Int
     external fun uniffi_matrix_sdk_ffi_checksum_method_room_matrix_to_event_permalink(
     ): Int
     external fun uniffi_matrix_sdk_ffi_checksum_method_room_matrix_to_permalink(
@@ -2973,6 +3042,8 @@ internal object IntegrityCheckingUniffiLib {
     ): Int
     external fun uniffi_matrix_sdk_ffi_checksum_method_room_subscribe_to_call_decline_events(
     ): Int
+    external fun uniffi_matrix_sdk_ffi_checksum_method_room_subscribe_to_effective_retention(
+    ): Int
     external fun uniffi_matrix_sdk_ffi_checksum_method_room_subscribe_to_identity_status_changes(
     ): Int
     external fun uniffi_matrix_sdk_ffi_checksum_method_room_subscribe_to_knock_requests(
@@ -3020,6 +3091,10 @@ internal object IntegrityCheckingUniffiLib {
     external fun uniffi_matrix_sdk_ffi_checksum_method_room_send_delayed_state_event(
     ): Int
     external fun uniffi_matrix_sdk_ffi_checksum_method_room_send_sticky_delayed_event(
+    ): Int
+    external fun uniffi_matrix_sdk_ffi_checksum_method_room_available_image_packs(
+    ): Int
+    external fun uniffi_matrix_sdk_ffi_checksum_method_room_room_image_packs(
     ): Int
     external fun uniffi_matrix_sdk_ffi_checksum_method_room_subscribe_to_message_like_events(
     ): Int
@@ -3295,6 +3370,8 @@ internal object IntegrityCheckingUniffiLib {
     ): Int
     external fun uniffi_matrix_sdk_ffi_checksum_method_timeline_fetch_members(
     ): Int
+    external fun uniffi_matrix_sdk_ffi_checksum_method_timeline_fully_read_event_id(
+    ): Int
     external fun uniffi_matrix_sdk_ffi_checksum_method_timeline_get_event_timeline_item_by_event_id(
     ): Int
     external fun uniffi_matrix_sdk_ffi_checksum_method_timeline_latest_event_id(
@@ -3333,6 +3410,8 @@ internal object IntegrityCheckingUniffiLib {
     ): Int
     external fun uniffi_matrix_sdk_ffi_checksum_method_timeline_send_reply(
     ): Int
+    external fun uniffi_matrix_sdk_ffi_checksum_method_timeline_send_sticker(
+    ): Int
     external fun uniffi_matrix_sdk_ffi_checksum_method_timeline_send_video(
     ): Int
     external fun uniffi_matrix_sdk_ffi_checksum_method_timeline_send_voice_message(
@@ -3340,6 +3419,8 @@ internal object IntegrityCheckingUniffiLib {
     external fun uniffi_matrix_sdk_ffi_checksum_method_timeline_send_with_extra_content(
     ): Int
     external fun uniffi_matrix_sdk_ffi_checksum_method_timeline_subscribe_to_back_pagination_status(
+    ): Int
+    external fun uniffi_matrix_sdk_ffi_checksum_method_timeline_subscribe_to_fully_read_event_id(
     ): Int
     external fun uniffi_matrix_sdk_ffi_checksum_method_timeline_toggle_reaction(
     ): Int
@@ -3398,6 +3479,10 @@ internal object IntegrityCheckingUniffiLib {
     external fun uniffi_matrix_sdk_ffi_checksum_constructor_secretsbundlewithuserid_from_database(
     ): Int
     external fun uniffi_matrix_sdk_ffi_checksum_constructor_secretsbundlewithuserid_from_str(
+    ): Int
+    external fun uniffi_matrix_sdk_ffi_checksum_constructor_httpcertificate_from_bytes(
+    ): Int
+    external fun uniffi_matrix_sdk_ffi_checksum_constructor_httpclient_from_settings(
     ): Int
     external fun uniffi_matrix_sdk_ffi_checksum_constructor_passwordstrengthestimator_new(
     ): Int
@@ -3481,6 +3566,8 @@ internal object IntegrityCheckingUniffiLib {
     ): Int
     external fun uniffi_matrix_sdk_ffi_checksum_method_calldeclinelistener_call(
     ): Int
+    external fun uniffi_matrix_sdk_ffi_checksum_method_effectiveretentionlistener_call(
+    ): Int
     external fun uniffi_matrix_sdk_ffi_checksum_method_identitystatuschangelistener_call(
     ): Int
     external fun uniffi_matrix_sdk_ffi_checksum_method_knockrequestslistener_call(
@@ -3539,6 +3626,8 @@ internal object IntegrityCheckingUniffiLib {
     ): Int
     external fun uniffi_matrix_sdk_ffi_checksum_method_synclistenerv2_on_update(
     ): Int
+    external fun uniffi_matrix_sdk_ffi_checksum_method_fullyreadeventidlistener_on_update(
+    ): Int
     external fun uniffi_matrix_sdk_ffi_checksum_method_paginationstatuslistener_on_update(
     ): Int
     external fun uniffi_matrix_sdk_ffi_checksum_method_timelinelistener_on_update(
@@ -3578,7 +3667,9 @@ internal object UniffiLib {
         uniffiCallbackInterfaceClientSessionDelegate.register(this)
         uniffiCallbackInterfaceDehydratedDeviceEventListener.register(this)
         uniffiCallbackInterfaceDuplicateKeyUploadErrorListener.register(this)
+        uniffiCallbackInterfaceEffectiveRetentionListener.register(this)
         uniffiCallbackInterfaceEnableRecoveryProgressListener.register(this)
+        uniffiCallbackInterfaceFullyReadEventIdListener.register(this)
         uniffiCallbackInterfaceGeneratedQrLoginProgressListener.register(this)
         uniffiCallbackInterfaceGrantGeneratedQrLoginProgressListener.register(this)
         uniffiCallbackInterfaceGrantQrLoginProgressListener.register(this)
@@ -3637,6 +3728,8 @@ internal object UniffiLib {
         uniffi.ruma_events.uniffiEnsureInitialized()
         
     }
+
+    internal fun ensureInitialized() = Unit
     external fun uniffi_matrix_sdk_ffi_fn_clone_roommessageeventcontentwithoutrelation(`handle`: Long,uniffi_out_err: UniffiRustCallStatus, 
     ): Long
     external fun uniffi_matrix_sdk_ffi_fn_free_roommessageeventcontentwithoutrelation(`handle`: Long,uniffi_out_err: UniffiRustCallStatus, 
@@ -3719,6 +3812,14 @@ internal object UniffiLib {
     ): Long
     external fun uniffi_matrix_sdk_ffi_fn_method_client_fetch_media_preview_config(`ptr`: Long,
     ): Long
+    external fun uniffi_matrix_sdk_ffi_fn_method_client_fetch_presence(`ptr`: Long,`userId`: RustBuffer.ByValue,
+    ): Long
+    external fun uniffi_matrix_sdk_ffi_fn_method_client_fetch_retention_configuration(`ptr`: Long,
+    ): Long
+    external fun uniffi_matrix_sdk_ffi_fn_method_client_get_cached_media_content(`ptr`: Long,`mediaSource`: Long,
+    ): Long
+    external fun uniffi_matrix_sdk_ffi_fn_method_client_get_cached_media_thumbnail(`ptr`: Long,`mediaSource`: Long,`width`: Long,`height`: Long,`animated`: Byte,
+    ): Long
     external fun uniffi_matrix_sdk_ffi_fn_method_client_get_dm_room(`ptr`: Long,`userId`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
     ): RustBuffer.ByValue
     external fun uniffi_matrix_sdk_ffi_fn_method_client_get_dm_rooms(`ptr`: Long,`userId`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
@@ -3735,7 +3836,7 @@ internal object UniffiLib {
     ): Long
     external fun uniffi_matrix_sdk_ffi_fn_method_client_get_media_preview_display_policy(`ptr`: Long,
     ): Long
-    external fun uniffi_matrix_sdk_ffi_fn_method_client_get_media_thumbnail(`ptr`: Long,`mediaSource`: Long,`width`: Long,`height`: Long,
+    external fun uniffi_matrix_sdk_ffi_fn_method_client_get_media_thumbnail(`ptr`: Long,`mediaSource`: Long,`width`: Long,`height`: Long,`animated`: Byte,
     ): Long
     external fun uniffi_matrix_sdk_ffi_fn_method_client_get_notification_settings(`ptr`: Long,
     ): Long
@@ -3753,8 +3854,6 @@ internal object UniffiLib {
     ): Long
     external fun uniffi_matrix_sdk_ffi_fn_method_client_get_store_sizes(`ptr`: Long,
     ): Long
-    external fun uniffi_matrix_sdk_ffi_fn_method_client_get_url(`ptr`: Long,`url`: RustBuffer.ByValue,
-    ): Long
     external fun uniffi_matrix_sdk_ffi_fn_method_client_get_url_preview(`ptr`: Long,`url`: RustBuffer.ByValue,`ts`: RustBuffer.ByValue,
     ): Long
     external fun uniffi_matrix_sdk_ffi_fn_method_client_has_encrypted_rooms(`ptr`: Long,`timeout`: RustBuffer.ByValue,
@@ -3764,6 +3863,8 @@ internal object UniffiLib {
     external fun uniffi_matrix_sdk_ffi_fn_method_client_homeserver_capabilities(`ptr`: Long,uniffi_out_err: UniffiRustCallStatus, 
     ): Long
     external fun uniffi_matrix_sdk_ffi_fn_method_client_homeserver_login_details(`ptr`: Long,
+    ): Long
+    external fun uniffi_matrix_sdk_ffi_fn_method_client_http_client(`ptr`: Long,uniffi_out_err: UniffiRustCallStatus, 
     ): Long
     external fun uniffi_matrix_sdk_ffi_fn_method_client_ignore_user(`ptr`: Long,`userId`: RustBuffer.ByValue,
     ): Long
@@ -3776,6 +3877,8 @@ internal object UniffiLib {
     external fun uniffi_matrix_sdk_ffi_fn_method_client_is_profiles_sliding_sync_extension_supported(`ptr`: Long,
     ): Long
     external fun uniffi_matrix_sdk_ffi_fn_method_client_is_report_room_api_supported(`ptr`: Long,
+    ): Long
+    external fun uniffi_matrix_sdk_ffi_fn_method_client_is_report_user_api_supported(`ptr`: Long,
     ): Long
     external fun uniffi_matrix_sdk_ffi_fn_method_client_is_room_alias_available(`ptr`: Long,`alias`: RustBuffer.ByValue,
     ): Long
@@ -3821,6 +3924,8 @@ internal object UniffiLib {
     ): Long
     external fun uniffi_matrix_sdk_ffi_fn_method_client_remove_avatar(`ptr`: Long,
     ): Long
+    external fun uniffi_matrix_sdk_ffi_fn_method_client_report_user(`ptr`: Long,`userId`: RustBuffer.ByValue,`reason`: RustBuffer.ByValue,
+    ): Long
     external fun uniffi_matrix_sdk_ffi_fn_method_client_request_openid_token(`ptr`: Long,
     ): Long
     external fun uniffi_matrix_sdk_ffi_fn_method_client_reset_supported_versions(`ptr`: Long,
@@ -3834,6 +3939,8 @@ internal object UniffiLib {
     external fun uniffi_matrix_sdk_ffi_fn_method_client_restore_session_with(`ptr`: Long,`session`: RustBuffer.ByValue,`roomLoadSettings`: RustBuffer.ByValue,
     ): Long
     external fun uniffi_matrix_sdk_ffi_fn_method_client_resume(`ptr`: Long,
+    ): Long
+    external fun uniffi_matrix_sdk_ffi_fn_method_client_retention_configuration(`ptr`: Long,
     ): Long
     external fun uniffi_matrix_sdk_ffi_fn_method_client_room_alias_exists(`ptr`: Long,`roomAlias`: RustBuffer.ByValue,
     ): Long
@@ -3993,8 +4100,6 @@ internal object UniffiLib {
     ): Unit
     external fun uniffi_matrix_sdk_ffi_fn_constructor_clientbuilder_new(uniffi_out_err: UniffiRustCallStatus, 
     ): Long
-    external fun uniffi_matrix_sdk_ffi_fn_method_clientbuilder_add_root_certificates(`ptr`: Long,`certificates`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
-    ): Long
     external fun uniffi_matrix_sdk_ffi_fn_method_clientbuilder_auto_enable_backups(`ptr`: Long,`autoEnableBackups`: Byte,uniffi_out_err: UniffiRustCallStatus, 
     ): Long
     external fun uniffi_matrix_sdk_ffi_fn_method_clientbuilder_auto_enable_cross_signing(`ptr`: Long,`autoEnableCrossSigning`: Byte,uniffi_out_err: UniffiRustCallStatus, 
@@ -4009,10 +4114,6 @@ internal object UniffiLib {
     ): Long
     external fun uniffi_matrix_sdk_ffi_fn_method_clientbuilder_disable_automatic_token_refresh(`ptr`: Long,uniffi_out_err: UniffiRustCallStatus, 
     ): Long
-    external fun uniffi_matrix_sdk_ffi_fn_method_clientbuilder_disable_built_in_root_certificates(`ptr`: Long,uniffi_out_err: UniffiRustCallStatus, 
-    ): Long
-    external fun uniffi_matrix_sdk_ffi_fn_method_clientbuilder_disable_ssl_verification(`ptr`: Long,uniffi_out_err: UniffiRustCallStatus, 
-    ): Long
     external fun uniffi_matrix_sdk_ffi_fn_method_clientbuilder_disable_well_known_lookup(`ptr`: Long,`disableWellKnownLookup`: Byte,uniffi_out_err: UniffiRustCallStatus, 
     ): Long
     external fun uniffi_matrix_sdk_ffi_fn_method_clientbuilder_dm_room_definition(`ptr`: Long,`dmRoomDefinition`: RustBufferDmRoomDefinition.ByValue,uniffi_out_err: UniffiRustCallStatus, 
@@ -4023,9 +4124,9 @@ internal object UniffiLib {
     ): Long
     external fun uniffi_matrix_sdk_ffi_fn_method_clientbuilder_homeserver_url(`ptr`: Long,`url`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
     ): Long
-    external fun uniffi_matrix_sdk_ffi_fn_method_clientbuilder_in_memory_store(`ptr`: Long,uniffi_out_err: UniffiRustCallStatus, 
+    external fun uniffi_matrix_sdk_ffi_fn_method_clientbuilder_http_settings(`ptr`: Long,`settings`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
     ): Long
-    external fun uniffi_matrix_sdk_ffi_fn_method_clientbuilder_proxy(`ptr`: Long,`url`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
+    external fun uniffi_matrix_sdk_ffi_fn_method_clientbuilder_in_memory_store(`ptr`: Long,uniffi_out_err: UniffiRustCallStatus, 
     ): Long
     external fun uniffi_matrix_sdk_ffi_fn_method_clientbuilder_request_config(`ptr`: Long,`config`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
     ): Long
@@ -4048,8 +4149,6 @@ internal object UniffiLib {
     external fun uniffi_matrix_sdk_ffi_fn_method_clientbuilder_system_is_memory_constrained(`ptr`: Long,uniffi_out_err: UniffiRustCallStatus, 
     ): Long
     external fun uniffi_matrix_sdk_ffi_fn_method_clientbuilder_threads_enabled(`ptr`: Long,`enabled`: Byte,`threadSubscriptions`: Byte,uniffi_out_err: UniffiRustCallStatus, 
-    ): Long
-    external fun uniffi_matrix_sdk_ffi_fn_method_clientbuilder_user_agent(`ptr`: Long,`userAgent`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
     ): Long
     external fun uniffi_matrix_sdk_ffi_fn_method_clientbuilder_with_raw_x509_signer(`ptr`: Long,`x509Sign`: Long,uniffi_out_err: UniffiRustCallStatus, 
     ): Long
@@ -4091,7 +4190,11 @@ internal object UniffiLib {
     ): Long
     external fun uniffi_matrix_sdk_ffi_fn_method_encryption_enable_recovery(`ptr`: Long,`waitForBackupsToUpload`: Byte,`key`: RustBuffer.ByValue,`progressListener`: Long,
     ): Long
+    external fun uniffi_matrix_sdk_ffi_fn_method_encryption_export_room_keys(`ptr`: Long,`path`: RustBuffer.ByValue,`passphrase`: RustBuffer.ByValue,
+    ): Long
     external fun uniffi_matrix_sdk_ffi_fn_method_encryption_has_devices_to_verify_against(`ptr`: Long,
+    ): Long
+    external fun uniffi_matrix_sdk_ffi_fn_method_encryption_import_room_keys(`ptr`: Long,`path`: RustBuffer.ByValue,`passphrase`: RustBuffer.ByValue,
     ): Long
     external fun uniffi_matrix_sdk_ffi_fn_method_encryption_import_secrets_bundle(`ptr`: Long,`secretsBundle`: Long,
     ): Long
@@ -4188,6 +4291,20 @@ internal object UniffiLib {
     external fun uniffi_matrix_sdk_ffi_fn_method_timelineevent_thread_root_event_id(`ptr`: Long,uniffi_out_err: UniffiRustCallStatus, 
     ): RustBuffer.ByValue
     external fun uniffi_matrix_sdk_ffi_fn_method_timelineevent_timestamp(`ptr`: Long,uniffi_out_err: UniffiRustCallStatus, 
+    ): Long
+    external fun uniffi_matrix_sdk_ffi_fn_clone_httpcertificate(`handle`: Long,uniffi_out_err: UniffiRustCallStatus, 
+    ): Long
+    external fun uniffi_matrix_sdk_ffi_fn_free_httpcertificate(`handle`: Long,uniffi_out_err: UniffiRustCallStatus, 
+    ): Unit
+    external fun uniffi_matrix_sdk_ffi_fn_constructor_httpcertificate_from_bytes(`bytes`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
+    ): Long
+    external fun uniffi_matrix_sdk_ffi_fn_clone_httpclient(`handle`: Long,uniffi_out_err: UniffiRustCallStatus, 
+    ): Long
+    external fun uniffi_matrix_sdk_ffi_fn_free_httpclient(`handle`: Long,uniffi_out_err: UniffiRustCallStatus, 
+    ): Unit
+    external fun uniffi_matrix_sdk_ffi_fn_constructor_httpclient_from_settings(`httpSettings`: RustBuffer.ByValue,`requestConfig`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
+    ): Long
+    external fun uniffi_matrix_sdk_ffi_fn_method_httpclient_get_url(`ptr`: Long,`url`: RustBuffer.ByValue,
     ): Long
     external fun uniffi_matrix_sdk_ffi_fn_clone_livelocationsobserver(`handle`: Long,uniffi_out_err: UniffiRustCallStatus, 
     ): Long
@@ -4457,6 +4574,10 @@ internal object UniffiLib {
     ): Long
     external fun uniffi_matrix_sdk_ffi_fn_method_room_mark_as_read(`ptr`: Long,`receiptType`: RustBuffer.ByValue,
     ): Long
+    external fun uniffi_matrix_sdk_ffi_fn_method_room_matrix_event_permalink(`ptr`: Long,`eventId`: RustBuffer.ByValue,
+    ): Long
+    external fun uniffi_matrix_sdk_ffi_fn_method_room_matrix_permalink(`ptr`: Long,`join`: Byte,
+    ): Long
     external fun uniffi_matrix_sdk_ffi_fn_method_room_matrix_to_event_permalink(`ptr`: Long,`eventId`: RustBuffer.ByValue,
     ): Long
     external fun uniffi_matrix_sdk_ffi_fn_method_room_matrix_to_permalink(`ptr`: Long,
@@ -4533,6 +4654,8 @@ internal object UniffiLib {
     ): Long
     external fun uniffi_matrix_sdk_ffi_fn_method_room_subscribe_to_call_decline_events(`ptr`: Long,`rtcNotificationEventId`: RustBuffer.ByValue,`listener`: Long,uniffi_out_err: UniffiRustCallStatus, 
     ): Long
+    external fun uniffi_matrix_sdk_ffi_fn_method_room_subscribe_to_effective_retention(`ptr`: Long,`listener`: Long,uniffi_out_err: UniffiRustCallStatus, 
+    ): Long
     external fun uniffi_matrix_sdk_ffi_fn_method_room_subscribe_to_identity_status_changes(`ptr`: Long,`listener`: Long,
     ): Long
     external fun uniffi_matrix_sdk_ffi_fn_method_room_subscribe_to_knock_requests(`ptr`: Long,`listener`: Long,
@@ -4580,6 +4703,10 @@ internal object UniffiLib {
     external fun uniffi_matrix_sdk_ffi_fn_method_room_send_delayed_state_event(`ptr`: Long,`eventType`: RustBuffer.ByValue,`stateKey`: RustBuffer.ByValue,`content`: RustBuffer.ByValue,`delayMs`: Long,`requestConfigOverride`: RustBuffer.ByValue,
     ): Long
     external fun uniffi_matrix_sdk_ffi_fn_method_room_send_sticky_delayed_event(`ptr`: Long,`eventType`: RustBuffer.ByValue,`content`: RustBuffer.ByValue,`delayMs`: Long,`stickyDurationMs`: Long,`requestConfigOverride`: RustBuffer.ByValue,
+    ): Long
+    external fun uniffi_matrix_sdk_ffi_fn_method_room_available_image_packs(`ptr`: Long,`spaceService`: Long,
+    ): Long
+    external fun uniffi_matrix_sdk_ffi_fn_method_room_room_image_packs(`ptr`: Long,
     ): Long
     external fun uniffi_matrix_sdk_ffi_fn_method_room_subscribe_to_message_like_events(`ptr`: Long,`eventType`: RustBufferMessageLikeEventType.ByValue,`listener`: Long,uniffi_out_err: UniffiRustCallStatus, 
     ): Long
@@ -4957,6 +5084,8 @@ internal object UniffiLib {
     ): Long
     external fun uniffi_matrix_sdk_ffi_fn_method_timeline_fetch_members(`ptr`: Long,
     ): Long
+    external fun uniffi_matrix_sdk_ffi_fn_method_timeline_fully_read_event_id(`ptr`: Long,uniffi_out_err: UniffiRustCallStatus, 
+    ): RustBuffer.ByValue
     external fun uniffi_matrix_sdk_ffi_fn_method_timeline_get_event_timeline_item_by_event_id(`ptr`: Long,`eventId`: RustBuffer.ByValue,
     ): Long
     external fun uniffi_matrix_sdk_ffi_fn_method_timeline_latest_event_id(`ptr`: Long,
@@ -4995,6 +5124,8 @@ internal object UniffiLib {
     ): Long
     external fun uniffi_matrix_sdk_ffi_fn_method_timeline_send_reply(`ptr`: Long,`msg`: Long,`eventId`: RustBuffer.ByValue,
     ): Long
+    external fun uniffi_matrix_sdk_ffi_fn_method_timeline_send_sticker(`ptr`: Long,`body`: RustBuffer.ByValue,`url`: RustBuffer.ByValue,`info`: RustBuffer.ByValue,
+    ): Long
     external fun uniffi_matrix_sdk_ffi_fn_method_timeline_send_video(`ptr`: Long,`params`: RustBuffer.ByValue,`thumbnailSource`: RustBuffer.ByValue,`videoInfo`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
     ): Long
     external fun uniffi_matrix_sdk_ffi_fn_method_timeline_send_voice_message(`ptr`: Long,`params`: RustBuffer.ByValue,`audioInfo`: RustBuffer.ByValue,`waveform`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
@@ -5002,6 +5133,8 @@ internal object UniffiLib {
     external fun uniffi_matrix_sdk_ffi_fn_method_timeline_send_with_extra_content(`ptr`: Long,`msg`: Long,`extraContentJson`: RustBuffer.ByValue,
     ): Long
     external fun uniffi_matrix_sdk_ffi_fn_method_timeline_subscribe_to_back_pagination_status(`ptr`: Long,`listener`: Long,
+    ): Long
+    external fun uniffi_matrix_sdk_ffi_fn_method_timeline_subscribe_to_fully_read_event_id(`ptr`: Long,`listener`: Long,uniffi_out_err: UniffiRustCallStatus, 
     ): Long
     external fun uniffi_matrix_sdk_ffi_fn_method_timeline_toggle_reaction(`ptr`: Long,`itemId`: RustBuffer.ByValue,`key`: RustBuffer.ByValue,
     ): Long
@@ -5135,6 +5268,8 @@ internal object UniffiLib {
     ): Unit
     external fun uniffi_matrix_sdk_ffi_fn_init_callback_vtable_calldeclinelistener(`vtable`: UniffiVTableCallbackInterfaceCallDeclineListener,
     ): Unit
+    external fun uniffi_matrix_sdk_ffi_fn_init_callback_vtable_effectiveretentionlistener(`vtable`: UniffiVTableCallbackInterfaceEffectiveRetentionListener,
+    ): Unit
     external fun uniffi_matrix_sdk_ffi_fn_init_callback_vtable_identitystatuschangelistener(`vtable`: UniffiVTableCallbackInterfaceIdentityStatusChangeListener,
     ): Unit
     external fun uniffi_matrix_sdk_ffi_fn_init_callback_vtable_knockrequestslistener(`vtable`: UniffiVTableCallbackInterfaceKnockRequestsListener,
@@ -5181,6 +5316,8 @@ internal object UniffiLib {
     ): Unit
     external fun uniffi_matrix_sdk_ffi_fn_init_callback_vtable_synclistenerv2(`vtable`: UniffiVTableCallbackInterfaceSyncListenerV2,
     ): Unit
+    external fun uniffi_matrix_sdk_ffi_fn_init_callback_vtable_fullyreadeventidlistener(`vtable`: UniffiVTableCallbackInterfaceFullyReadEventIdListener,
+    ): Unit
     external fun uniffi_matrix_sdk_ffi_fn_init_callback_vtable_paginationstatuslistener(`vtable`: UniffiVTableCallbackInterfacePaginationStatusListener,
     ): Unit
     external fun uniffi_matrix_sdk_ffi_fn_init_callback_vtable_timelinelistener(`vtable`: UniffiVTableCallbackInterfaceTimelineListener,
@@ -5223,6 +5360,8 @@ internal object UniffiLib {
     ): Unit
     external fun uniffi_matrix_sdk_ffi_fn_func_log_event(`file`: RustBuffer.ByValue,`line`: RustBuffer.ByValue,`level`: RustBuffer.ByValue,`target`: RustBuffer.ByValue,`message`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
     ): Unit
+    external fun uniffi_matrix_sdk_ffi_fn_func_matrix_room_alias_permalink(`roomAlias`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
+    ): RustBuffer.ByValue
     external fun uniffi_matrix_sdk_ffi_fn_func_matrix_to_room_alias_permalink(`roomAlias`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
     ): RustBuffer.ByValue
     external fun uniffi_matrix_sdk_ffi_fn_func_is_room_alias_format_valid(`alias`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
@@ -5230,6 +5369,8 @@ internal object UniffiLib {
     external fun uniffi_matrix_sdk_ffi_fn_func_room_alias_name_from_room_display_name(`roomName`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
     ): RustBuffer.ByValue
     external fun uniffi_matrix_sdk_ffi_fn_func_matrix_to_user_permalink(`userId`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
+    ): RustBuffer.ByValue
+    external fun uniffi_matrix_sdk_ffi_fn_func_matrix_user_permalink(`userId`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
     ): RustBuffer.ByValue
     external fun uniffi_matrix_sdk_ffi_fn_func_suggested_power_level_for_role(`role`: RustBufferRoomMemberRole.ByValue,uniffi_out_err: UniffiRustCallStatus, 
     ): RustBuffer.ByValue
@@ -5404,6 +5545,9 @@ private fun uniffiCheckApiChecksums(lib: IntegrityCheckingUniffiLib) {
     if ((lib.uniffi_matrix_sdk_ffi_checksum_func_log_event() and 0xFFFF) != 12580) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
+    if ((lib.uniffi_matrix_sdk_ffi_checksum_func_matrix_room_alias_permalink() and 0xFFFF) != 17020) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
     if ((lib.uniffi_matrix_sdk_ffi_checksum_func_matrix_to_room_alias_permalink() and 0xFFFF) != 43825) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
@@ -5414,6 +5558,9 @@ private fun uniffiCheckApiChecksums(lib: IntegrityCheckingUniffiLib) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if ((lib.uniffi_matrix_sdk_ffi_checksum_func_matrix_to_user_permalink() and 0xFFFF) != 3430) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_matrix_sdk_ffi_checksum_func_matrix_user_permalink() and 0xFFFF) != 5996) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if ((lib.uniffi_matrix_sdk_ffi_checksum_func_suggested_power_level_for_role() and 0xFFFF) != 18936) {
@@ -5524,7 +5671,7 @@ private fun uniffiCheckApiChecksums(lib: IntegrityCheckingUniffiLib) {
     if ((lib.uniffi_matrix_sdk_ffi_checksum_method_client_create_room() and 0xFFFF) != 3492) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
-    if ((lib.uniffi_matrix_sdk_ffi_checksum_method_client_custom_login_with_jwt() and 0xFFFF) != 58183) {
+    if ((lib.uniffi_matrix_sdk_ffi_checksum_method_client_custom_login_with_jwt() and 0xFFFF) != 49997) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if ((lib.uniffi_matrix_sdk_ffi_checksum_method_client_deactivate_account() and 0xFFFF) != 65060) {
@@ -5536,10 +5683,10 @@ private fun uniffiCheckApiChecksums(lib: IntegrityCheckingUniffiLib) {
     if ((lib.uniffi_matrix_sdk_ffi_checksum_method_client_device_id() and 0xFFFF) != 2605) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
-    if ((lib.uniffi_matrix_sdk_ffi_checksum_method_client_disable_well_known_lookup() and 0xFFFF) != 38090) {
+    if ((lib.uniffi_matrix_sdk_ffi_checksum_method_client_disable_well_known_lookup() and 0xFFFF) != 60091) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
-    if ((lib.uniffi_matrix_sdk_ffi_checksum_method_client_discover_rtc_transports() and 0xFFFF) != 38965) {
+    if ((lib.uniffi_matrix_sdk_ffi_checksum_method_client_discover_rtc_transports() and 0xFFFF) != 10355) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if ((lib.uniffi_matrix_sdk_ffi_checksum_method_client_display_name() and 0xFFFF) != 13626) {
@@ -5558,6 +5705,18 @@ private fun uniffiCheckApiChecksums(lib: IntegrityCheckingUniffiLib) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if ((lib.uniffi_matrix_sdk_ffi_checksum_method_client_fetch_media_preview_config() and 0xFFFF) != 4594) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_matrix_sdk_ffi_checksum_method_client_fetch_presence() and 0xFFFF) != 42748) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_matrix_sdk_ffi_checksum_method_client_fetch_retention_configuration() and 0xFFFF) != 33686) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_matrix_sdk_ffi_checksum_method_client_get_cached_media_content() and 0xFFFF) != 14083) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_matrix_sdk_ffi_checksum_method_client_get_cached_media_thumbnail() and 0xFFFF) != 4797) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if ((lib.uniffi_matrix_sdk_ffi_checksum_method_client_get_dm_room() and 0xFFFF) != 35770) {
@@ -5584,7 +5743,7 @@ private fun uniffiCheckApiChecksums(lib: IntegrityCheckingUniffiLib) {
     if ((lib.uniffi_matrix_sdk_ffi_checksum_method_client_get_media_preview_display_policy() and 0xFFFF) != 54801) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
-    if ((lib.uniffi_matrix_sdk_ffi_checksum_method_client_get_media_thumbnail() and 0xFFFF) != 29416) {
+    if ((lib.uniffi_matrix_sdk_ffi_checksum_method_client_get_media_thumbnail() and 0xFFFF) != 39373) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if ((lib.uniffi_matrix_sdk_ffi_checksum_method_client_get_notification_settings() and 0xFFFF) != 23861) {
@@ -5611,9 +5770,6 @@ private fun uniffiCheckApiChecksums(lib: IntegrityCheckingUniffiLib) {
     if ((lib.uniffi_matrix_sdk_ffi_checksum_method_client_get_store_sizes() and 0xFFFF) != 7663) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
-    if ((lib.uniffi_matrix_sdk_ffi_checksum_method_client_get_url() and 0xFFFF) != 18890) {
-        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
-    }
     if ((lib.uniffi_matrix_sdk_ffi_checksum_method_client_get_url_preview() and 0xFFFF) != 44378) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
@@ -5629,13 +5785,16 @@ private fun uniffiCheckApiChecksums(lib: IntegrityCheckingUniffiLib) {
     if ((lib.uniffi_matrix_sdk_ffi_checksum_method_client_homeserver_login_details() and 0xFFFF) != 50528) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
+    if ((lib.uniffi_matrix_sdk_ffi_checksum_method_client_http_client() and 0xFFFF) != 55331) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
     if ((lib.uniffi_matrix_sdk_ffi_checksum_method_client_ignore_user() and 0xFFFF) != 35445) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if ((lib.uniffi_matrix_sdk_ffi_checksum_method_client_ignored_users() and 0xFFFF) != 60744) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
-    if ((lib.uniffi_matrix_sdk_ffi_checksum_method_client_is_livekit_rtc_supported() and 0xFFFF) != 60417) {
+    if ((lib.uniffi_matrix_sdk_ffi_checksum_method_client_is_livekit_rtc_supported() and 0xFFFF) != 40384) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if ((lib.uniffi_matrix_sdk_ffi_checksum_method_client_is_login_with_qr_code_supported() and 0xFFFF) != 48668) {
@@ -5645,6 +5804,9 @@ private fun uniffiCheckApiChecksums(lib: IntegrityCheckingUniffiLib) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if ((lib.uniffi_matrix_sdk_ffi_checksum_method_client_is_report_room_api_supported() and 0xFFFF) != 26132) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_matrix_sdk_ffi_checksum_method_client_is_report_user_api_supported() and 0xFFFF) != 28240) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if ((lib.uniffi_matrix_sdk_ffi_checksum_method_client_is_room_alias_available() and 0xFFFF) != 16005) {
@@ -5677,7 +5839,7 @@ private fun uniffiCheckApiChecksums(lib: IntegrityCheckingUniffiLib) {
     if ((lib.uniffi_matrix_sdk_ffi_checksum_method_client_logout() and 0xFFFF) != 12942) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
-    if ((lib.uniffi_matrix_sdk_ffi_checksum_method_client_mark_all_rooms_as_read() and 0xFFFF) != 2022) {
+    if ((lib.uniffi_matrix_sdk_ffi_checksum_method_client_mark_all_rooms_as_read() and 0xFFFF) != 58552) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if ((lib.uniffi_matrix_sdk_ffi_checksum_method_client_new_grant_login_with_qr_code_handler() and 0xFFFF) != 23786) {
@@ -5713,6 +5875,9 @@ private fun uniffiCheckApiChecksums(lib: IntegrityCheckingUniffiLib) {
     if ((lib.uniffi_matrix_sdk_ffi_checksum_method_client_remove_avatar() and 0xFFFF) != 31550) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
+    if ((lib.uniffi_matrix_sdk_ffi_checksum_method_client_report_user() and 0xFFFF) != 41669) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
     if ((lib.uniffi_matrix_sdk_ffi_checksum_method_client_request_openid_token() and 0xFFFF) != 65329) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
@@ -5732,6 +5897,9 @@ private fun uniffiCheckApiChecksums(lib: IntegrityCheckingUniffiLib) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if ((lib.uniffi_matrix_sdk_ffi_checksum_method_client_resume() and 0xFFFF) != 61108) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_matrix_sdk_ffi_checksum_method_client_retention_configuration() and 0xFFFF) != 44504) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if ((lib.uniffi_matrix_sdk_ffi_checksum_method_client_room_alias_exists() and 0xFFFF) != 35828) {
@@ -5875,7 +6043,7 @@ private fun uniffiCheckApiChecksums(lib: IntegrityCheckingUniffiLib) {
     if ((lib.uniffi_matrix_sdk_ffi_checksum_method_client_upload_media() and 0xFFFF) != 27840) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
-    if ((lib.uniffi_matrix_sdk_ffi_checksum_method_client_url_for_oauth() and 0xFFFF) != 57377) {
+    if ((lib.uniffi_matrix_sdk_ffi_checksum_method_client_url_for_oauth() and 0xFFFF) != 36282) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if ((lib.uniffi_matrix_sdk_ffi_checksum_method_client_user_id() and 0xFFFF) != 42220) {
@@ -5890,7 +6058,7 @@ private fun uniffiCheckApiChecksums(lib: IntegrityCheckingUniffiLib) {
     if ((lib.uniffi_matrix_sdk_ffi_checksum_method_client_get_recent_emojis() and 0xFFFF) != 3907) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
-    if ((lib.uniffi_matrix_sdk_ffi_checksum_method_client_search_service() and 0xFFFF) != 4417) {
+    if ((lib.uniffi_matrix_sdk_ffi_checksum_method_client_search_service() and 0xFFFF) != 53836) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if ((lib.uniffi_matrix_sdk_ffi_checksum_method_homeservercapabilities_can_change_avatar() and 0xFFFF) != 36643) {
@@ -5932,9 +6100,6 @@ private fun uniffiCheckApiChecksums(lib: IntegrityCheckingUniffiLib) {
     if ((lib.uniffi_matrix_sdk_ffi_checksum_method_rawx509verifier_verify() and 0xFFFF) != 41140) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
-    if ((lib.uniffi_matrix_sdk_ffi_checksum_method_clientbuilder_add_root_certificates() and 0xFFFF) != 41491) {
-        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
-    }
     if ((lib.uniffi_matrix_sdk_ffi_checksum_method_clientbuilder_auto_enable_backups() and 0xFFFF) != 3029) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
@@ -5956,12 +6121,6 @@ private fun uniffiCheckApiChecksums(lib: IntegrityCheckingUniffiLib) {
     if ((lib.uniffi_matrix_sdk_ffi_checksum_method_clientbuilder_disable_automatic_token_refresh() and 0xFFFF) != 24815) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
-    if ((lib.uniffi_matrix_sdk_ffi_checksum_method_clientbuilder_disable_built_in_root_certificates() and 0xFFFF) != 23450) {
-        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
-    }
-    if ((lib.uniffi_matrix_sdk_ffi_checksum_method_clientbuilder_disable_ssl_verification() and 0xFFFF) != 59151) {
-        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
-    }
     if ((lib.uniffi_matrix_sdk_ffi_checksum_method_clientbuilder_disable_well_known_lookup() and 0xFFFF) != 23377) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
@@ -5977,10 +6136,10 @@ private fun uniffiCheckApiChecksums(lib: IntegrityCheckingUniffiLib) {
     if ((lib.uniffi_matrix_sdk_ffi_checksum_method_clientbuilder_homeserver_url() and 0xFFFF) != 12248) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
-    if ((lib.uniffi_matrix_sdk_ffi_checksum_method_clientbuilder_in_memory_store() and 0xFFFF) != 16792) {
+    if ((lib.uniffi_matrix_sdk_ffi_checksum_method_clientbuilder_http_settings() and 0xFFFF) != 20257) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
-    if ((lib.uniffi_matrix_sdk_ffi_checksum_method_clientbuilder_proxy() and 0xFFFF) != 37144) {
+    if ((lib.uniffi_matrix_sdk_ffi_checksum_method_clientbuilder_in_memory_store() and 0xFFFF) != 16792) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if ((lib.uniffi_matrix_sdk_ffi_checksum_method_clientbuilder_request_config() and 0xFFFF) != 42730) {
@@ -5992,7 +6151,7 @@ private fun uniffiCheckApiChecksums(lib: IntegrityCheckingUniffiLib) {
     if ((lib.uniffi_matrix_sdk_ffi_checksum_method_clientbuilder_server_name() and 0xFFFF) != 50140) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
-    if ((lib.uniffi_matrix_sdk_ffi_checksum_method_clientbuilder_server_name_from_user_id() and 0xFFFF) != 2715) {
+    if ((lib.uniffi_matrix_sdk_ffi_checksum_method_clientbuilder_server_name_from_user_id() and 0xFFFF) != 13243) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if ((lib.uniffi_matrix_sdk_ffi_checksum_method_clientbuilder_server_name_or_homeserver_url() and 0xFFFF) != 27197) {
@@ -6014,9 +6173,6 @@ private fun uniffiCheckApiChecksums(lib: IntegrityCheckingUniffiLib) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if ((lib.uniffi_matrix_sdk_ffi_checksum_method_clientbuilder_threads_enabled() and 0xFFFF) != 10730) {
-        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
-    }
-    if ((lib.uniffi_matrix_sdk_ffi_checksum_method_clientbuilder_user_agent() and 0xFFFF) != 33630) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if ((lib.uniffi_matrix_sdk_ffi_checksum_method_clientbuilder_with_raw_x509_signer() and 0xFFFF) != 13804) {
@@ -6064,7 +6220,13 @@ private fun uniffiCheckApiChecksums(lib: IntegrityCheckingUniffiLib) {
     if ((lib.uniffi_matrix_sdk_ffi_checksum_method_encryption_enable_recovery() and 0xFFFF) != 48489) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
+    if ((lib.uniffi_matrix_sdk_ffi_checksum_method_encryption_export_room_keys() and 0xFFFF) != 16968) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
     if ((lib.uniffi_matrix_sdk_ffi_checksum_method_encryption_has_devices_to_verify_against() and 0xFFFF) != 40096) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_matrix_sdk_ffi_checksum_method_encryption_import_room_keys() and 0xFFFF) != 56192) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if ((lib.uniffi_matrix_sdk_ffi_checksum_method_encryption_import_secrets_bundle() and 0xFFFF) != 51946) {
@@ -6167,6 +6329,9 @@ private fun uniffiCheckApiChecksums(lib: IntegrityCheckingUniffiLib) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if ((lib.uniffi_matrix_sdk_ffi_checksum_method_timelineevent_timestamp() and 0xFFFF) != 4201) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_matrix_sdk_ffi_checksum_method_httpclient_get_url() and 0xFFFF) != 52748) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if ((lib.uniffi_matrix_sdk_ffi_checksum_method_livelocationsobserver_subscribe() and 0xFFFF) != 22247) {
@@ -6466,6 +6631,12 @@ private fun uniffiCheckApiChecksums(lib: IntegrityCheckingUniffiLib) {
     if ((lib.uniffi_matrix_sdk_ffi_checksum_method_room_mark_as_read() and 0xFFFF) != 21259) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
+    if ((lib.uniffi_matrix_sdk_ffi_checksum_method_room_matrix_event_permalink() and 0xFFFF) != 28569) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_matrix_sdk_ffi_checksum_method_room_matrix_permalink() and 0xFFFF) != 33810) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
     if ((lib.uniffi_matrix_sdk_ffi_checksum_method_room_matrix_to_event_permalink() and 0xFFFF) != 63905) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
@@ -6541,7 +6712,7 @@ private fun uniffiCheckApiChecksums(lib: IntegrityCheckingUniffiLib) {
     if ((lib.uniffi_matrix_sdk_ffi_checksum_method_room_send_raw() and 0xFFFF) != 31612) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
-    if ((lib.uniffi_matrix_sdk_ffi_checksum_method_room_send_single_receipt() and 0xFFFF) != 44071) {
+    if ((lib.uniffi_matrix_sdk_ffi_checksum_method_room_send_single_receipt() and 0xFFFF) != 58972) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if ((lib.uniffi_matrix_sdk_ffi_checksum_method_room_send_state_event_raw() and 0xFFFF) != 50352) {
@@ -6578,6 +6749,9 @@ private fun uniffiCheckApiChecksums(lib: IntegrityCheckingUniffiLib) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if ((lib.uniffi_matrix_sdk_ffi_checksum_method_room_subscribe_to_call_decline_events() and 0xFFFF) != 41573) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_matrix_sdk_ffi_checksum_method_room_subscribe_to_effective_retention() and 0xFFFF) != 1581) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if ((lib.uniffi_matrix_sdk_ffi_checksum_method_room_subscribe_to_identity_status_changes() and 0xFFFF) != 7209) {
@@ -6650,6 +6824,12 @@ private fun uniffiCheckApiChecksums(lib: IntegrityCheckingUniffiLib) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if ((lib.uniffi_matrix_sdk_ffi_checksum_method_room_send_sticky_delayed_event() and 0xFFFF) != 20506) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_matrix_sdk_ffi_checksum_method_room_available_image_packs() and 0xFFFF) != 23273) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_matrix_sdk_ffi_checksum_method_room_room_image_packs() and 0xFFFF) != 17331) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if ((lib.uniffi_matrix_sdk_ffi_checksum_method_room_subscribe_to_message_like_events() and 0xFFFF) != 31308) {
@@ -7063,6 +7243,9 @@ private fun uniffiCheckApiChecksums(lib: IntegrityCheckingUniffiLib) {
     if ((lib.uniffi_matrix_sdk_ffi_checksum_method_timeline_fetch_members() and 0xFFFF) != 39770) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
+    if ((lib.uniffi_matrix_sdk_ffi_checksum_method_timeline_fully_read_event_id() and 0xFFFF) != 508) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
     if ((lib.uniffi_matrix_sdk_ffi_checksum_method_timeline_get_event_timeline_item_by_event_id() and 0xFFFF) != 43047) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
@@ -7120,6 +7303,9 @@ private fun uniffiCheckApiChecksums(lib: IntegrityCheckingUniffiLib) {
     if ((lib.uniffi_matrix_sdk_ffi_checksum_method_timeline_send_reply() and 0xFFFF) != 37856) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
+    if ((lib.uniffi_matrix_sdk_ffi_checksum_method_timeline_send_sticker() and 0xFFFF) != 48023) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
     if ((lib.uniffi_matrix_sdk_ffi_checksum_method_timeline_send_video() and 0xFFFF) != 46403) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
@@ -7130,6 +7316,9 @@ private fun uniffiCheckApiChecksums(lib: IntegrityCheckingUniffiLib) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if ((lib.uniffi_matrix_sdk_ffi_checksum_method_timeline_subscribe_to_back_pagination_status() and 0xFFFF) != 61171) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_matrix_sdk_ffi_checksum_method_timeline_subscribe_to_fully_read_event_id() and 0xFFFF) != 62580) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if ((lib.uniffi_matrix_sdk_ffi_checksum_method_timeline_toggle_reaction() and 0xFFFF) != 3610) {
@@ -7217,6 +7406,12 @@ private fun uniffiCheckApiChecksums(lib: IntegrityCheckingUniffiLib) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if ((lib.uniffi_matrix_sdk_ffi_checksum_constructor_secretsbundlewithuserid_from_str() and 0xFFFF) != 25880) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_matrix_sdk_ffi_checksum_constructor_httpcertificate_from_bytes() and 0xFFFF) != 20595) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_matrix_sdk_ffi_checksum_constructor_httpclient_from_settings() and 0xFFFF) != 47939) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if ((lib.uniffi_matrix_sdk_ffi_checksum_constructor_passwordstrengthestimator_new() and 0xFFFF) != 13036) {
@@ -7342,6 +7537,9 @@ private fun uniffiCheckApiChecksums(lib: IntegrityCheckingUniffiLib) {
     if ((lib.uniffi_matrix_sdk_ffi_checksum_method_calldeclinelistener_call() and 0xFFFF) != 13036) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
+    if ((lib.uniffi_matrix_sdk_ffi_checksum_method_effectiveretentionlistener_call() and 0xFFFF) != 44051) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
     if ((lib.uniffi_matrix_sdk_ffi_checksum_method_identitystatuschangelistener_call() and 0xFFFF) != 45143) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
@@ -7429,6 +7627,9 @@ private fun uniffiCheckApiChecksums(lib: IntegrityCheckingUniffiLib) {
     if ((lib.uniffi_matrix_sdk_ffi_checksum_method_synclistenerv2_on_update() and 0xFFFF) != 8562) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
+    if ((lib.uniffi_matrix_sdk_ffi_checksum_method_fullyreadeventidlistener_on_update() and 0xFFFF) != 2105) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
     if ((lib.uniffi_matrix_sdk_ffi_checksum_method_paginationstatuslistener_on_update() and 0xFFFF) != 28733) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
@@ -7453,10 +7654,10 @@ private fun uniffiCheckApiChecksums(lib: IntegrityCheckingUniffiLib) {
  * @suppress
  */
 public fun uniffiEnsureInitialized() {
-    IntegrityCheckingUniffiLib
-    // UniffiLib() initialized as objects are used, but we still need to explicitly
-    // reference it so initialization across crates works as expected.
-    UniffiLib
+    // Call arbitrary methods on IntegrityCheckingUniffiLib and UniffiLib to ensure that
+    // their init blocks run. This ensures initialization across crates works as expected.
+    IntegrityCheckingUniffiLib.ensureInitialized()
+    UniffiLib.ensureInitialized()
 }
 
 // Async support
@@ -8342,7 +8543,7 @@ open class CheckCodeSender: Disposable, AutoCloseable, CheckCodeSenderInterface
         { future, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_complete_void(future, continuation) },
         { future -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_free_void(future) },
         // lift function
-        { Unit },
+        { },
         
         // Error FFI converter
         HumanQrLoginException.ErrorHandler,
@@ -8583,9 +8784,9 @@ public interface ClientInterface {
     
     /**
      * Login using JWT This is an implementation of the custom_login
-     * https://docs.rs/matrix-sdk/latest/matrix_sdk/matrix_auth/struct.MatrixAuth.html#method.login_custom
+     * <https://docs.rs/matrix-sdk/latest/matrix_sdk/matrix_auth/struct.MatrixAuth.html#method.login_custom>
      * For more information on logging in with JWT:
-     * https://element-hq.github.io/synapse/latest/jwt.html
+     * <https://element-hq.github.io/synapse/latest/jwt.html>
      */
     suspend fun `customLoginWithJwt`(`jwt`: kotlin.String, `initialDeviceName`: kotlin.String?, `deviceId`: kotlin.String?)
     
@@ -8613,9 +8814,10 @@ public interface ClientInterface {
      *
      * Some deployments must not emit any request to the well-known URI of
      * their domain. When disabled, [`Client::tile_server`] returns `None`,
-     * [`Client::well_known_rtc_transports`] returns an empty list, and
-     * [`Client::discover_rtc_transports`] doesn't fall back to the well-known
-     * `m.rtc_foci`, relying only on the MSC4143 discovery endpoint.
+     * [`matrix_sdk::Client::well_known_rtc_transports`] returns an empty list,
+     * and [`matrix_sdk::Client::discover_rtc_transports`] doesn't fall
+     * back to the well-known `m.rtc_foci`, relying only on the MSC4143
+     * discovery endpoint.
      */
     fun `disableWellKnownLookup`(`disable`: kotlin.Boolean)
     
@@ -8626,8 +8828,8 @@ public interface ClientInterface {
      * `GET /_matrix/client/v1/rtc/transports` endpoint (MSC4143). If the
      * homeserver doesn't implement that endpoint, this falls back to the
      * `m.rtc_foci` field of the well-known, unless well-known discovery was
-     * disabled with [`ClientBuilder::disable_well_known_lookup`] or
-     * [`Client::disable_well_known_lookup`].
+     * disabled with [`crate::ClientBuilder::disable_well_known_lookup`] or
+     * [`crate::Client::disable_well_known_lookup`].
      *
      * Returns `None` if neither source could provide transports, which is kept
      * distinct from an empty list, i.e. a homeserver that advertises no
@@ -8666,6 +8868,45 @@ public interface ClientInterface {
      * Fetch the media preview configuration from the server.
      */
     suspend fun `fetchMediaPreviewConfig`(): MediaPreviewConfig?
+    
+    /**
+     * Fetch the presence of a user from the homeserver.
+     */
+    suspend fun `fetchPresence`(`userId`: kotlin.String): PresenceInfo
+    
+    /**
+     * Fetch the server's message retention policy configuration.
+     *
+     * Returns the server-level retention policy limits and any per-room
+     * overrides defined by the server, or `None` if the homeserver doesn't
+     * implement the endpoint.
+     *
+     * This always makes a request to the homeserver. On success, the
+     * response is stored in the client's cache and persisted in the state
+     * store, so it can be read with [`Client::retention_configuration`],
+     * even after a restart without connectivity.
+     *
+     * See
+     * [MSC1763](https://github.com/matrix-org/matrix-spec-proposals/pull/1763)
+     * for more info.
+     */
+    suspend fun `fetchRetentionConfiguration`(): RetentionConfiguration?
+    
+    /**
+     * Get a media file's content from the cache only, without fetching it from
+     * the network.
+     *
+     * Returns `None` if it isn't cached.
+     */
+    suspend fun `getCachedMediaContent`(`mediaSource`: MediaSource): kotlin.ByteArray?
+    
+    /**
+     * Get a media thumbnail from the cache only, without fetching it from the
+     * network.
+     *
+     * Returns `None` if it isn't cached.
+     */
+    suspend fun `getCachedMediaThumbnail`(`mediaSource`: MediaSource, `width`: kotlin.ULong, `height`: kotlin.ULong, `animated`: kotlin.Boolean = false): kotlin.ByteArray?
     
     /**
      * Get the first existing DM room with the given user, if any.
@@ -8711,7 +8952,7 @@ public interface ClientInterface {
      */
     suspend fun `getMediaPreviewDisplayPolicy`(): MediaPreviews?
     
-    suspend fun `getMediaThumbnail`(`mediaSource`: MediaSource, `width`: kotlin.ULong, `height`: kotlin.ULong): kotlin.ByteArray
+    suspend fun `getMediaThumbnail`(`mediaSource`: MediaSource, `width`: kotlin.ULong, `height`: kotlin.ULong, `animated`: kotlin.Boolean = false): kotlin.ByteArray
     
     suspend fun `getNotificationSettings`(): NotificationSettings
     
@@ -8755,18 +8996,6 @@ public interface ClientInterface {
     suspend fun `getStoreSizes`(): StoreSizes
     
     /**
-     * Allows generic GET requests to be made through the SDK's internal HTTP
-     * client. This is useful when the caller's native HTTP client wouldn't
-     * have the same configuration (such as certificates, proxies, etc.) This
-     * method returns the raw bytes of the response, so that any kind of
-     * resource can be fetched including images, files, etc.
-     *
-     * Note: When an HTTP error occurs, the error response can be found in the
-     * `ClientError::Generic`'s `details` field.
-     */
-    suspend fun `getUrl`(`url`: kotlin.String): kotlin.ByteArray
-    
-    /**
      * Get the homeserver-generated preview for a URL, as OpenGraph JSON.
      *
      * # Arguments
@@ -8802,6 +9031,12 @@ public interface ClientInterface {
      */
     suspend fun `homeserverLoginDetails`(): HomeserverLoginDetails
     
+    /**
+     * The [`HttpClient`] used by this client, sharing its HTTP settings,
+     * request config and concurrency limits.
+     */
+    fun `httpClient`(): HttpClient
+    
     suspend fun `ignoreUser`(`userId`: kotlin.String)
     
     suspend fun `ignoredUsers`(): List<kotlin.String>
@@ -8813,7 +9048,7 @@ public interface ClientInterface {
      * `GET /_matrix/client/v1/rtc/transports` endpoint (MSC4143). If the
      * homeserver doesn't implement it, the well-known `m.rtc_foci` are used as
      * a fallback, unless well-known discovery was disabled with
-     * [`ClientBuilder::disable_well_known_lookup`] or
+     * [`crate::ClientBuilder::disable_well_known_lookup`] or
      * [`Client::disable_well_known_lookup`].
      *
      * Both the `m.livekit` and the legacy `livekit` transport types count as
@@ -8835,6 +9070,11 @@ public interface ClientInterface {
      * Checks if the server supports the report room API.
      */
     suspend fun `isReportRoomApiSupported`(): kotlin.Boolean
+    
+    /**
+     * Checks if the server supports the report user API.
+     */
+    suspend fun `isReportUserApiSupported`(): kotlin.Boolean
     
     /**
      * Checks if a room alias is not in use yet.
@@ -8914,7 +9154,7 @@ public interface ClientInterface {
      * all events in a room including those inside threads.
      *
      * This is useful to mitigate backend led wrong iOS app badges and work
-     * around https://github.com/element-hq/element-x-ios/issues/3151
+     * around <https://github.com/element-hq/element-x-ios/issues/3151>
      */
     suspend fun `markAllRoomsAsRead`()
     
@@ -9027,6 +9267,8 @@ public interface ClientInterface {
     
     suspend fun `removeAvatar`()
     
+    suspend fun `reportUser`(`userId`: kotlin.String, `reason`: kotlin.String)
+    
     suspend fun `requestOpenidToken`(): OpenIdToken
     
     /**
@@ -9079,6 +9321,23 @@ public interface ClientInterface {
      * lifecycle.
      */
     suspend fun `resume`()
+    
+    /**
+     * Get the server's message retention policy configuration, from the cache
+     * if possible.
+     *
+     * If the cached value is missing or older than 6 hours, it is re-fetched
+     * from the homeserver with [`Client::fetch_retention_configuration`]. If
+     * that request fails (e.g. because there is no connectivity) and a stale
+     * value is cached, the stale value is returned instead. The only
+     * exception is when the homeserver doesn't implement the endpoint, in
+     * which case `None` is always returned.
+     *
+     * See
+     * [MSC1763](https://github.com/matrix-org/matrix-spec-proposals/pull/1763)
+     * for more info.
+     */
+    suspend fun `retentionConfiguration`(): RetentionConfiguration?
     
     /**
      * Checks if a room alias exists in the current homeserver.
@@ -9447,8 +9706,7 @@ public interface ClientInterface {
      * by the spec as external providers all have their own way to handle the
      * hint. However, it should be noted that when providing a user ID as a
      * hint for MAS (with no upstream provider), then the format to use is
-     * defined by [MSC4198]:
-     * https://github.com/matrix-org/matrix-spec-proposals/pull/4198
+     * defined by [MSC4198].
      *
      * - `device_id` - The unique ID that will be associated with the session.
      * If not set, a random one will be generated. It can be an existing
@@ -9461,6 +9719,8 @@ public interface ClientInterface {
      * and the device ID according to the
      * [specification](https://spec.matrix.org/v1.15/client-server-api/#allocated-scope-tokens)
      * are always requested.
+     *
+     * [MSC4198]: https://github.com/matrix-org/matrix-spec-proposals/pull/4198
      */
     suspend fun `urlForOauth`(`oauthConfiguration`: OAuthConfiguration, `prompt`: OAuthPrompt?, `loginHint`: kotlin.String?, `deviceId`: kotlin.String?, `additionalScopes`: List<kotlin.String>?): OAuthAuthorizationData
     
@@ -9488,8 +9748,9 @@ public interface ClientInterface {
      *
      * The search service aggregates results of different kinds (currently only
      * messages) into a single reactive, paginated list of typed
-     * [`SearchResult`]s. Call [`SearchService::set_query`] to start or update
-     * the search, then [`SearchService::paginate`] to load more results.
+     * [`SearchServiceResult`]s. Call [`SearchService::set_query`] to start or
+     * update the search, then [`SearchService::paginate`] to load more
+     * results.
      */
     fun `searchService`(): SearchService
     
@@ -9616,7 +9877,7 @@ open class Client: Disposable, AutoCloseable, ClientInterface
         { future, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_complete_void(future, continuation) },
         { future -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_free_void(future) },
         // lift function
-        { Unit },
+        { },
         
         // Error FFI converter
         UniffiNullRustCallStatusErrorHandler,
@@ -9838,7 +10099,7 @@ open class Client: Disposable, AutoCloseable, ClientInterface
         { future, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_complete_void(future, continuation) },
         { future -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_free_void(future) },
         // lift function
-        { Unit },
+        { },
         
         // Error FFI converter
         ClientException.ErrorHandler,
@@ -9867,7 +10128,7 @@ open class Client: Disposable, AutoCloseable, ClientInterface
         { future, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_complete_void(future, continuation) },
         { future -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_free_void(future) },
         // lift function
-        { Unit },
+        { },
         
         // Error FFI converter
         ClientException.ErrorHandler,
@@ -9922,9 +10183,9 @@ open class Client: Disposable, AutoCloseable, ClientInterface
     
     /**
      * Login using JWT This is an implementation of the custom_login
-     * https://docs.rs/matrix-sdk/latest/matrix_sdk/matrix_auth/struct.MatrixAuth.html#method.login_custom
+     * <https://docs.rs/matrix-sdk/latest/matrix_sdk/matrix_auth/struct.MatrixAuth.html#method.login_custom>
      * For more information on logging in with JWT:
-     * https://element-hq.github.io/synapse/latest/jwt.html
+     * <https://element-hq.github.io/synapse/latest/jwt.html>
      */
     @Throws(ClientException::class)
     @Suppress("ASSIGNED_BUT_NEVER_ACCESSED_VARIABLE")
@@ -9943,7 +10204,7 @@ open class Client: Disposable, AutoCloseable, ClientInterface
         { future, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_complete_void(future, continuation) },
         { future -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_free_void(future) },
         // lift function
-        { Unit },
+        { },
         
         // Error FFI converter
         ClientException.ErrorHandler,
@@ -9976,7 +10237,7 @@ open class Client: Disposable, AutoCloseable, ClientInterface
         { future, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_complete_void(future, continuation) },
         { future -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_free_void(future) },
         // lift function
-        { Unit },
+        { },
         
         // Error FFI converter
         ClientException.ErrorHandler,
@@ -10002,7 +10263,7 @@ open class Client: Disposable, AutoCloseable, ClientInterface
         { future, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_complete_void(future, continuation) },
         { future -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_free_void(future) },
         // lift function
-        { Unit },
+        { },
         
         // Error FFI converter
         ClientException.ErrorHandler,
@@ -10030,9 +10291,10 @@ open class Client: Disposable, AutoCloseable, ClientInterface
      *
      * Some deployments must not emit any request to the well-known URI of
      * their domain. When disabled, [`Client::tile_server`] returns `None`,
-     * [`Client::well_known_rtc_transports`] returns an empty list, and
-     * [`Client::discover_rtc_transports`] doesn't fall back to the well-known
-     * `m.rtc_foci`, relying only on the MSC4143 discovery endpoint.
+     * [`matrix_sdk::Client::well_known_rtc_transports`] returns an empty list,
+     * and [`matrix_sdk::Client::discover_rtc_transports`] doesn't fall
+     * back to the well-known `m.rtc_foci`, relying only on the MSC4143
+     * discovery endpoint.
      */override fun `disableWellKnownLookup`(`disable`: kotlin.Boolean)
         = 
     callWithHandle {
@@ -10054,8 +10316,8 @@ open class Client: Disposable, AutoCloseable, ClientInterface
      * `GET /_matrix/client/v1/rtc/transports` endpoint (MSC4143). If the
      * homeserver doesn't implement that endpoint, this falls back to the
      * `m.rtc_foci` field of the well-known, unless well-known discovery was
-     * disabled with [`ClientBuilder::disable_well_known_lookup`] or
-     * [`Client::disable_well_known_lookup`].
+     * disabled with [`crate::ClientBuilder::disable_well_known_lookup`] or
+     * [`crate::Client::disable_well_known_lookup`].
      *
      * Returns `None` if neither source could provide transports, which is kept
      * distinct from an empty list, i.e. a homeserver that advertises no
@@ -10126,7 +10388,7 @@ open class Client: Disposable, AutoCloseable, ClientInterface
         { future, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_complete_void(future, continuation) },
         { future -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_free_void(future) },
         // lift function
-        { Unit },
+        { },
         
         // Error FFI converter
         UniffiNullRustCallStatusErrorHandler,
@@ -10199,6 +10461,127 @@ open class Client: Disposable, AutoCloseable, ClientInterface
         { future -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_free_rust_buffer(future) },
         // lift function
         { FfiConverterOptionalTypeMediaPreviewConfig.lift(it) },
+        // Error FFI converter
+        ClientException.ErrorHandler,
+    )
+    }
+
+    
+    /**
+     * Fetch the presence of a user from the homeserver.
+     */
+    @Throws(ClientException::class)
+    @Suppress("ASSIGNED_BUT_NEVER_ACCESSED_VARIABLE")
+    override suspend fun `fetchPresence`(`userId`: kotlin.String) : PresenceInfo {
+        return uniffiRustCallAsync(
+        callWithHandle { uniffiHandle ->
+            UniffiLib.uniffi_matrix_sdk_ffi_fn_method_client_fetch_presence(
+                uniffiHandle,
+                
+        FfiConverterString.lower(`userId`),
+            )
+        },
+        { future, callback, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_poll_rust_buffer(future, callback, continuation) },
+        { future, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_complete_rust_buffer(future, continuation) },
+        { future -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_free_rust_buffer(future) },
+        // lift function
+        { FfiConverterTypePresenceInfo.lift(it) },
+        // Error FFI converter
+        ClientException.ErrorHandler,
+    )
+    }
+
+    
+    /**
+     * Fetch the server's message retention policy configuration.
+     *
+     * Returns the server-level retention policy limits and any per-room
+     * overrides defined by the server, or `None` if the homeserver doesn't
+     * implement the endpoint.
+     *
+     * This always makes a request to the homeserver. On success, the
+     * response is stored in the client's cache and persisted in the state
+     * store, so it can be read with [`Client::retention_configuration`],
+     * even after a restart without connectivity.
+     *
+     * See
+     * [MSC1763](https://github.com/matrix-org/matrix-spec-proposals/pull/1763)
+     * for more info.
+     */
+    @Throws(ClientException::class)
+    @Suppress("ASSIGNED_BUT_NEVER_ACCESSED_VARIABLE")
+    override suspend fun `fetchRetentionConfiguration`() : RetentionConfiguration? {
+        return uniffiRustCallAsync(
+        callWithHandle { uniffiHandle ->
+            UniffiLib.uniffi_matrix_sdk_ffi_fn_method_client_fetch_retention_configuration(
+                uniffiHandle,
+                
+            )
+        },
+        { future, callback, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_poll_rust_buffer(future, callback, continuation) },
+        { future, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_complete_rust_buffer(future, continuation) },
+        { future -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_free_rust_buffer(future) },
+        // lift function
+        { FfiConverterOptionalTypeRetentionConfiguration.lift(it) },
+        // Error FFI converter
+        ClientException.ErrorHandler,
+    )
+    }
+
+    
+    /**
+     * Get a media file's content from the cache only, without fetching it from
+     * the network.
+     *
+     * Returns `None` if it isn't cached.
+     */
+    @Throws(ClientException::class)
+    @Suppress("ASSIGNED_BUT_NEVER_ACCESSED_VARIABLE")
+    override suspend fun `getCachedMediaContent`(`mediaSource`: MediaSource) : kotlin.ByteArray? {
+        return uniffiRustCallAsync(
+        callWithHandle { uniffiHandle ->
+            UniffiLib.uniffi_matrix_sdk_ffi_fn_method_client_get_cached_media_content(
+                uniffiHandle,
+                
+        FfiConverterTypeMediaSource.lower(`mediaSource`),
+            )
+        },
+        { future, callback, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_poll_rust_buffer(future, callback, continuation) },
+        { future, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_complete_rust_buffer(future, continuation) },
+        { future -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_free_rust_buffer(future) },
+        // lift function
+        { FfiConverterOptionalByteArray.lift(it) },
+        // Error FFI converter
+        ClientException.ErrorHandler,
+    )
+    }
+
+    
+    /**
+     * Get a media thumbnail from the cache only, without fetching it from the
+     * network.
+     *
+     * Returns `None` if it isn't cached.
+     */
+    @Throws(ClientException::class)
+    @Suppress("ASSIGNED_BUT_NEVER_ACCESSED_VARIABLE")
+    override suspend fun `getCachedMediaThumbnail`(`mediaSource`: MediaSource, `width`: kotlin.ULong, `height`: kotlin.ULong, `animated`: kotlin.Boolean) : kotlin.ByteArray? {
+        return uniffiRustCallAsync(
+        callWithHandle { uniffiHandle ->
+            UniffiLib.uniffi_matrix_sdk_ffi_fn_method_client_get_cached_media_thumbnail(
+                uniffiHandle,
+                
+        FfiConverterTypeMediaSource.lower(`mediaSource`),
+        FfiConverterULong.lower(`width`),
+        FfiConverterULong.lower(`height`),
+        FfiConverterBoolean.lower(`animated`),
+            )
+        },
+        { future, callback, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_poll_rust_buffer(future, callback, continuation) },
+        { future, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_complete_rust_buffer(future, continuation) },
+        { future -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_free_rust_buffer(future) },
+        // lift function
+        { FfiConverterOptionalByteArray.lift(it) },
         // Error FFI converter
         ClientException.ErrorHandler,
     )
@@ -10397,7 +10780,7 @@ open class Client: Disposable, AutoCloseable, ClientInterface
     
     @Throws(ClientException::class)
     @Suppress("ASSIGNED_BUT_NEVER_ACCESSED_VARIABLE")
-    override suspend fun `getMediaThumbnail`(`mediaSource`: MediaSource, `width`: kotlin.ULong, `height`: kotlin.ULong) : kotlin.ByteArray {
+    override suspend fun `getMediaThumbnail`(`mediaSource`: MediaSource, `width`: kotlin.ULong, `height`: kotlin.ULong, `animated`: kotlin.Boolean) : kotlin.ByteArray {
         return uniffiRustCallAsync(
         callWithHandle { uniffiHandle ->
             UniffiLib.uniffi_matrix_sdk_ffi_fn_method_client_get_media_thumbnail(
@@ -10406,6 +10789,7 @@ open class Client: Disposable, AutoCloseable, ClientInterface
         FfiConverterTypeMediaSource.lower(`mediaSource`),
         FfiConverterULong.lower(`width`),
         FfiConverterULong.lower(`height`),
+        FfiConverterBoolean.lower(`animated`),
             )
         },
         { future, callback, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_poll_rust_buffer(future, callback, continuation) },
@@ -10610,38 +10994,6 @@ open class Client: Disposable, AutoCloseable, ClientInterface
 
     
     /**
-     * Allows generic GET requests to be made through the SDK's internal HTTP
-     * client. This is useful when the caller's native HTTP client wouldn't
-     * have the same configuration (such as certificates, proxies, etc.) This
-     * method returns the raw bytes of the response, so that any kind of
-     * resource can be fetched including images, files, etc.
-     *
-     * Note: When an HTTP error occurs, the error response can be found in the
-     * `ClientError::Generic`'s `details` field.
-     */
-    @Throws(ClientException::class)
-    @Suppress("ASSIGNED_BUT_NEVER_ACCESSED_VARIABLE")
-    override suspend fun `getUrl`(`url`: kotlin.String) : kotlin.ByteArray {
-        return uniffiRustCallAsync(
-        callWithHandle { uniffiHandle ->
-            UniffiLib.uniffi_matrix_sdk_ffi_fn_method_client_get_url(
-                uniffiHandle,
-                
-        FfiConverterString.lower(`url`),
-            )
-        },
-        { future, callback, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_poll_rust_buffer(future, callback, continuation) },
-        { future, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_complete_rust_buffer(future, continuation) },
-        { future -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_free_rust_buffer(future) },
-        // lift function
-        { FfiConverterByteArray.lift(it) },
-        // Error FFI converter
-        ClientException.ErrorHandler,
-    )
-    }
-
-    
-    /**
      * Get the homeserver-generated preview for a URL, as OpenGraph JSON.
      *
      * # Arguments
@@ -10758,6 +11110,23 @@ open class Client: Disposable, AutoCloseable, ClientInterface
     }
 
     
+    /**
+     * The [`HttpClient`] used by this client, sharing its HTTP settings,
+     * request config and concurrency limits.
+     */override fun `httpClient`(): HttpClient {
+            return FfiConverterTypeHttpClient.lift(
+    callWithHandle {
+    uniffiRustCall() { _status ->
+    UniffiLib.uniffi_matrix_sdk_ffi_fn_method_client_http_client(
+        it,
+        _status)
+}
+    }
+    )
+    }
+    
+
+    
     @Throws(ClientException::class)
     @Suppress("ASSIGNED_BUT_NEVER_ACCESSED_VARIABLE")
     override suspend fun `ignoreUser`(`userId`: kotlin.String) {
@@ -10773,7 +11142,7 @@ open class Client: Disposable, AutoCloseable, ClientInterface
         { future, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_complete_void(future, continuation) },
         { future -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_free_void(future) },
         // lift function
-        { Unit },
+        { },
         
         // Error FFI converter
         ClientException.ErrorHandler,
@@ -10809,7 +11178,7 @@ open class Client: Disposable, AutoCloseable, ClientInterface
      * `GET /_matrix/client/v1/rtc/transports` endpoint (MSC4143). If the
      * homeserver doesn't implement it, the well-known `m.rtc_foci` are used as
      * a fallback, unless well-known discovery was disabled with
-     * [`ClientBuilder::disable_well_known_lookup`] or
+     * [`crate::ClientBuilder::disable_well_known_lookup`] or
      * [`Client::disable_well_known_lookup`].
      *
      * Both the `m.livekit` and the legacy `livekit` transport types count as
@@ -10893,6 +11262,30 @@ open class Client: Disposable, AutoCloseable, ClientInterface
         return uniffiRustCallAsync(
         callWithHandle { uniffiHandle ->
             UniffiLib.uniffi_matrix_sdk_ffi_fn_method_client_is_report_room_api_supported(
+                uniffiHandle,
+                
+            )
+        },
+        { future, callback, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_poll_i8(future, callback, continuation) },
+        { future, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_complete_i8(future, continuation) },
+        { future -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_free_i8(future) },
+        // lift function
+        { FfiConverterBoolean.lift(it) },
+        // Error FFI converter
+        ClientException.ErrorHandler,
+    )
+    }
+
+    
+    /**
+     * Checks if the server supports the report user API.
+     */
+    @Throws(ClientException::class)
+    @Suppress("ASSIGNED_BUT_NEVER_ACCESSED_VARIABLE")
+    override suspend fun `isReportUserApiSupported`() : kotlin.Boolean {
+        return uniffiRustCallAsync(
+        callWithHandle { uniffiHandle ->
+            UniffiLib.uniffi_matrix_sdk_ffi_fn_method_client_is_report_user_api_supported(
                 uniffiHandle,
                 
             )
@@ -11099,7 +11492,7 @@ open class Client: Disposable, AutoCloseable, ClientInterface
         { future, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_complete_void(future, continuation) },
         { future -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_free_void(future) },
         // lift function
-        { Unit },
+        { },
         
         // Error FFI converter
         ClientException.ErrorHandler,
@@ -11128,7 +11521,7 @@ open class Client: Disposable, AutoCloseable, ClientInterface
         { future, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_complete_void(future, continuation) },
         { future -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_free_void(future) },
         // lift function
-        { Unit },
+        { },
         
         // Error FFI converter
         ClientException.ErrorHandler,
@@ -11154,7 +11547,7 @@ open class Client: Disposable, AutoCloseable, ClientInterface
         { future, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_complete_void(future, continuation) },
         { future -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_free_void(future) },
         // lift function
-        { Unit },
+        { },
         
         // Error FFI converter
         OAuthException.ErrorHandler,
@@ -11179,7 +11572,7 @@ open class Client: Disposable, AutoCloseable, ClientInterface
         { future, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_complete_void(future, continuation) },
         { future -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_free_void(future) },
         // lift function
-        { Unit },
+        { },
         
         // Error FFI converter
         ClientException.ErrorHandler,
@@ -11196,7 +11589,7 @@ open class Client: Disposable, AutoCloseable, ClientInterface
      * all events in a room including those inside threads.
      *
      * This is useful to mitigate backend led wrong iOS app badges and work
-     * around https://github.com/element-hq/element-x-ios/issues/3151
+     * around <https://github.com/element-hq/element-x-ios/issues/3151>
      */
     @Throws(ClientException::class)
     @Suppress("ASSIGNED_BUT_NEVER_ACCESSED_VARIABLE")
@@ -11212,7 +11605,7 @@ open class Client: Disposable, AutoCloseable, ClientInterface
         { future, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_complete_void(future, continuation) },
         { future -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_free_void(future) },
         // lift function
-        { Unit },
+        { },
         
         // Error FFI converter
         ClientException.ErrorHandler,
@@ -11407,7 +11800,7 @@ open class Client: Disposable, AutoCloseable, ClientInterface
         { future, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_complete_void(future, continuation) },
         { future -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_free_void(future) },
         // lift function
-        { Unit },
+        { },
         
         // Error FFI converter
         ClientException.ErrorHandler,
@@ -11448,7 +11841,7 @@ open class Client: Disposable, AutoCloseable, ClientInterface
         { future, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_complete_void(future, continuation) },
         { future -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_free_void(future) },
         // lift function
-        { Unit },
+        { },
         
         // Error FFI converter
         ClientException.ErrorHandler,
@@ -11484,7 +11877,7 @@ open class Client: Disposable, AutoCloseable, ClientInterface
         { future, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_complete_void(future, continuation) },
         { future -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_free_void(future) },
         // lift function
-        { Unit },
+        { },
         
         // Error FFI converter
         UniffiNullRustCallStatusErrorHandler,
@@ -11506,7 +11899,31 @@ open class Client: Disposable, AutoCloseable, ClientInterface
         { future, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_complete_void(future, continuation) },
         { future -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_free_void(future) },
         // lift function
-        { Unit },
+        { },
+        
+        // Error FFI converter
+        ClientException.ErrorHandler,
+    )
+    }
+
+    
+    @Throws(ClientException::class)
+    @Suppress("ASSIGNED_BUT_NEVER_ACCESSED_VARIABLE")
+    override suspend fun `reportUser`(`userId`: kotlin.String, `reason`: kotlin.String) {
+        return uniffiRustCallAsync(
+        callWithHandle { uniffiHandle ->
+            UniffiLib.uniffi_matrix_sdk_ffi_fn_method_client_report_user(
+                uniffiHandle,
+                
+        FfiConverterString.lower(`userId`),
+        FfiConverterString.lower(`reason`),
+            )
+        },
+        { future, callback, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_poll_void(future, callback, continuation) },
+        { future, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_complete_void(future, continuation) },
+        { future -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_free_void(future) },
+        // lift function
+        { },
         
         // Error FFI converter
         ClientException.ErrorHandler,
@@ -11556,7 +11973,7 @@ open class Client: Disposable, AutoCloseable, ClientInterface
         { future, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_complete_void(future, continuation) },
         { future -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_free_void(future) },
         // lift function
-        { Unit },
+        { },
         
         // Error FFI converter
         ClientException.ErrorHandler,
@@ -11584,7 +12001,7 @@ open class Client: Disposable, AutoCloseable, ClientInterface
         { future, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_complete_void(future, continuation) },
         { future -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_free_void(future) },
         // lift function
-        { Unit },
+        { },
         
         // Error FFI converter
         ClientException.ErrorHandler,
@@ -11641,7 +12058,7 @@ open class Client: Disposable, AutoCloseable, ClientInterface
         { future, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_complete_void(future, continuation) },
         { future -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_free_void(future) },
         // lift function
-        { Unit },
+        { },
         
         // Error FFI converter
         ClientException.ErrorHandler,
@@ -11670,7 +12087,7 @@ open class Client: Disposable, AutoCloseable, ClientInterface
         { future, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_complete_void(future, continuation) },
         { future -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_free_void(future) },
         // lift function
-        { Unit },
+        { },
         
         // Error FFI converter
         ClientException.ErrorHandler,
@@ -11701,8 +12118,44 @@ open class Client: Disposable, AutoCloseable, ClientInterface
         { future, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_complete_void(future, continuation) },
         { future -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_free_void(future) },
         // lift function
-        { Unit },
+        { },
         
+        // Error FFI converter
+        ClientException.ErrorHandler,
+    )
+    }
+
+    
+    /**
+     * Get the server's message retention policy configuration, from the cache
+     * if possible.
+     *
+     * If the cached value is missing or older than 6 hours, it is re-fetched
+     * from the homeserver with [`Client::fetch_retention_configuration`]. If
+     * that request fails (e.g. because there is no connectivity) and a stale
+     * value is cached, the stale value is returned instead. The only
+     * exception is when the homeserver doesn't implement the endpoint, in
+     * which case `None` is always returned.
+     *
+     * See
+     * [MSC1763](https://github.com/matrix-org/matrix-spec-proposals/pull/1763)
+     * for more info.
+     */
+    @Throws(ClientException::class)
+    @Suppress("ASSIGNED_BUT_NEVER_ACCESSED_VARIABLE")
+    override suspend fun `retentionConfiguration`() : RetentionConfiguration? {
+        return uniffiRustCallAsync(
+        callWithHandle { uniffiHandle ->
+            UniffiLib.uniffi_matrix_sdk_ffi_fn_method_client_retention_configuration(
+                uniffiHandle,
+                
+            )
+        },
+        { future, callback, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_poll_rust_buffer(future, callback, continuation) },
+        { future, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_complete_rust_buffer(future, continuation) },
+        { future -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_free_rust_buffer(future) },
+        // lift function
+        { FfiConverterOptionalTypeRetentionConfiguration.lift(it) },
         // Error FFI converter
         ClientException.ErrorHandler,
     )
@@ -11797,7 +12250,7 @@ open class Client: Disposable, AutoCloseable, ClientInterface
         { future, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_complete_void(future, continuation) },
         { future -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_free_void(future) },
         // lift function
-        { Unit },
+        { },
         
         // Error FFI converter
         ClientException.ErrorHandler,
@@ -12026,7 +12479,7 @@ open class Client: Disposable, AutoCloseable, ClientInterface
         { future, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_complete_void(future, continuation) },
         { future -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_free_void(future) },
         // lift function
-        { Unit },
+        { },
         
         // Error FFI converter
         ClientException.ErrorHandler,
@@ -12052,7 +12505,7 @@ open class Client: Disposable, AutoCloseable, ClientInterface
         { future, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_complete_void(future, continuation) },
         { future -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_free_void(future) },
         // lift function
-        { Unit },
+        { },
         
         // Error FFI converter
         ClientException.ErrorHandler,
@@ -12078,7 +12531,7 @@ open class Client: Disposable, AutoCloseable, ClientInterface
         { future, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_complete_void(future, continuation) },
         { future -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_free_void(future) },
         // lift function
-        { Unit },
+        { },
         
         // Error FFI converter
         UniffiNullRustCallStatusErrorHandler,
@@ -12120,7 +12573,7 @@ open class Client: Disposable, AutoCloseable, ClientInterface
         { future, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_complete_void(future, continuation) },
         { future -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_free_void(future) },
         // lift function
-        { Unit },
+        { },
         
         // Error FFI converter
         ClientException.ErrorHandler,
@@ -12146,7 +12599,7 @@ open class Client: Disposable, AutoCloseable, ClientInterface
         { future, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_complete_void(future, continuation) },
         { future -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_free_void(future) },
         // lift function
-        { Unit },
+        { },
         
         // Error FFI converter
         ClientException.ErrorHandler,
@@ -12172,7 +12625,7 @@ open class Client: Disposable, AutoCloseable, ClientInterface
         { future, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_complete_void(future, continuation) },
         { future -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_free_void(future) },
         // lift function
-        { Unit },
+        { },
         
         // Error FFI converter
         ClientException.ErrorHandler,
@@ -12198,7 +12651,7 @@ open class Client: Disposable, AutoCloseable, ClientInterface
         { future, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_complete_void(future, continuation) },
         { future -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_free_void(future) },
         // lift function
-        { Unit },
+        { },
         
         // Error FFI converter
         ClientException.ErrorHandler,
@@ -12224,7 +12677,7 @@ open class Client: Disposable, AutoCloseable, ClientInterface
         { future, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_complete_void(future, continuation) },
         { future -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_free_void(future) },
         // lift function
-        { Unit },
+        { },
         
         // Error FFI converter
         ClientException.ErrorHandler,
@@ -12256,7 +12709,7 @@ open class Client: Disposable, AutoCloseable, ClientInterface
         { future, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_complete_void(future, continuation) },
         { future -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_free_void(future) },
         // lift function
-        { Unit },
+        { },
         
         // Error FFI converter
         ClientException.ErrorHandler,
@@ -12288,7 +12741,7 @@ open class Client: Disposable, AutoCloseable, ClientInterface
         { future, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_complete_void(future, continuation) },
         { future -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_free_void(future) },
         // lift function
-        { Unit },
+        { },
         
         // Error FFI converter
         ClientException.ErrorHandler,
@@ -12317,7 +12770,7 @@ open class Client: Disposable, AutoCloseable, ClientInterface
         { future, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_complete_void(future, continuation) },
         { future -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_free_void(future) },
         // lift function
-        { Unit },
+        { },
         
         // Error FFI converter
         ClientException.ErrorHandler,
@@ -12344,7 +12797,7 @@ open class Client: Disposable, AutoCloseable, ClientInterface
         { future, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_complete_void(future, continuation) },
         { future -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_free_void(future) },
         // lift function
-        { Unit },
+        { },
         
         // Error FFI converter
         ClientException.ErrorHandler,
@@ -12781,7 +13234,7 @@ open class Client: Disposable, AutoCloseable, ClientInterface
         { future, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_complete_void(future, continuation) },
         { future -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_free_void(future) },
         // lift function
-        { Unit },
+        { },
         
         // Error FFI converter
         ClientException.ErrorHandler,
@@ -12804,7 +13257,7 @@ open class Client: Disposable, AutoCloseable, ClientInterface
         { future, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_complete_void(future, continuation) },
         { future -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_free_void(future) },
         // lift function
-        { Unit },
+        { },
         
         // Error FFI converter
         ClientException.ErrorHandler,
@@ -12847,7 +13300,7 @@ open class Client: Disposable, AutoCloseable, ClientInterface
         { future, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_complete_void(future, continuation) },
         { future -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_free_void(future) },
         // lift function
-        { Unit },
+        { },
         
         // Error FFI converter
         ClientException.ErrorHandler,
@@ -12871,7 +13324,7 @@ open class Client: Disposable, AutoCloseable, ClientInterface
         { future, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_complete_void(future, continuation) },
         { future -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_free_void(future) },
         // lift function
-        { Unit },
+        { },
         
         // Error FFI converter
         ClientException.ErrorHandler,
@@ -12924,8 +13377,7 @@ open class Client: Disposable, AutoCloseable, ClientInterface
      * by the spec as external providers all have their own way to handle the
      * hint. However, it should be noted that when providing a user ID as a
      * hint for MAS (with no upstream provider), then the format to use is
-     * defined by [MSC4198]:
-     * https://github.com/matrix-org/matrix-spec-proposals/pull/4198
+     * defined by [MSC4198].
      *
      * - `device_id` - The unique ID that will be associated with the session.
      * If not set, a random one will be generated. It can be an existing
@@ -12938,6 +13390,8 @@ open class Client: Disposable, AutoCloseable, ClientInterface
      * and the device ID according to the
      * [specification](https://spec.matrix.org/v1.15/client-server-api/#allocated-scope-tokens)
      * are always requested.
+     *
+     * [MSC4198]: https://github.com/matrix-org/matrix-spec-proposals/pull/4198
      */
     @Throws(OAuthException::class)
     @Suppress("ASSIGNED_BUT_NEVER_ACCESSED_VARIABLE")
@@ -13015,7 +13469,7 @@ open class Client: Disposable, AutoCloseable, ClientInterface
         { future, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_complete_void(future, continuation) },
         { future -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_free_void(future) },
         // lift function
-        { Unit },
+        { },
         
         // Error FFI converter
         ClientException.ErrorHandler,
@@ -13053,8 +13507,9 @@ open class Client: Disposable, AutoCloseable, ClientInterface
      *
      * The search service aggregates results of different kinds (currently only
      * messages) into a single reactive, paginated list of typed
-     * [`SearchResult`]s. Call [`SearchService::set_query`] to start or update
-     * the search, then [`SearchService::paginate`] to load more results.
+     * [`SearchServiceResult`]s. Call [`SearchService::set_query`] to start or
+     * update the search, then [`SearchService::paginate`] to load more
+     * results.
      */override fun `searchService`(): SearchService {
             return FfiConverterTypeSearchService.lift(
     callWithHandle {
@@ -13204,8 +13659,6 @@ public object FfiConverterTypeClient: FfiConverter<Client, Long> {
 
 public interface ClientBuilderInterface {
     
-    fun `addRootCertificates`(`certificates`: List<kotlin.ByteArray>): ClientBuilder
-    
     /**
      * Automatically create a backup version if no backup exists.
      */
@@ -13231,15 +13684,6 @@ public interface ClientBuilderInterface {
     fun `decryptionSettings`(`decryptionSettings`: DecryptionSettings): ClientBuilder
     
     fun `disableAutomaticTokenRefresh`(): ClientBuilder
-    
-    /**
-     * Don't trust any system root certificates, only trust the certificates
-     * provided through
-     * [`add_root_certificates`][ClientBuilder::add_root_certificates].
-     */
-    fun `disableBuiltInRootCertificates`(): ClientBuilder
-    
-    fun `disableSslVerification`(): ClientBuilder
     
     /**
      * Disable all the `.well-known/matrix/client` lookups, both the one
@@ -13295,11 +13739,16 @@ public interface ClientBuilderInterface {
     fun `homeserverUrl`(`url`: kotlin.String): ClientBuilder
     
     /**
+     * Configure the HTTP client: proxy, user agent, TLS settings and extra
+     * root certificates. Timeouts are set with
+     * [`ClientBuilder::request_config`].
+     */
+    fun `httpSettings`(`settings`: HttpSettings): ClientBuilder
+    
+    /**
      * Use in-memory session storage.
      */
     fun `inMemoryStore`(): ClientBuilder
-    
-    fun `proxy`(`url`: kotlin.String): ClientBuilder
     
     /**
      * Add a default request config to this client.
@@ -13332,7 +13781,7 @@ public interface ClientBuilderInterface {
      *
      * When building a client for restoration, prefer to use
      * [`Self::homeserver_url`] as the restoration will pick up the user ID
-     * from the [`Session`], and using this will result in a needless request
+     * from the session, and using this will result in a needless request
      * to re-discover the homeserver.
      *
      * The following methods are mutually exclusive: [`Self::homeserver_url`],
@@ -13398,8 +13847,6 @@ public interface ClientBuilderInterface {
      * experimental support for MSC4306 (threads subscriptions) or not.
      */
     fun `threadsEnabled`(`enabled`: kotlin.Boolean, `threadSubscriptions`: kotlin.Boolean): ClientBuilder
-    
-    fun `userAgent`(`userAgent`: kotlin.String): ClientBuilder
     
     fun `withRawX509Signer`(`x509Sign`: RawX509Signer): ClientBuilder
     
@@ -13532,20 +13979,6 @@ open class ClientBuilder: Disposable, AutoCloseable, ClientBuilderInterface
         }
     }
 
-    override fun `addRootCertificates`(`certificates`: List<kotlin.ByteArray>): ClientBuilder {
-            return FfiConverterTypeClientBuilder.lift(
-    callWithHandle {
-    uniffiRustCall() { _status ->
-    UniffiLib.uniffi_matrix_sdk_ffi_fn_method_clientbuilder_add_root_certificates(
-        it,
-        
-        FfiConverterSequenceByteArray.lower(`certificates`),_status)
-}
-    }
-    )
-    }
-    
-
     
     /**
      * Automatically create a backup version if no backup exists.
@@ -13654,37 +14087,6 @@ open class ClientBuilder: Disposable, AutoCloseable, ClientBuilderInterface
     callWithHandle {
     uniffiRustCall() { _status ->
     UniffiLib.uniffi_matrix_sdk_ffi_fn_method_clientbuilder_disable_automatic_token_refresh(
-        it,
-        _status)
-}
-    }
-    )
-    }
-    
-
-    
-    /**
-     * Don't trust any system root certificates, only trust the certificates
-     * provided through
-     * [`add_root_certificates`][ClientBuilder::add_root_certificates].
-     */override fun `disableBuiltInRootCertificates`(): ClientBuilder {
-            return FfiConverterTypeClientBuilder.lift(
-    callWithHandle {
-    uniffiRustCall() { _status ->
-    UniffiLib.uniffi_matrix_sdk_ffi_fn_method_clientbuilder_disable_built_in_root_certificates(
-        it,
-        _status)
-}
-    }
-    )
-    }
-    
-
-    override fun `disableSslVerification`(): ClientBuilder {
-            return FfiConverterTypeClientBuilder.lift(
-    callWithHandle {
-    uniffiRustCall() { _status ->
-    UniffiLib.uniffi_matrix_sdk_ffi_fn_method_clientbuilder_disable_ssl_verification(
         it,
         _status)
 }
@@ -13808,6 +14210,25 @@ open class ClientBuilder: Disposable, AutoCloseable, ClientBuilderInterface
 
     
     /**
+     * Configure the HTTP client: proxy, user agent, TLS settings and extra
+     * root certificates. Timeouts are set with
+     * [`ClientBuilder::request_config`].
+     */override fun `httpSettings`(`settings`: HttpSettings): ClientBuilder {
+            return FfiConverterTypeClientBuilder.lift(
+    callWithHandle {
+    uniffiRustCall() { _status ->
+    UniffiLib.uniffi_matrix_sdk_ffi_fn_method_clientbuilder_http_settings(
+        it,
+        
+        FfiConverterTypeHttpSettings.lower(`settings`),_status)
+}
+    }
+    )
+    }
+    
+
+    
+    /**
      * Use in-memory session storage.
      */override fun `inMemoryStore`(): ClientBuilder {
             return FfiConverterTypeClientBuilder.lift(
@@ -13816,20 +14237,6 @@ open class ClientBuilder: Disposable, AutoCloseable, ClientBuilderInterface
     UniffiLib.uniffi_matrix_sdk_ffi_fn_method_clientbuilder_in_memory_store(
         it,
         _status)
-}
-    }
-    )
-    }
-    
-
-    override fun `proxy`(`url`: kotlin.String): ClientBuilder {
-            return FfiConverterTypeClientBuilder.lift(
-    callWithHandle {
-    uniffiRustCall() { _status ->
-    UniffiLib.uniffi_matrix_sdk_ffi_fn_method_clientbuilder_proxy(
-        it,
-        
-        FfiConverterString.lower(`url`),_status)
 }
     }
     )
@@ -13904,7 +14311,7 @@ open class ClientBuilder: Disposable, AutoCloseable, ClientBuilderInterface
      *
      * When building a client for restoration, prefer to use
      * [`Self::homeserver_url`] as the restoration will pick up the user ID
-     * from the [`Session`], and using this will result in a needless request
+     * from the session, and using this will result in a needless request
      * to re-discover the homeserver.
      *
      * The following methods are mutually exclusive: [`Self::homeserver_url`],
@@ -14061,20 +14468,6 @@ open class ClientBuilder: Disposable, AutoCloseable, ClientBuilderInterface
         
         FfiConverterBoolean.lower(`enabled`),
         FfiConverterBoolean.lower(`threadSubscriptions`),_status)
-}
-    }
-    )
-    }
-    
-
-    override fun `userAgent`(`userAgent`: kotlin.String): ClientBuilder {
-            return FfiConverterTypeClientBuilder.lift(
-    callWithHandle {
-    uniffiRustCall() { _status ->
-    UniffiLib.uniffi_matrix_sdk_ffi_fn_method_clientbuilder_user_agent(
-        it,
-        
-        FfiConverterString.lower(`userAgent`),_status)
 }
     }
     )
@@ -14700,7 +15093,7 @@ open class ContinuationMessageSender: Disposable, AutoCloseable, ContinuationMes
         { future, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_complete_void(future, continuation) },
         { future -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_free_void(future) },
         // lift function
-        { Unit },
+        { },
         
         // Error FFI converter
         HumanQrLoginException.ErrorHandler,
@@ -14725,7 +15118,7 @@ open class ContinuationMessageSender: Disposable, AutoCloseable, ContinuationMes
         { future, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_complete_void(future, continuation) },
         { future -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_free_void(future) },
         // lift function
-        { Unit },
+        { },
         
         // Error FFI converter
         HumanQrLoginException.ErrorHandler,
@@ -14942,6 +15335,8 @@ public interface EncryptionInterface {
      */
     suspend fun `enableRecovery`(`waitForBackupsToUpload`: kotlin.Boolean, `key`: SecretStorageKey?, `progressListener`: EnableRecoveryProgressListener): kotlin.String
     
+    suspend fun `exportRoomKeys`(`path`: kotlin.String, `passphrase`: kotlin.String)
+    
     /**
      * Does the user have devices, other than the current one, that the
      * current device can verify against?
@@ -14950,6 +15345,8 @@ public interface EncryptionInterface {
      * Olm (have a Curve25519 key), and must not be a dehydrated device.
      */
     suspend fun `hasDevicesToVerifyAgainst`(): kotlin.Boolean
+    
+    suspend fun `importRoomKeys`(`path`: kotlin.String, `passphrase`: kotlin.String): RoomKeyImportSummary
     
     /**
      * This method will import all the private cross-signing keys and the
@@ -15323,7 +15720,7 @@ open class Encryption: Disposable, AutoCloseable, EncryptionInterface
         { future, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_complete_void(future, continuation) },
         { future -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_free_void(future) },
         // lift function
-        { Unit },
+        { },
         
         // Error FFI converter
         DehydratedDeviceException.ErrorHandler,
@@ -15345,7 +15742,7 @@ open class Encryption: Disposable, AutoCloseable, EncryptionInterface
         { future, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_complete_void(future, continuation) },
         { future -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_free_void(future) },
         // lift function
-        { Unit },
+        { },
         
         // Error FFI converter
         RecoveryException.ErrorHandler,
@@ -15391,7 +15788,7 @@ open class Encryption: Disposable, AutoCloseable, EncryptionInterface
         { future, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_complete_void(future, continuation) },
         { future -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_free_void(future) },
         // lift function
-        { Unit },
+        { },
         
         // Error FFI converter
         RecoveryException.ErrorHandler,
@@ -15439,6 +15836,30 @@ open class Encryption: Disposable, AutoCloseable, EncryptionInterface
     }
 
     
+    @Throws(ClientException::class)
+    @Suppress("ASSIGNED_BUT_NEVER_ACCESSED_VARIABLE")
+    override suspend fun `exportRoomKeys`(`path`: kotlin.String, `passphrase`: kotlin.String) {
+        return uniffiRustCallAsync(
+        callWithHandle { uniffiHandle ->
+            UniffiLib.uniffi_matrix_sdk_ffi_fn_method_encryption_export_room_keys(
+                uniffiHandle,
+                
+        FfiConverterString.lower(`path`),
+        FfiConverterString.lower(`passphrase`),
+            )
+        },
+        { future, callback, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_poll_void(future, callback, continuation) },
+        { future, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_complete_void(future, continuation) },
+        { future -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_free_void(future) },
+        // lift function
+        { },
+        
+        // Error FFI converter
+        ClientException.ErrorHandler,
+    )
+    }
+
+    
     /**
      * Does the user have devices, other than the current one, that the
      * current device can verify against?
@@ -15463,6 +15884,29 @@ open class Encryption: Disposable, AutoCloseable, EncryptionInterface
         { FfiConverterBoolean.lift(it) },
         // Error FFI converter
         ClientException.ErrorHandler,
+    )
+    }
+
+    
+    @Throws(RoomKeyImportException::class)
+    @Suppress("ASSIGNED_BUT_NEVER_ACCESSED_VARIABLE")
+    override suspend fun `importRoomKeys`(`path`: kotlin.String, `passphrase`: kotlin.String) : RoomKeyImportSummary {
+        return uniffiRustCallAsync(
+        callWithHandle { uniffiHandle ->
+            UniffiLib.uniffi_matrix_sdk_ffi_fn_method_encryption_import_room_keys(
+                uniffiHandle,
+                
+        FfiConverterString.lower(`path`),
+        FfiConverterString.lower(`passphrase`),
+            )
+        },
+        { future, callback, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_poll_rust_buffer(future, callback, continuation) },
+        { future, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_complete_rust_buffer(future, continuation) },
+        { future -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_free_rust_buffer(future) },
+        // lift function
+        { FfiConverterTypeRoomKeyImportSummary.lift(it) },
+        // Error FFI converter
+        RoomKeyImportExceptionExternalErrorHandler,
     )
     }
 
@@ -15496,7 +15940,7 @@ open class Encryption: Disposable, AutoCloseable, EncryptionInterface
         { future, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_complete_void(future, continuation) },
         { future -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_free_void(future) },
         // lift function
-        { Unit },
+        { },
         
         // Error FFI converter
         ClientException.ErrorHandler,
@@ -15568,7 +16012,7 @@ open class Encryption: Disposable, AutoCloseable, EncryptionInterface
         { future, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_complete_void(future, continuation) },
         { future -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_free_void(future) },
         // lift function
-        { Unit },
+        { },
         
         // Error FFI converter
         RecoveryException.ErrorHandler,
@@ -15602,7 +16046,7 @@ open class Encryption: Disposable, AutoCloseable, EncryptionInterface
         { future, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_complete_void(future, continuation) },
         { future -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_free_void(future) },
         // lift function
-        { Unit },
+        { },
         
         // Error FFI converter
         RecoveryException.ErrorHandler,
@@ -15757,7 +16201,7 @@ open class Encryption: Disposable, AutoCloseable, EncryptionInterface
         { future, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_complete_void(future, continuation) },
         { future -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_free_void(future) },
         // lift function
-        { Unit },
+        { },
         
         // Error FFI converter
         DehydratedDeviceException.ErrorHandler,
@@ -15868,7 +16312,7 @@ open class Encryption: Disposable, AutoCloseable, EncryptionInterface
         { future, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_complete_void(future, continuation) },
         { future -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_free_void(future) },
         // lift function
-        { Unit },
+        { },
         
         // Error FFI converter
         SteadyStateException.ErrorHandler,
@@ -15893,7 +16337,7 @@ open class Encryption: Disposable, AutoCloseable, EncryptionInterface
         { future, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_complete_void(future, continuation) },
         { future -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_free_void(future) },
         // lift function
-        { Unit },
+        { },
         
         // Error FFI converter
         UniffiNullRustCallStatusErrorHandler,
@@ -16600,7 +17044,7 @@ open class GrantLoginWithQrCodeTask: Disposable, AutoCloseable, GrantLoginWithQr
         { future, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_complete_void(future, continuation) },
         { future -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_free_void(future) },
         // lift function
-        { Unit },
+        { },
         
         // Error FFI converter
         HumanQrGrantLoginException.ErrorHandler,
@@ -17025,7 +17469,7 @@ open class HomeserverCapabilities: Disposable, AutoCloseable, HomeserverCapabili
         { future, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_complete_void(future, continuation) },
         { future -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_free_void(future) },
         // lift function
-        { Unit },
+        { },
         
         // Error FFI converter
         ClientException.ErrorHandler,
@@ -17534,6 +17978,557 @@ public object FfiConverterTypeHomeserverLoginDetails: FfiConverter<HomeserverLog
 //
 
 
+public interface HttpCertificateInterface {
+    
+    companion object
+}
+
+open class HttpCertificate: Disposable, AutoCloseable, HttpCertificateInterface
+{
+
+    @Suppress("UNUSED_PARAMETER")
+    /**
+     * @suppress
+     */
+    constructor(withHandle: UniffiWithHandle, handle: Long) {
+        this.handle = handle
+        this.cleanable = UniffiLib.CLEANER.register(this, UniffiCleanAction(handle))
+    }
+
+    /**
+     * @suppress
+     *
+     * This constructor can be used to instantiate a fake object. Only used for tests. Any
+     * attempt to actually use an object constructed this way will fail as there is no
+     * connected Rust object.
+     */
+    @Suppress("UNUSED_PARAMETER")
+    constructor(noHandle: NoHandle) {
+        this.handle = 0
+        this.cleanable = null
+    }
+
+    protected val handle: Long
+    protected val cleanable: UniffiCleaner.Cleanable?
+
+    private val wasDestroyed = AtomicBoolean(false)
+    private val callCounter = AtomicLong(1)
+
+    /**
+     * Whether the current object has been destroyed and its reference is gone in the Rust side.
+     */
+    val uniffiIsDestroyed: Boolean get() = wasDestroyed.get()
+
+    override fun destroy() {
+        // Only allow a single call to this method.
+        // TODO: maybe we should log a warning if called more than once?
+        if (this.wasDestroyed.compareAndSet(false, true)) {
+            // This decrement always matches the initial count of 1 given at creation time.
+            if (this.callCounter.decrementAndGet() == 0L) {
+                cleanable?.clean()
+            }
+        }
+    }
+
+    @Synchronized
+    override fun close() {
+        this.destroy()
+    }
+
+    internal inline fun <R> callWithHandle(block: (handle: Long) -> R): R {
+        // Check and increment the call counter, to keep the object alive.
+        // This needs a compare-and-set retry loop in case of concurrent updates.
+        do {
+            val c = this.callCounter.get()
+            if (c == 0L) {
+                throw IllegalStateException("${this.javaClass.simpleName} object has already been destroyed")
+            }
+            if (c == Long.MAX_VALUE) {
+                throw IllegalStateException("${this.javaClass.simpleName} call counter would overflow")
+            }
+        } while (! this.callCounter.compareAndSet(c, c + 1L))
+        // Now we can safely do the method call without the handle being freed concurrently.
+        try {
+            return block(this.uniffiCloneHandle())
+        } finally {
+            // This decrement always matches the increment we performed above.
+            if (this.callCounter.decrementAndGet() == 0L) {
+                cleanable?.clean()
+            }
+        }
+    }
+
+    // Use a static inner class instead of a closure so as not to accidentally
+    // capture `this` as part of the cleanable's action.
+    private class UniffiCleanAction(private val handle: Long) : Runnable {
+        override fun run() {
+            if (handle == 0.toLong()) {
+                // Fake object created with `NoHandle`, don't try to free.
+                return;
+            }
+            uniffiRustCall { status ->
+                UniffiLib.uniffi_matrix_sdk_ffi_fn_free_httpcertificate(handle, status)
+            }
+        }
+    }
+
+    /**
+     * @suppress
+     */
+    fun uniffiCloneHandle(): Long {
+        if (handle == 0.toLong()) {
+            throw InternalException("uniffiCloneHandle() called on NoHandle object");
+        }
+        return uniffiRustCall() { status ->
+            UniffiLib.uniffi_matrix_sdk_ffi_fn_clone_httpcertificate(handle, status)
+        }
+    }
+
+    
+
+    
+
+
+    
+    companion object {
+        
+    @Throws(HttpClientException::class) fun `fromBytes`(`bytes`: kotlin.ByteArray): HttpCertificate {
+            return FfiConverterTypeHttpCertificate.lift(
+    uniffiRustCallWithError(HttpClientException) { _status ->
+    UniffiLib.uniffi_matrix_sdk_ffi_fn_constructor_httpcertificate_from_bytes(
+    
+        
+        FfiConverterByteArray.lower(`bytes`),_status)
+}
+    )
+    }
+    
+
+        
+    }
+    
+}
+
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypeHttpCertificate: FfiConverter<HttpCertificate, Long> {
+    override fun lower(value: HttpCertificate): Long {
+        return value.uniffiCloneHandle()
+    }
+
+    override fun lift(value: Long): HttpCertificate {
+        return HttpCertificate(UniffiWithHandle, value)
+    }
+
+    override fun read(buf: ByteBuffer): HttpCertificate {
+        return lift(buf.getLong())
+    }
+
+    override fun allocationSize(value: HttpCertificate) = 8UL
+
+    override fun write(value: HttpCertificate, buf: ByteBuffer) {
+        buf.putLong(lower(value))
+    }
+}
+
+
+// This template implements a class for working with a Rust struct via a handle
+// to the live Rust struct on the other side of the FFI.
+//
+// There's some subtlety here, because we have to be careful not to operate on a Rust
+// struct after it has been dropped, and because we must expose a public API for freeing
+// theq Kotlin wrapper object in lieu of reliable finalizers. The core requirements are:
+//
+//   * Each instance holds an opaque handle to the underlying Rust struct.
+//     Method calls need to read this handle from the object's state and pass it in to
+//     the Rust FFI.
+//
+//   * When an instance is no longer needed, its handle should be passed to a
+//     special destructor function provided by the Rust FFI, which will drop the
+//     underlying Rust struct.
+//
+//   * Given an instance, calling code is expected to call the special
+//     `destroy` method in order to free it after use, either by calling it explicitly
+//     or by using a higher-level helper like the `use` method. Failing to do so risks
+//     leaking the underlying Rust struct.
+//
+//   * We can't assume that calling code will do the right thing, and must be prepared
+//     to handle Kotlin method calls executing concurrently with or even after a call to
+//     `destroy`, and to handle multiple (possibly concurrent!) calls to `destroy`.
+//
+//   * We must never allow Rust code to operate on the underlying Rust struct after
+//     the destructor has been called, and must never call the destructor more than once.
+//     Doing so may trigger memory unsafety.
+//
+//   * To mitigate many of the risks of leaking memory and use-after-free unsafety, a `Cleaner`
+//     is implemented to call the destructor when the Kotlin object becomes unreachable.
+//     This is done in a background thread. This is not a panacea, and client code should be aware that
+//      1. the thread may starve if some there are objects that have poorly performing
+//     `drop` methods or do significant work in their `drop` methods.
+//      2. the thread is shared across the whole library. This can be tuned by using `android_cleaner = true`,
+//         or `android = true` in the [`kotlin` section of the `uniffi.toml` file](https://mozilla.github.io/uniffi-rs/kotlin/configuration.html).
+//
+// If we try to implement this with mutual exclusion on access to the handle, there is the
+// possibility of a race between a method call and a concurrent call to `destroy`:
+//
+//    * Thread A starts a method call, reads the value of the handle, but is interrupted
+//      before it can pass the handle over the FFI to Rust.
+//    * Thread B calls `destroy` and frees the underlying Rust struct.
+//    * Thread A resumes, passing the already-read handle value to Rust and triggering
+//      a use-after-free.
+//
+// One possible solution would be to use a `ReadWriteLock`, with each method call taking
+// a read lock (and thus allowed to run concurrently) and the special `destroy` method
+// taking a write lock (and thus blocking on live method calls). However, we aim not to
+// generate methods with any hidden blocking semantics, and a `destroy` method that might
+// block if called incorrectly seems to meet that bar.
+//
+// So, we achieve our goals by giving each instance an associated `AtomicLong` counter to track
+// the number of in-flight method calls, and an `AtomicBoolean` flag to indicate whether `destroy`
+// has been called. These are updated according to the following rules:
+//
+//    * The initial value of the counter is 1, indicating a live object with no in-flight calls.
+//      The initial value for the flag is false.
+//
+//    * At the start of each method call, we atomically check the counter.
+//      If it is 0 then the underlying Rust struct has already been destroyed and the call is aborted.
+//      If it is nonzero them we atomically increment it by 1 and proceed with the method call.
+//
+//    * At the end of each method call, we atomically decrement and check the counter.
+//      If it has reached zero then we destroy the underlying Rust struct.
+//
+//    * When `destroy` is called, we atomically flip the flag from false to true.
+//      If the flag was already true we silently fail.
+//      Otherwise we atomically decrement and check the counter.
+//      If it has reached zero then we destroy the underlying Rust struct.
+//
+// Astute readers may observe that this all sounds very similar to the way that Rust's `Arc<T>` works,
+// and indeed it is, with the addition of a flag to guard against multiple calls to `destroy`.
+//
+// The overall effect is that the underlying Rust struct is destroyed only when `destroy` has been
+// called *and* all in-flight method calls have completed, avoiding violating any of the expectations
+// of the underlying Rust code.
+//
+// This makes a cleaner a better alternative to _not_ calling `destroy()` as
+// and when the object is finished with, but the abstraction is not perfect: if the Rust object's `drop`
+// method is slow, and/or there are many objects to cleanup, and it's on a low end Android device, then the cleaner
+// thread may be starved, and the app will leak memory.
+//
+// In this case, `destroy`ing manually may be a better solution.
+//
+// The cleaner can live side by side with the manual calling of `destroy`. In the order of responsiveness, uniffi objects
+// with Rust peers are reclaimed:
+//
+// 1. By calling the `destroy` method of the object, which calls `rustObject.free()`. If that doesn't happen:
+// 2. When the object becomes unreachable, AND the Cleaner thread gets to call `rustObject.free()`. If the thread is starved then:
+// 3. The memory is reclaimed when the process terminates.
+//
+// [1] https://stackoverflow.com/questions/24376768/can-java-finalize-an-object-when-it-is-still-in-scope/24380219
+//
+
+
+/**
+ * A standalone HTTP client, configured with the same [`HttpSettings`] and
+ * [`RequestConfig`] as the ones used by a `Client`, including its retry
+ * behaviour, certificates, user-agent, etc.
+ */
+public interface HttpClientInterface {
+    
+    /**
+     * Send a `GET` request to `url` and return the raw bytes of the
+     * response.
+     *
+     * Note: When an HTTP error occurs, the error response can be found in the
+     * `HttpClientError::GetUrl`'s `details` field.
+     */
+    suspend fun `getUrl`(`url`: kotlin.String): kotlin.ByteArray
+    
+    companion object
+}
+
+/**
+ * A standalone HTTP client, configured with the same [`HttpSettings`] and
+ * [`RequestConfig`] as the ones used by a `Client`, including its retry
+ * behaviour, certificates, user-agent, etc.
+ */
+open class HttpClient: Disposable, AutoCloseable, HttpClientInterface
+{
+
+    @Suppress("UNUSED_PARAMETER")
+    /**
+     * @suppress
+     */
+    constructor(withHandle: UniffiWithHandle, handle: Long) {
+        this.handle = handle
+        this.cleanable = UniffiLib.CLEANER.register(this, UniffiCleanAction(handle))
+    }
+
+    /**
+     * @suppress
+     *
+     * This constructor can be used to instantiate a fake object. Only used for tests. Any
+     * attempt to actually use an object constructed this way will fail as there is no
+     * connected Rust object.
+     */
+    @Suppress("UNUSED_PARAMETER")
+    constructor(noHandle: NoHandle) {
+        this.handle = 0
+        this.cleanable = null
+    }
+
+    protected val handle: Long
+    protected val cleanable: UniffiCleaner.Cleanable?
+
+    private val wasDestroyed = AtomicBoolean(false)
+    private val callCounter = AtomicLong(1)
+
+    /**
+     * Whether the current object has been destroyed and its reference is gone in the Rust side.
+     */
+    val uniffiIsDestroyed: Boolean get() = wasDestroyed.get()
+
+    override fun destroy() {
+        // Only allow a single call to this method.
+        // TODO: maybe we should log a warning if called more than once?
+        if (this.wasDestroyed.compareAndSet(false, true)) {
+            // This decrement always matches the initial count of 1 given at creation time.
+            if (this.callCounter.decrementAndGet() == 0L) {
+                cleanable?.clean()
+            }
+        }
+    }
+
+    @Synchronized
+    override fun close() {
+        this.destroy()
+    }
+
+    internal inline fun <R> callWithHandle(block: (handle: Long) -> R): R {
+        // Check and increment the call counter, to keep the object alive.
+        // This needs a compare-and-set retry loop in case of concurrent updates.
+        do {
+            val c = this.callCounter.get()
+            if (c == 0L) {
+                throw IllegalStateException("${this.javaClass.simpleName} object has already been destroyed")
+            }
+            if (c == Long.MAX_VALUE) {
+                throw IllegalStateException("${this.javaClass.simpleName} call counter would overflow")
+            }
+        } while (! this.callCounter.compareAndSet(c, c + 1L))
+        // Now we can safely do the method call without the handle being freed concurrently.
+        try {
+            return block(this.uniffiCloneHandle())
+        } finally {
+            // This decrement always matches the increment we performed above.
+            if (this.callCounter.decrementAndGet() == 0L) {
+                cleanable?.clean()
+            }
+        }
+    }
+
+    // Use a static inner class instead of a closure so as not to accidentally
+    // capture `this` as part of the cleanable's action.
+    private class UniffiCleanAction(private val handle: Long) : Runnable {
+        override fun run() {
+            if (handle == 0.toLong()) {
+                // Fake object created with `NoHandle`, don't try to free.
+                return;
+            }
+            uniffiRustCall { status ->
+                UniffiLib.uniffi_matrix_sdk_ffi_fn_free_httpclient(handle, status)
+            }
+        }
+    }
+
+    /**
+     * @suppress
+     */
+    fun uniffiCloneHandle(): Long {
+        if (handle == 0.toLong()) {
+            throw InternalException("uniffiCloneHandle() called on NoHandle object");
+        }
+        return uniffiRustCall() { status ->
+            UniffiLib.uniffi_matrix_sdk_ffi_fn_clone_httpclient(handle, status)
+        }
+    }
+
+    
+    /**
+     * Send a `GET` request to `url` and return the raw bytes of the
+     * response.
+     *
+     * Note: When an HTTP error occurs, the error response can be found in the
+     * `HttpClientError::GetUrl`'s `details` field.
+     */
+    @Throws(HttpClientException::class)
+    @Suppress("ASSIGNED_BUT_NEVER_ACCESSED_VARIABLE")
+    override suspend fun `getUrl`(`url`: kotlin.String) : kotlin.ByteArray {
+        return uniffiRustCallAsync(
+        callWithHandle { uniffiHandle ->
+            UniffiLib.uniffi_matrix_sdk_ffi_fn_method_httpclient_get_url(
+                uniffiHandle,
+                
+        FfiConverterString.lower(`url`),
+            )
+        },
+        { future, callback, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_poll_rust_buffer(future, callback, continuation) },
+        { future, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_complete_rust_buffer(future, continuation) },
+        { future -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_free_rust_buffer(future) },
+        // lift function
+        { FfiConverterByteArray.lift(it) },
+        // Error FFI converter
+        HttpClientException.ErrorHandler,
+    )
+    }
+
+    
+
+    
+
+
+    
+    companion object {
+        
+    @Throws(HttpClientException::class) fun `fromSettings`(`httpSettings`: HttpSettings, `requestConfig`: RequestConfig): HttpClient {
+            return FfiConverterTypeHttpClient.lift(
+    uniffiRustCallWithError(HttpClientException) { _status ->
+    UniffiLib.uniffi_matrix_sdk_ffi_fn_constructor_httpclient_from_settings(
+    
+        
+        FfiConverterTypeHttpSettings.lower(`httpSettings`),
+        FfiConverterTypeRequestConfig.lower(`requestConfig`),_status)
+}
+    )
+    }
+    
+
+        
+    }
+    
+}
+
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypeHttpClient: FfiConverter<HttpClient, Long> {
+    override fun lower(value: HttpClient): Long {
+        return value.uniffiCloneHandle()
+    }
+
+    override fun lift(value: Long): HttpClient {
+        return HttpClient(UniffiWithHandle, value)
+    }
+
+    override fun read(buf: ByteBuffer): HttpClient {
+        return lift(buf.getLong())
+    }
+
+    override fun allocationSize(value: HttpClient) = 8UL
+
+    override fun write(value: HttpClient, buf: ByteBuffer) {
+        buf.putLong(lower(value))
+    }
+}
+
+
+// This template implements a class for working with a Rust struct via a handle
+// to the live Rust struct on the other side of the FFI.
+//
+// There's some subtlety here, because we have to be careful not to operate on a Rust
+// struct after it has been dropped, and because we must expose a public API for freeing
+// theq Kotlin wrapper object in lieu of reliable finalizers. The core requirements are:
+//
+//   * Each instance holds an opaque handle to the underlying Rust struct.
+//     Method calls need to read this handle from the object's state and pass it in to
+//     the Rust FFI.
+//
+//   * When an instance is no longer needed, its handle should be passed to a
+//     special destructor function provided by the Rust FFI, which will drop the
+//     underlying Rust struct.
+//
+//   * Given an instance, calling code is expected to call the special
+//     `destroy` method in order to free it after use, either by calling it explicitly
+//     or by using a higher-level helper like the `use` method. Failing to do so risks
+//     leaking the underlying Rust struct.
+//
+//   * We can't assume that calling code will do the right thing, and must be prepared
+//     to handle Kotlin method calls executing concurrently with or even after a call to
+//     `destroy`, and to handle multiple (possibly concurrent!) calls to `destroy`.
+//
+//   * We must never allow Rust code to operate on the underlying Rust struct after
+//     the destructor has been called, and must never call the destructor more than once.
+//     Doing so may trigger memory unsafety.
+//
+//   * To mitigate many of the risks of leaking memory and use-after-free unsafety, a `Cleaner`
+//     is implemented to call the destructor when the Kotlin object becomes unreachable.
+//     This is done in a background thread. This is not a panacea, and client code should be aware that
+//      1. the thread may starve if some there are objects that have poorly performing
+//     `drop` methods or do significant work in their `drop` methods.
+//      2. the thread is shared across the whole library. This can be tuned by using `android_cleaner = true`,
+//         or `android = true` in the [`kotlin` section of the `uniffi.toml` file](https://mozilla.github.io/uniffi-rs/kotlin/configuration.html).
+//
+// If we try to implement this with mutual exclusion on access to the handle, there is the
+// possibility of a race between a method call and a concurrent call to `destroy`:
+//
+//    * Thread A starts a method call, reads the value of the handle, but is interrupted
+//      before it can pass the handle over the FFI to Rust.
+//    * Thread B calls `destroy` and frees the underlying Rust struct.
+//    * Thread A resumes, passing the already-read handle value to Rust and triggering
+//      a use-after-free.
+//
+// One possible solution would be to use a `ReadWriteLock`, with each method call taking
+// a read lock (and thus allowed to run concurrently) and the special `destroy` method
+// taking a write lock (and thus blocking on live method calls). However, we aim not to
+// generate methods with any hidden blocking semantics, and a `destroy` method that might
+// block if called incorrectly seems to meet that bar.
+//
+// So, we achieve our goals by giving each instance an associated `AtomicLong` counter to track
+// the number of in-flight method calls, and an `AtomicBoolean` flag to indicate whether `destroy`
+// has been called. These are updated according to the following rules:
+//
+//    * The initial value of the counter is 1, indicating a live object with no in-flight calls.
+//      The initial value for the flag is false.
+//
+//    * At the start of each method call, we atomically check the counter.
+//      If it is 0 then the underlying Rust struct has already been destroyed and the call is aborted.
+//      If it is nonzero them we atomically increment it by 1 and proceed with the method call.
+//
+//    * At the end of each method call, we atomically decrement and check the counter.
+//      If it has reached zero then we destroy the underlying Rust struct.
+//
+//    * When `destroy` is called, we atomically flip the flag from false to true.
+//      If the flag was already true we silently fail.
+//      Otherwise we atomically decrement and check the counter.
+//      If it has reached zero then we destroy the underlying Rust struct.
+//
+// Astute readers may observe that this all sounds very similar to the way that Rust's `Arc<T>` works,
+// and indeed it is, with the addition of a flag to guard against multiple calls to `destroy`.
+//
+// The overall effect is that the underlying Rust struct is destroyed only when `destroy` has been
+// called *and* all in-flight method calls have completed, avoiding violating any of the expectations
+// of the underlying Rust code.
+//
+// This makes a cleaner a better alternative to _not_ calling `destroy()` as
+// and when the object is finished with, but the abstraction is not perfect: if the Rust object's `drop`
+// method is slow, and/or there are many objects to cleanup, and it's on a low end Android device, then the cleaner
+// thread may be starved, and the app will leak memory.
+//
+// In this case, `destroy`ing manually may be a better solution.
+//
+// The cleaner can live side by side with the manual calling of `destroy`. In the order of responsiveness, uniffi objects
+// with Rust peers are reclaimed:
+//
+// 1. By calling the `destroy` method of the object, which calls `rustObject.free()`. If that doesn't happen:
+// 2. When the object becomes unreachable, AND the Cleaner thread gets to call `rustObject.free()`. If the thread is starved then:
+// 3. The memory is reclaimed when the process terminates.
+//
+// [1] https://stackoverflow.com/questions/24376768/can-java-finalize-an-object-when-it-is-still-in-scope/24380219
+//
+
+
 public interface IdentityResetHandleInterface {
     
     /**
@@ -17690,7 +18685,7 @@ open class IdentityResetHandle: Disposable, AutoCloseable, IdentityResetHandleIn
         { future, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_complete_void(future, continuation) },
         { future -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_free_void(future) },
         // lift function
-        { Unit },
+        { },
         
         // Error FFI converter
         UniffiNullRustCallStatusErrorHandler,
@@ -17722,7 +18717,7 @@ open class IdentityResetHandle: Disposable, AutoCloseable, IdentityResetHandleIn
         { future, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_complete_void(future, continuation) },
         { future -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_free_void(future) },
         // lift function
-        { Unit },
+        { },
         
         // Error FFI converter
         ClientException.ErrorHandler,
@@ -18288,7 +19283,7 @@ open class KnockRequestActions: Disposable, AutoCloseable, KnockRequestActionsIn
         { future, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_complete_void(future, continuation) },
         { future -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_free_void(future) },
         // lift function
-        { Unit },
+        { },
         
         // Error FFI converter
         ClientException.ErrorHandler,
@@ -18315,7 +19310,7 @@ open class KnockRequestActions: Disposable, AutoCloseable, KnockRequestActionsIn
         { future, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_complete_void(future, continuation) },
         { future -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_free_void(future) },
         // lift function
-        { Unit },
+        { },
         
         // Error FFI converter
         ClientException.ErrorHandler,
@@ -18342,7 +19337,7 @@ open class KnockRequestActions: Disposable, AutoCloseable, KnockRequestActionsIn
         { future, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_complete_void(future, continuation) },
         { future -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_free_void(future) },
         // lift function
-        { Unit },
+        { },
         
         // Error FFI converter
         ClientException.ErrorHandler,
@@ -18370,7 +19365,7 @@ open class KnockRequestActions: Disposable, AutoCloseable, KnockRequestActionsIn
         { future, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_complete_void(future, continuation) },
         { future -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_free_void(future) },
         // lift function
-        { Unit },
+        { },
         
         // Error FFI converter
         ClientException.ErrorHandler,
@@ -19015,7 +20010,7 @@ open class LeaveSpaceHandle: Disposable, AutoCloseable, LeaveSpaceHandleInterfac
         { future, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_complete_void(future, continuation) },
         { future -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_free_void(future) },
         // lift function
-        { Unit },
+        { },
         
         // Error FFI converter
         ClientException.ErrorHandler,
@@ -20037,7 +21032,7 @@ open class LoginWithQrCodeTask: Disposable, AutoCloseable, LoginWithQrCodeTaskIn
         { future, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_complete_void(future, continuation) },
         { future -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_free_void(future) },
         // lift function
-        { Unit },
+        { },
         
         // Error FFI converter
         HumanQrLoginException.ErrorHandler,
@@ -21712,7 +22707,7 @@ open class NotificationSettings: Disposable, AutoCloseable, NotificationSettings
         { future, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_complete_void(future, continuation) },
         { future -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_free_void(future) },
         // lift function
-        { Unit },
+        { },
         
         // Error FFI converter
         NotificationSettingsException.ErrorHandler,
@@ -21738,7 +22733,7 @@ open class NotificationSettings: Disposable, AutoCloseable, NotificationSettings
         { future, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_complete_void(future, continuation) },
         { future -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_free_void(future) },
         // lift function
-        { Unit },
+        { },
         
         // Error FFI converter
         NotificationSettingsException.ErrorHandler,
@@ -21767,7 +22762,7 @@ open class NotificationSettings: Disposable, AutoCloseable, NotificationSettings
         { future, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_complete_void(future, continuation) },
         { future -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_free_void(future) },
         // lift function
-        { Unit },
+        { },
         
         // Error FFI converter
         NotificationSettingsException.ErrorHandler,
@@ -21802,7 +22797,7 @@ open class NotificationSettings: Disposable, AutoCloseable, NotificationSettings
         { future, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_complete_void(future, continuation) },
         { future -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_free_void(future) },
         // lift function
-        { Unit },
+        { },
         
         // Error FFI converter
         NotificationSettingsException.ErrorHandler,
@@ -21841,7 +22836,7 @@ open class NotificationSettings: Disposable, AutoCloseable, NotificationSettings
         { future, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_complete_void(future, continuation) },
         { future -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_free_void(future) },
         // lift function
-        { Unit },
+        { },
         
         // Error FFI converter
         NotificationSettingsException.ErrorHandler,
@@ -21867,7 +22862,7 @@ open class NotificationSettings: Disposable, AutoCloseable, NotificationSettings
         { future, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_complete_void(future, continuation) },
         { future -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_free_void(future) },
         // lift function
-        { Unit },
+        { },
         
         // Error FFI converter
         NotificationSettingsException.ErrorHandler,
@@ -21894,7 +22889,7 @@ open class NotificationSettings: Disposable, AutoCloseable, NotificationSettings
         { future, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_complete_void(future, continuation) },
         { future -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_free_void(future) },
         // lift function
-        { Unit },
+        { },
         
         // Error FFI converter
         NotificationSettingsException.ErrorHandler,
@@ -21920,7 +22915,7 @@ open class NotificationSettings: Disposable, AutoCloseable, NotificationSettings
         { future, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_complete_void(future, continuation) },
         { future -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_free_void(future) },
         // lift function
-        { Unit },
+        { },
         
         // Error FFI converter
         NotificationSettingsException.ErrorHandler,
@@ -21955,7 +22950,7 @@ open class NotificationSettings: Disposable, AutoCloseable, NotificationSettings
         { future, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_complete_void(future, continuation) },
         { future -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_free_void(future) },
         // lift function
-        { Unit },
+        { },
         
         // Error FFI converter
         NotificationSettingsException.ErrorHandler,
@@ -23838,6 +24833,18 @@ public interface RoomInterface {
      */
     suspend fun `markAsRead`(`receiptType`: ReceiptType)
     
+    /**
+     * Get a `matrix:` URI permalink to an event in this room.
+     */
+    suspend fun `matrixEventPermalink`(`eventId`: kotlin.String): kotlin.String
+    
+    /**
+     * Get a `matrix:` URI permalink to this room.
+     *
+     * If `join` is true, the URI will contain the `action=join` parameter.
+     */
+    suspend fun `matrixPermalink`(`join`: kotlin.Boolean): kotlin.String
+    
     suspend fun `matrixToEventPermalink`(`eventId`: kotlin.String): kotlin.String
     
     suspend fun `matrixToPermalink`(): kotlin.String
@@ -24008,7 +25015,8 @@ public interface RoomInterface {
      * [`Timeline`] they belong to, e.g. marking a thread as read from its root
      * and latest event ids. Note that this won't check whether sending the
      * receipt is necessary or valid (i.e. it can move a receipt backwards);
-     * prefer [`Timeline::send_single_receipt`] when a timeline is available.
+     * prefer [`crate::Timeline::send_read_receipt`] when a timeline is
+     * available.
      */
     suspend fun `sendSingleReceipt`(`receiptType`: ReceiptType, `thread`: ReceiptThread, `eventId`: kotlin.String)
     
@@ -24102,6 +25110,20 @@ public interface RoomInterface {
      * the [`TaskHandle`] to cancel the subscription.
      */
     fun `subscribeToCallDeclineEvents`(`rtcNotificationEventId`: kotlin.String, `listener`: CallDeclineListener): TaskHandle
+    
+    /**
+     * Subscribe to changes of the effective message retention policy of this
+     * room ([MSC1763](https://github.com/matrix-org/matrix-spec-proposals/pull/1763)).
+     *
+     * The listener is first called with the current effective retention
+     * policy, then whenever it changes, either because the cached homeserver
+     * retention configuration was updated or because the room's
+     * `m.room.retention` state event changed.
+     *
+     * This never makes a request to the homeserver. The policy is `None` while
+     * the homeserver's retention configuration was never fetched.
+     */
+    fun `subscribeToEffectiveRetention`(`listener`: EffectiveRetentionListener): TaskHandle
     
     suspend fun `subscribeToIdentityStatusChanges`(`listener`: IdentityStatusChangeListener): TaskHandle
     
@@ -24330,6 +25352,20 @@ public interface RoomInterface {
      * [`Client::is_sticky_events_supported`]: crate::client::Client::is_sticky_events_supported
      */
     suspend fun `sendStickyDelayedEvent`(`eventType`: kotlin.String, `content`: kotlin.String, `delayMs`: kotlin.ULong, `stickyDurationMs`: kotlin.ULong, `requestConfigOverride`: RequestConfigOverride? = null): kotlin.String
+    
+    /**
+     * Get the image packs that can be used in this room.
+     *
+     * The packs the user enabled globally come first, then the packs defined
+     * in this room, then the packs of the joined spaces it belongs to.
+     */
+    suspend fun `availableImagePacks`(`spaceService`: SpaceService): List<ImagePack>
+    
+    /**
+     * Get all the image packs defined in this room, including the ones
+     * without images, to manage them. They are sorted by state key.
+     */
+    suspend fun `roomImagePacks`(): List<ImagePack>
     
     /**
      * Subscribe to the message-like events of the given type in this room.
@@ -24611,7 +25647,7 @@ open class Room: Disposable, AutoCloseable, RoomInterface
         { future, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_complete_void(future, continuation) },
         { future -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_free_void(future) },
         // lift function
-        { Unit },
+        { },
         
         // Error FFI converter
         ClientException.ErrorHandler,
@@ -24648,7 +25684,7 @@ open class Room: Disposable, AutoCloseable, RoomInterface
         { future, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_complete_void(future, continuation) },
         { future -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_free_void(future) },
         // lift function
-        { Unit },
+        { },
         
         // Error FFI converter
         ClientException.ErrorHandler,
@@ -24687,7 +25723,7 @@ open class Room: Disposable, AutoCloseable, RoomInterface
         { future, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_complete_void(future, continuation) },
         { future -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_free_void(future) },
         // lift function
-        { Unit },
+        { },
         
         // Error FFI converter
         ClientException.ErrorHandler,
@@ -24718,7 +25754,7 @@ open class Room: Disposable, AutoCloseable, RoomInterface
         { future, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_complete_void(future, continuation) },
         { future -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_free_void(future) },
         // lift function
-        { Unit },
+        { },
         
         // Error FFI converter
         ClientException.ErrorHandler,
@@ -24749,7 +25785,7 @@ open class Room: Disposable, AutoCloseable, RoomInterface
         { future, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_complete_void(future, continuation) },
         { future -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_free_void(future) },
         // lift function
-        { Unit },
+        { },
         
         // Error FFI converter
         ClientException.ErrorHandler,
@@ -24797,7 +25833,7 @@ open class Room: Disposable, AutoCloseable, RoomInterface
         { future, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_complete_void(future, continuation) },
         { future -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_free_void(future) },
         // lift function
-        { Unit },
+        { },
         
         // Error FFI converter
         ClientException.ErrorHandler,
@@ -24822,7 +25858,7 @@ open class Room: Disposable, AutoCloseable, RoomInterface
         { future, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_complete_void(future, continuation) },
         { future -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_free_void(future) },
         // lift function
-        { Unit },
+        { },
         
         // Error FFI converter
         ClientException.ErrorHandler,
@@ -24910,7 +25946,7 @@ open class Room: Disposable, AutoCloseable, RoomInterface
         { future, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_complete_void(future, continuation) },
         { future -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_free_void(future) },
         // lift function
-        { Unit },
+        { },
         
         // Error FFI converter
         ClientException.ErrorHandler,
@@ -25048,7 +26084,7 @@ open class Room: Disposable, AutoCloseable, RoomInterface
         { future, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_complete_void(future, continuation) },
         { future -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_free_void(future) },
         // lift function
-        { Unit },
+        { },
         
         // Error FFI converter
         ClientException.ErrorHandler,
@@ -25078,7 +26114,7 @@ open class Room: Disposable, AutoCloseable, RoomInterface
         { future, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_complete_void(future, continuation) },
         { future -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_free_void(future) },
         // lift function
-        { Unit },
+        { },
         
         // Error FFI converter
         ClientException.ErrorHandler,
@@ -25101,7 +26137,7 @@ open class Room: Disposable, AutoCloseable, RoomInterface
         { future, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_complete_void(future, continuation) },
         { future -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_free_void(future) },
         // lift function
-        { Unit },
+        { },
         
         // Error FFI converter
         ClientException.ErrorHandler,
@@ -25259,7 +26295,7 @@ open class Room: Disposable, AutoCloseable, RoomInterface
         { future, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_complete_void(future, continuation) },
         { future -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_free_void(future) },
         // lift function
-        { Unit },
+        { },
         
         // Error FFI converter
         ClientException.ErrorHandler,
@@ -25296,7 +26332,7 @@ open class Room: Disposable, AutoCloseable, RoomInterface
         { future, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_complete_void(future, continuation) },
         { future -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_free_void(future) },
         // lift function
-        { Unit },
+        { },
         
         // Error FFI converter
         ClientException.ErrorHandler,
@@ -25364,7 +26400,7 @@ open class Room: Disposable, AutoCloseable, RoomInterface
         { future, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_complete_void(future, continuation) },
         { future -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_free_void(future) },
         // lift function
-        { Unit },
+        { },
         
         // Error FFI converter
         ClientException.ErrorHandler,
@@ -25543,7 +26579,7 @@ open class Room: Disposable, AutoCloseable, RoomInterface
         { future, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_complete_void(future, continuation) },
         { future -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_free_void(future) },
         // lift function
-        { Unit },
+        { },
         
         // Error FFI converter
         ClientException.ErrorHandler,
@@ -25572,8 +26608,60 @@ open class Room: Disposable, AutoCloseable, RoomInterface
         { future, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_complete_void(future, continuation) },
         { future -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_free_void(future) },
         // lift function
-        { Unit },
+        { },
         
+        // Error FFI converter
+        ClientException.ErrorHandler,
+    )
+    }
+
+    
+    /**
+     * Get a `matrix:` URI permalink to an event in this room.
+     */
+    @Throws(ClientException::class)
+    @Suppress("ASSIGNED_BUT_NEVER_ACCESSED_VARIABLE")
+    override suspend fun `matrixEventPermalink`(`eventId`: kotlin.String) : kotlin.String {
+        return uniffiRustCallAsync(
+        callWithHandle { uniffiHandle ->
+            UniffiLib.uniffi_matrix_sdk_ffi_fn_method_room_matrix_event_permalink(
+                uniffiHandle,
+                
+        FfiConverterString.lower(`eventId`),
+            )
+        },
+        { future, callback, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_poll_rust_buffer(future, callback, continuation) },
+        { future, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_complete_rust_buffer(future, continuation) },
+        { future -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_free_rust_buffer(future) },
+        // lift function
+        { FfiConverterString.lift(it) },
+        // Error FFI converter
+        ClientException.ErrorHandler,
+    )
+    }
+
+    
+    /**
+     * Get a `matrix:` URI permalink to this room.
+     *
+     * If `join` is true, the URI will contain the `action=join` parameter.
+     */
+    @Throws(ClientException::class)
+    @Suppress("ASSIGNED_BUT_NEVER_ACCESSED_VARIABLE")
+    override suspend fun `matrixPermalink`(`join`: kotlin.Boolean) : kotlin.String {
+        return uniffiRustCallAsync(
+        callWithHandle { uniffiHandle ->
+            UniffiLib.uniffi_matrix_sdk_ffi_fn_method_room_matrix_permalink(
+                uniffiHandle,
+                
+        FfiConverterBoolean.lower(`join`),
+            )
+        },
+        { future, callback, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_poll_rust_buffer(future, callback, continuation) },
+        { future, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_complete_rust_buffer(future, continuation) },
+        { future -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_free_rust_buffer(future) },
+        // lift function
+        { FfiConverterString.lift(it) },
         // Error FFI converter
         ClientException.ErrorHandler,
     )
@@ -25943,7 +27031,7 @@ open class Room: Disposable, AutoCloseable, RoomInterface
         { future, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_complete_void(future, continuation) },
         { future -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_free_void(future) },
         // lift function
-        { Unit },
+        { },
         
         // Error FFI converter
         ClientException.ErrorHandler,
@@ -25968,7 +27056,7 @@ open class Room: Disposable, AutoCloseable, RoomInterface
         { future, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_complete_void(future, continuation) },
         { future -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_free_void(future) },
         // lift function
-        { Unit },
+        { },
         
         // Error FFI converter
         ClientException.ErrorHandler,
@@ -26033,7 +27121,7 @@ open class Room: Disposable, AutoCloseable, RoomInterface
         { future, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_complete_void(future, continuation) },
         { future -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_free_void(future) },
         // lift function
-        { Unit },
+        { },
         
         // Error FFI converter
         ClientException.ErrorHandler,
@@ -26068,7 +27156,7 @@ open class Room: Disposable, AutoCloseable, RoomInterface
         { future, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_complete_void(future, continuation) },
         { future -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_free_void(future) },
         // lift function
-        { Unit },
+        { },
         
         // Error FFI converter
         ClientException.ErrorHandler,
@@ -26138,7 +27226,7 @@ open class Room: Disposable, AutoCloseable, RoomInterface
         { future, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_complete_void(future, continuation) },
         { future -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_free_void(future) },
         // lift function
-        { Unit },
+        { },
         
         // Error FFI converter
         ClientException.ErrorHandler,
@@ -26164,7 +27252,7 @@ open class Room: Disposable, AutoCloseable, RoomInterface
         { future, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_complete_void(future, continuation) },
         { future -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_free_void(future) },
         // lift function
-        { Unit },
+        { },
         
         // Error FFI converter
         LiveLocationException.ErrorHandler,
@@ -26218,7 +27306,8 @@ open class Room: Disposable, AutoCloseable, RoomInterface
      * [`Timeline`] they belong to, e.g. marking a thread as read from its root
      * and latest event ids. Note that this won't check whether sending the
      * receipt is necessary or valid (i.e. it can move a receipt backwards);
-     * prefer [`Timeline::send_single_receipt`] when a timeline is available.
+     * prefer [`crate::Timeline::send_read_receipt`] when a timeline is
+     * available.
      */
     @Throws(ClientException::class)
     @Suppress("ASSIGNED_BUT_NEVER_ACCESSED_VARIABLE")
@@ -26237,7 +27326,7 @@ open class Room: Disposable, AutoCloseable, RoomInterface
         { future, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_complete_void(future, continuation) },
         { future -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_free_void(future) },
         // lift function
-        { Unit },
+        { },
         
         // Error FFI converter
         ClientException.ErrorHandler,
@@ -26304,7 +27393,7 @@ open class Room: Disposable, AutoCloseable, RoomInterface
         { future, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_complete_void(future, continuation) },
         { future -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_free_void(future) },
         // lift function
-        { Unit },
+        { },
         
         // Error FFI converter
         ClientException.ErrorHandler,
@@ -26328,7 +27417,7 @@ open class Room: Disposable, AutoCloseable, RoomInterface
         { future, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_complete_void(future, continuation) },
         { future -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_free_void(future) },
         // lift function
-        { Unit },
+        { },
         
         // Error FFI converter
         ClientException.ErrorHandler,
@@ -26354,7 +27443,7 @@ open class Room: Disposable, AutoCloseable, RoomInterface
         { future, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_complete_void(future, continuation) },
         { future -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_free_void(future) },
         // lift function
-        { Unit },
+        { },
         
         // Error FFI converter
         ClientException.ErrorHandler,
@@ -26377,7 +27466,7 @@ open class Room: Disposable, AutoCloseable, RoomInterface
         { future, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_complete_void(future, continuation) },
         { future -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_free_void(future) },
         // lift function
-        { Unit },
+        { },
         
         // Error FFI converter
         ClientException.ErrorHandler,
@@ -26414,7 +27503,7 @@ open class Room: Disposable, AutoCloseable, RoomInterface
         { future, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_complete_void(future, continuation) },
         { future -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_free_void(future) },
         // lift function
-        { Unit },
+        { },
         
         // Error FFI converter
         ClientException.ErrorHandler,
@@ -26440,7 +27529,7 @@ open class Room: Disposable, AutoCloseable, RoomInterface
         { future, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_complete_void(future, continuation) },
         { future -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_free_void(future) },
         // lift function
-        { Unit },
+        { },
         
         // Error FFI converter
         ClientException.ErrorHandler,
@@ -26467,7 +27556,7 @@ open class Room: Disposable, AutoCloseable, RoomInterface
         { future, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_complete_void(future, continuation) },
         { future -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_free_void(future) },
         // lift function
-        { Unit },
+        { },
         
         // Error FFI converter
         ClientException.ErrorHandler,
@@ -26552,7 +27641,7 @@ open class Room: Disposable, AutoCloseable, RoomInterface
         { future, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_complete_void(future, continuation) },
         { future -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_free_void(future) },
         // lift function
-        { Unit },
+        { },
         
         // Error FFI converter
         LiveLocationException.ErrorHandler,
@@ -26576,6 +27665,32 @@ open class Room: Disposable, AutoCloseable, RoomInterface
         
         FfiConverterString.lower(`rtcNotificationEventId`),
         FfiConverterTypeCallDeclineListener.lower(`listener`),_status)
+}
+    }
+    )
+    }
+    
+
+    
+    /**
+     * Subscribe to changes of the effective message retention policy of this
+     * room ([MSC1763](https://github.com/matrix-org/matrix-spec-proposals/pull/1763)).
+     *
+     * The listener is first called with the current effective retention
+     * policy, then whenever it changes, either because the cached homeserver
+     * retention configuration was updated or because the room's
+     * `m.room.retention` state event changed.
+     *
+     * This never makes a request to the homeserver. The policy is `None` while
+     * the homeserver's retention configuration was never fetched.
+     */override fun `subscribeToEffectiveRetention`(`listener`: EffectiveRetentionListener): TaskHandle {
+            return FfiConverterTypeTaskHandle.lift(
+    callWithHandle {
+    uniffiRustCall() { _status ->
+    UniffiLib.uniffi_matrix_sdk_ffi_fn_method_room_subscribe_to_effective_retention(
+        it,
+        
+        FfiConverterTypeEffectiveRetentionListener.lower(`listener`),_status)
 }
     }
     )
@@ -26866,7 +27981,7 @@ open class Room: Disposable, AutoCloseable, RoomInterface
         { future, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_complete_void(future, continuation) },
         { future -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_free_void(future) },
         // lift function
-        { Unit },
+        { },
         
         // Error FFI converter
         ClientException.ErrorHandler,
@@ -26890,7 +28005,7 @@ open class Room: Disposable, AutoCloseable, RoomInterface
         { future, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_complete_void(future, continuation) },
         { future -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_free_void(future) },
         // lift function
-        { Unit },
+        { },
         
         // Error FFI converter
         ClientException.ErrorHandler,
@@ -26919,7 +28034,7 @@ open class Room: Disposable, AutoCloseable, RoomInterface
         { future, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_complete_void(future, continuation) },
         { future -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_free_void(future) },
         // lift function
-        { Unit },
+        { },
         
         // Error FFI converter
         ClientException.ErrorHandler,
@@ -26945,7 +28060,7 @@ open class Room: Disposable, AutoCloseable, RoomInterface
         { future, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_complete_void(future, continuation) },
         { future -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_free_void(future) },
         // lift function
-        { Unit },
+        { },
         
         // Error FFI converter
         ClientException.ErrorHandler,
@@ -26971,7 +28086,7 @@ open class Room: Disposable, AutoCloseable, RoomInterface
         { future, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_complete_void(future, continuation) },
         { future -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_free_void(future) },
         // lift function
-        { Unit },
+        { },
         
         // Error FFI converter
         ClientException.ErrorHandler,
@@ -26994,7 +28109,7 @@ open class Room: Disposable, AutoCloseable, RoomInterface
         { future, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_complete_void(future, continuation) },
         { future -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_free_void(future) },
         // lift function
-        { Unit },
+        { },
         
         // Error FFI converter
         ClientException.ErrorHandler,
@@ -27020,7 +28135,7 @@ open class Room: Disposable, AutoCloseable, RoomInterface
         { future, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_complete_void(future, continuation) },
         { future -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_free_void(future) },
         // lift function
-        { Unit },
+        { },
         
         // Error FFI converter
         ClientException.ErrorHandler,
@@ -27060,7 +28175,7 @@ open class Room: Disposable, AutoCloseable, RoomInterface
         { future, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_complete_void(future, continuation) },
         { future -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_free_void(future) },
         // lift function
-        { Unit },
+        { },
         
         // Error FFI converter
         ClientException.ErrorHandler,
@@ -27096,7 +28211,7 @@ open class Room: Disposable, AutoCloseable, RoomInterface
         { future, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_complete_void(future, continuation) },
         { future -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_free_void(future) },
         // lift function
-        { Unit },
+        { },
         
         // Error FFI converter
         ClientException.ErrorHandler,
@@ -27259,6 +28374,59 @@ open class Room: Disposable, AutoCloseable, RoomInterface
         { future -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_free_rust_buffer(future) },
         // lift function
         { FfiConverterString.lift(it) },
+        // Error FFI converter
+        ClientException.ErrorHandler,
+    )
+    }
+
+    
+    /**
+     * Get the image packs that can be used in this room.
+     *
+     * The packs the user enabled globally come first, then the packs defined
+     * in this room, then the packs of the joined spaces it belongs to.
+     */
+    @Throws(ClientException::class)
+    @Suppress("ASSIGNED_BUT_NEVER_ACCESSED_VARIABLE")
+    override suspend fun `availableImagePacks`(`spaceService`: SpaceService) : List<ImagePack> {
+        return uniffiRustCallAsync(
+        callWithHandle { uniffiHandle ->
+            UniffiLib.uniffi_matrix_sdk_ffi_fn_method_room_available_image_packs(
+                uniffiHandle,
+                
+        FfiConverterTypeSpaceService.lower(`spaceService`),
+            )
+        },
+        { future, callback, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_poll_rust_buffer(future, callback, continuation) },
+        { future, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_complete_rust_buffer(future, continuation) },
+        { future -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_free_rust_buffer(future) },
+        // lift function
+        { FfiConverterSequenceTypeImagePack.lift(it) },
+        // Error FFI converter
+        ClientException.ErrorHandler,
+    )
+    }
+
+    
+    /**
+     * Get all the image packs defined in this room, including the ones
+     * without images, to manage them. They are sorted by state key.
+     */
+    @Throws(ClientException::class)
+    @Suppress("ASSIGNED_BUT_NEVER_ACCESSED_VARIABLE")
+    override suspend fun `roomImagePacks`() : List<ImagePack> {
+        return uniffiRustCallAsync(
+        callWithHandle { uniffiHandle ->
+            UniffiLib.uniffi_matrix_sdk_ffi_fn_method_room_room_image_packs(
+                uniffiHandle,
+                
+            )
+        },
+        { future, callback, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_poll_rust_buffer(future, callback, continuation) },
+        { future, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_complete_rust_buffer(future, continuation) },
+        { future -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_free_rust_buffer(future) },
+        // lift function
+        { FfiConverterSequenceTypeImagePack.lift(it) },
         // Error FFI converter
         ClientException.ErrorHandler,
     )
@@ -27740,7 +28908,7 @@ open class RoomDirectorySearch: Disposable, AutoCloseable, RoomDirectorySearchIn
         { future, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_complete_void(future, continuation) },
         { future -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_free_void(future) },
         // lift function
-        { Unit },
+        { },
         
         // Error FFI converter
         ClientException.ErrorHandler,
@@ -27802,7 +28970,7 @@ open class RoomDirectorySearch: Disposable, AutoCloseable, RoomDirectorySearchIn
         { future, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_complete_void(future, continuation) },
         { future -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_free_void(future) },
         // lift function
-        { Unit },
+        { },
         
         // Error FFI converter
         ClientException.ErrorHandler,
@@ -28959,7 +30127,7 @@ open class RoomListService: Disposable, AutoCloseable, RoomListServiceInterface
         { future, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_complete_void(future, continuation) },
         { future -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_free_void(future) },
         // lift function
-        { Unit },
+        { },
         
         // Error FFI converter
         RoomListException.ErrorHandler,
@@ -28997,7 +30165,7 @@ open class RoomListService: Disposable, AutoCloseable, RoomListServiceInterface
         { future, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_complete_void(future, continuation) },
         { future -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_free_void(future) },
         // lift function
-        { Unit },
+        { },
         
         // Error FFI converter
         RoomListException.ErrorHandler,
@@ -30617,7 +31785,7 @@ open class RoomPreview: Disposable, AutoCloseable, RoomPreviewInterface
         { future, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_complete_void(future, continuation) },
         { future -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_free_void(future) },
         // lift function
-        { Unit },
+        { },
         
         // Error FFI converter
         ClientException.ErrorHandler,
@@ -30687,7 +31855,7 @@ open class RoomPreview: Disposable, AutoCloseable, RoomPreviewInterface
         { future, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_complete_void(future, continuation) },
         { future -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_free_void(future) },
         // lift function
-        { Unit },
+        { },
         
         // Error FFI converter
         ClientException.ErrorHandler,
@@ -31010,7 +32178,7 @@ open class SearchService: Disposable, AutoCloseable, SearchServiceInterface
         { future, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_complete_void(future, continuation) },
         { future -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_free_void(future) },
         // lift function
-        { Unit },
+        { },
         
         // Error FFI converter
         ClientException.ErrorHandler,
@@ -31054,7 +32222,7 @@ open class SearchService: Disposable, AutoCloseable, SearchServiceInterface
         { future, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_complete_void(future, continuation) },
         { future -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_free_void(future) },
         // lift function
-        { Unit },
+        { },
         
         // Error FFI converter
         ClientException.ErrorHandler,
@@ -32015,7 +33183,7 @@ open class SendAttachmentJoinHandle: Disposable, AutoCloseable, SendAttachmentJo
         { future, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_complete_void(future, continuation) },
         { future -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_free_void(future) },
         // lift function
-        { Unit },
+        { },
         
         // Error FFI converter
         RoomException.ErrorHandler,
@@ -32313,7 +33481,7 @@ open class SendGalleryJoinHandle: Disposable, AutoCloseable, SendGalleryJoinHand
         { future, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_complete_void(future, continuation) },
         { future -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_free_void(future) },
         // lift function
-        { Unit },
+        { },
         
         // Error FFI converter
         RoomException.ErrorHandler,
@@ -32657,7 +33825,7 @@ open class SendHandle: Disposable, AutoCloseable, SendHandleInterface
         { future, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_complete_void(future, continuation) },
         { future -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_free_void(future) },
         // lift function
-        { Unit },
+        { },
         
         // Error FFI converter
         ClientException.ErrorHandler,
@@ -32979,7 +34147,7 @@ open class SessionVerificationController: Disposable, AutoCloseable, SessionVeri
         { future, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_complete_void(future, continuation) },
         { future -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_free_void(future) },
         // lift function
-        { Unit },
+        { },
         
         // Error FFI converter
         ClientException.ErrorHandler,
@@ -33010,7 +34178,7 @@ open class SessionVerificationController: Disposable, AutoCloseable, SessionVeri
         { future, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_complete_void(future, continuation) },
         { future -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_free_void(future) },
         // lift function
-        { Unit },
+        { },
         
         // Error FFI converter
         ClientException.ErrorHandler,
@@ -33035,7 +34203,7 @@ open class SessionVerificationController: Disposable, AutoCloseable, SessionVeri
         { future, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_complete_void(future, continuation) },
         { future -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_free_void(future) },
         // lift function
-        { Unit },
+        { },
         
         // Error FFI converter
         ClientException.ErrorHandler,
@@ -33060,7 +34228,7 @@ open class SessionVerificationController: Disposable, AutoCloseable, SessionVeri
         { future, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_complete_void(future, continuation) },
         { future -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_free_void(future) },
         // lift function
-        { Unit },
+        { },
         
         // Error FFI converter
         ClientException.ErrorHandler,
@@ -33085,7 +34253,7 @@ open class SessionVerificationController: Disposable, AutoCloseable, SessionVeri
         { future, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_complete_void(future, continuation) },
         { future -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_free_void(future) },
         // lift function
-        { Unit },
+        { },
         
         // Error FFI converter
         ClientException.ErrorHandler,
@@ -33126,7 +34294,7 @@ open class SessionVerificationController: Disposable, AutoCloseable, SessionVeri
         { future, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_complete_void(future, continuation) },
         { future -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_free_void(future) },
         // lift function
-        { Unit },
+        { },
         
         // Error FFI converter
         ClientException.ErrorHandler,
@@ -33152,7 +34320,7 @@ open class SessionVerificationController: Disposable, AutoCloseable, SessionVeri
         { future, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_complete_void(future, continuation) },
         { future -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_free_void(future) },
         // lift function
-        { Unit },
+        { },
         
         // Error FFI converter
         ClientException.ErrorHandler,
@@ -33207,7 +34375,7 @@ open class SessionVerificationController: Disposable, AutoCloseable, SessionVeri
         { future, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_complete_void(future, continuation) },
         { future -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_free_void(future) },
         // lift function
-        { Unit },
+        { },
         
         // Error FFI converter
         ClientException.ErrorHandler,
@@ -33813,7 +34981,7 @@ open class SpaceRoomList: Disposable, AutoCloseable, SpaceRoomListInterface
         { future, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_complete_void(future, continuation) },
         { future -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_free_void(future) },
         // lift function
-        { Unit },
+        { },
         
         // Error FFI converter
         ClientException.ErrorHandler,
@@ -33860,7 +35028,7 @@ open class SpaceRoomList: Disposable, AutoCloseable, SpaceRoomListInterface
         { future, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_complete_void(future, continuation) },
         { future -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_free_void(future) },
         // lift function
-        { Unit },
+        { },
         
         // Error FFI converter
         UniffiNullRustCallStatusErrorHandler,
@@ -34342,7 +35510,7 @@ open class SpaceService: Disposable, AutoCloseable, SpaceServiceInterface
         { future, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_complete_void(future, continuation) },
         { future -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_free_void(future) },
         // lift function
-        { Unit },
+        { },
         
         // Error FFI converter
         ClientException.ErrorHandler,
@@ -34514,7 +35682,7 @@ open class SpaceService: Disposable, AutoCloseable, SpaceServiceInterface
         { future, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_complete_void(future, continuation) },
         { future -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_free_void(future) },
         // lift function
-        { Unit },
+        { },
         
         // Error FFI converter
         ClientException.ErrorHandler,
@@ -35820,7 +36988,7 @@ open class SsoHandler: Disposable, AutoCloseable, SsoHandlerInterface
         { future, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_complete_void(future, continuation) },
         { future -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_free_void(future) },
         // lift function
-        { Unit },
+        { },
         
         // Error FFI converter
         SsoException.ErrorHandler,
@@ -36123,7 +37291,7 @@ open class SyncService: Disposable, AutoCloseable, SyncServiceInterface
         { future, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_complete_void(future, continuation) },
         { future -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_free_void(future) },
         // lift function
-        { Unit },
+        { },
         
         // Error FFI converter
         UniffiNullRustCallStatusErrorHandler,
@@ -36157,7 +37325,7 @@ open class SyncService: Disposable, AutoCloseable, SyncServiceInterface
         { future, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_complete_void(future, continuation) },
         { future -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_free_void(future) },
         // lift function
-        { Unit },
+        { },
         
         // Error FFI converter
         UniffiNullRustCallStatusErrorHandler,
@@ -36192,7 +37360,7 @@ open class SyncService: Disposable, AutoCloseable, SyncServiceInterface
         { future, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_complete_void(future, continuation) },
         { future -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_free_void(future) },
         // lift function
-        { Unit },
+        { },
         
         // Error FFI converter
         UniffiNullRustCallStatusErrorHandler,
@@ -37009,7 +38177,7 @@ public object FfiConverterTypeTaskHandle: FfiConverter<TaskHandle, Long> {
  * state publisher, making it straightforward to build reactive UIs on top of
  * the thread list.
  *
- * Obtain an instance via [`Room::thread_list_service`].
+ * Obtain an instance via [`crate::Room::thread_list_service`].
  */
 public interface ThreadListServiceInterface {
     
@@ -37069,7 +38237,7 @@ public interface ThreadListServiceInterface {
  * state publisher, making it straightforward to build reactive UIs on top of
  * the thread list.
  *
- * Obtain an instance via [`Room::thread_list_service`].
+ * Obtain an instance via [`crate::Room::thread_list_service`].
  */
 open class ThreadListService: Disposable, AutoCloseable, ThreadListServiceInterface
 {
@@ -37209,7 +38377,7 @@ open class ThreadListService: Disposable, AutoCloseable, ThreadListServiceInterf
         { future, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_complete_void(future, continuation) },
         { future -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_free_void(future) },
         // lift function
-        { Unit },
+        { },
         
         // Error FFI converter
         ClientException.ErrorHandler,
@@ -37253,7 +38421,7 @@ open class ThreadListService: Disposable, AutoCloseable, ThreadListServiceInterf
         { future, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_complete_void(future, continuation) },
         { future -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_free_void(future) },
         // lift function
-        { Unit },
+        { },
         
         // Error FFI converter
         UniffiNullRustCallStatusErrorHandler,
@@ -37758,6 +38926,15 @@ public interface TimelineInterface {
     suspend fun `fetchMembers`()
     
     /**
+     * Get the ID of the closest visible event at or before the user's
+     * `m.fully_read` marker, or the marker's own event ID if neither is
+     * loaded.
+     *
+     * See [`matrix_sdk_ui::timeline::Timeline::fully_read_event_id`].
+     */
+    fun `fullyReadEventId`(): kotlin.String?
+    
+    /**
      * Get the current timeline item for the given event ID, if any.
      *
      * Will return a remote event, _or_ a local echo that has been sent but not
@@ -37896,6 +39073,20 @@ public interface TimelineInterface {
     suspend fun `sendReply`(`msg`: RoomMessageEventContentWithoutRelation, `eventId`: kotlin.String): SendHandle
     
     /**
+     * Sends an already uploaded image as a sticker, such as one of the images
+     * of an image pack.
+     *
+     * In a threaded timeline, the sticker is sent in the thread.
+     *
+     * # Arguments
+     *
+     * - `body` - A textual description of the sticker.
+     * - `url` - The `mxc://` URL of the image.
+     * - `info` - Metadata about the image, if known.
+     */
+    suspend fun `sendSticker`(`body`: kotlin.String, `url`: kotlin.String, `info`: ImageInfo?): SendHandle
+    
+    /**
      * Deprecated: use [`Self::send_attachment`] with `AttachmentKind::Video`.
      */
     fun `sendVideo`(`params`: UploadParameters, `thumbnailSource`: UploadSource?, `videoInfo`: VideoInfo): SendAttachmentJoinHandle
@@ -37912,6 +39103,14 @@ public interface TimelineInterface {
     suspend fun `sendWithExtraContent`(`msg`: RoomMessageEventContentWithoutRelation, `extraContentJson`: kotlin.String?): SendHandle
     
     suspend fun `subscribeToBackPaginationStatus`(`listener`: PaginationStatusListener): TaskHandle
+    
+    /**
+     * Subscribe to changes of [`Self::fully_read_event_id`]. The listener is
+     * called with the current value right away.
+     *
+     * See [`matrix_sdk_ui::timeline::Timeline::subscribe_fully_read_event_id`].
+     */
+    fun `subscribeToFullyReadEventId`(`listener`: FullyReadEventIdListener): TaskHandle
     
     /**
      * Toggle a reaction on an event.
@@ -38139,7 +39338,7 @@ open class Timeline: Disposable, AutoCloseable, TimelineInterface
         { future, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_complete_void(future, continuation) },
         { future -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_free_void(future) },
         // lift function
-        { Unit },
+        { },
         
         // Error FFI converter
         ClientException.ErrorHandler,
@@ -38173,7 +39372,7 @@ open class Timeline: Disposable, AutoCloseable, TimelineInterface
         { future, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_complete_void(future, continuation) },
         { future -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_free_void(future) },
         // lift function
-        { Unit },
+        { },
         
         // Error FFI converter
         ClientException.ErrorHandler,
@@ -38233,7 +39432,7 @@ open class Timeline: Disposable, AutoCloseable, TimelineInterface
         { future, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_complete_void(future, continuation) },
         { future -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_free_void(future) },
         // lift function
-        { Unit },
+        { },
         
         // Error FFI converter
         ClientException.ErrorHandler,
@@ -38257,7 +39456,7 @@ open class Timeline: Disposable, AutoCloseable, TimelineInterface
         { future, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_complete_void(future, continuation) },
         { future -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_free_void(future) },
         // lift function
-        { Unit },
+        { },
         
         // Error FFI converter
         ClientException.ErrorHandler,
@@ -38280,7 +39479,7 @@ open class Timeline: Disposable, AutoCloseable, TimelineInterface
         { future, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_complete_void(future, continuation) },
         { future -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_free_void(future) },
         // lift function
-        { Unit },
+        { },
         
         // Error FFI converter
         ClientException.ErrorHandler,
@@ -38301,12 +39500,32 @@ open class Timeline: Disposable, AutoCloseable, TimelineInterface
         { future, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_complete_void(future, continuation) },
         { future -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_free_void(future) },
         // lift function
-        { Unit },
+        { },
         
         // Error FFI converter
         UniffiNullRustCallStatusErrorHandler,
     )
     }
+
+    
+    /**
+     * Get the ID of the closest visible event at or before the user's
+     * `m.fully_read` marker, or the marker's own event ID if neither is
+     * loaded.
+     *
+     * See [`matrix_sdk_ui::timeline::Timeline::fully_read_event_id`].
+     */override fun `fullyReadEventId`(): kotlin.String? {
+            return FfiConverterOptionalString.lift(
+    callWithHandle {
+    uniffiRustCall() { _status ->
+    UniffiLib.uniffi_matrix_sdk_ffi_fn_method_timeline_fully_read_event_id(
+        it,
+        _status)
+}
+    }
+    )
+    }
+    
 
     
     /**
@@ -38424,7 +39643,7 @@ open class Timeline: Disposable, AutoCloseable, TimelineInterface
         { future, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_complete_void(future, continuation) },
         { future -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_free_void(future) },
         // lift function
-        { Unit },
+        { },
         
         // Error FFI converter
         ClientException.ErrorHandler,
@@ -38542,7 +39761,7 @@ open class Timeline: Disposable, AutoCloseable, TimelineInterface
         { future, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_complete_void(future, continuation) },
         { future -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_free_void(future) },
         // lift function
-        { Unit },
+        { },
         
         // Error FFI converter
         ClientException.ErrorHandler,
@@ -38722,7 +39941,7 @@ open class Timeline: Disposable, AutoCloseable, TimelineInterface
         { future, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_complete_void(future, continuation) },
         { future -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_free_void(future) },
         // lift function
-        { Unit },
+        { },
         
         // Error FFI converter
         ClientException.ErrorHandler,
@@ -38746,7 +39965,7 @@ open class Timeline: Disposable, AutoCloseable, TimelineInterface
         { future, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_complete_void(future, continuation) },
         { future -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_free_void(future) },
         // lift function
-        { Unit },
+        { },
         
         // Error FFI converter
         ClientException.ErrorHandler,
@@ -38770,7 +39989,7 @@ open class Timeline: Disposable, AutoCloseable, TimelineInterface
         { future, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_complete_void(future, continuation) },
         { future -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_free_void(future) },
         // lift function
-        { Unit },
+        { },
         
         // Error FFI converter
         ClientException.ErrorHandler,
@@ -38795,6 +40014,42 @@ open class Timeline: Disposable, AutoCloseable, TimelineInterface
                 
         FfiConverterTypeRoomMessageEventContentWithoutRelation.lower(`msg`),
         FfiConverterString.lower(`eventId`),
+            )
+        },
+        { future, callback, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_poll_u64(future, callback, continuation) },
+        { future, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_complete_u64(future, continuation) },
+        { future -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_free_u64(future) },
+        // lift function
+        { FfiConverterTypeSendHandle.lift(it) },
+        // Error FFI converter
+        ClientException.ErrorHandler,
+    )
+    }
+
+    
+    /**
+     * Sends an already uploaded image as a sticker, such as one of the images
+     * of an image pack.
+     *
+     * In a threaded timeline, the sticker is sent in the thread.
+     *
+     * # Arguments
+     *
+     * - `body` - A textual description of the sticker.
+     * - `url` - The `mxc://` URL of the image.
+     * - `info` - Metadata about the image, if known.
+     */
+    @Throws(ClientException::class)
+    @Suppress("ASSIGNED_BUT_NEVER_ACCESSED_VARIABLE")
+    override suspend fun `sendSticker`(`body`: kotlin.String, `url`: kotlin.String, `info`: ImageInfo?) : SendHandle {
+        return uniffiRustCallAsync(
+        callWithHandle { uniffiHandle ->
+            UniffiLib.uniffi_matrix_sdk_ffi_fn_method_timeline_send_sticker(
+                uniffiHandle,
+                
+        FfiConverterString.lower(`body`),
+        FfiConverterString.lower(`url`),
+        FfiConverterOptionalTypeImageInfo.lower(`info`),
             )
         },
         { future, callback, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_poll_u64(future, callback, continuation) },
@@ -38895,6 +40150,26 @@ open class Timeline: Disposable, AutoCloseable, TimelineInterface
         ClientException.ErrorHandler,
     )
     }
+
+    
+    /**
+     * Subscribe to changes of [`Self::fully_read_event_id`]. The listener is
+     * called with the current value right away.
+     *
+     * See [`matrix_sdk_ui::timeline::Timeline::subscribe_fully_read_event_id`].
+     */override fun `subscribeToFullyReadEventId`(`listener`: FullyReadEventIdListener): TaskHandle {
+            return FfiConverterTypeTaskHandle.lift(
+    callWithHandle {
+    uniffiRustCall() { _status ->
+    UniffiLib.uniffi_matrix_sdk_ffi_fn_method_timeline_subscribe_to_fully_read_event_id(
+        it,
+        
+        FfiConverterTypeFullyReadEventIdListener.lower(`listener`),_status)
+}
+    }
+    )
+    }
+    
 
     
     /**
@@ -40317,7 +41592,7 @@ open class UserIdentity: Disposable, AutoCloseable, UserIdentityInterface
         { future, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_complete_void(future, continuation) },
         { future -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_free_void(future) },
         // lift function
-        { Unit },
+        { },
         
         // Error FFI converter
         ClientException.ErrorHandler,
@@ -40365,7 +41640,7 @@ open class UserIdentity: Disposable, AutoCloseable, UserIdentityInterface
         { future, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_complete_void(future, continuation) },
         { future -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_free_void(future) },
         // lift function
-        { Unit },
+        { },
         
         // Error FFI converter
         ClientException.ErrorHandler,
@@ -40638,7 +41913,7 @@ open class WidgetDriver: Disposable, AutoCloseable, WidgetDriverInterface
         { future, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_complete_void(future, continuation) },
         { future -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_free_void(future) },
         // lift function
-        { Unit },
+        { },
         
         // Error FFI converter
         UniffiNullRustCallStatusErrorHandler,
@@ -42500,6 +43775,71 @@ public object FfiConverterTypeHttpPusherData: FfiConverterRustBuffer<HttpPusherD
 
 
 
+data class HttpSettings (
+    var `disableSslVerification`: kotlin.Boolean = false 
+    , 
+    var `proxy`: kotlin.String? = null 
+    , 
+    var `userAgent`: kotlin.String? = null 
+    , 
+    var `additionalRootCertificates`: List<HttpCertificate>? = null 
+    , 
+    var `disableBuiltInRootCertificates`: kotlin.Boolean = false 
+    
+): Disposable{
+    
+
+    
+
+    
+    @Suppress("UNNECESSARY_SAFE_CALL") // codegen is much simpler if we unconditionally emit safe calls here
+    override fun destroy() {
+        
+    Disposable.destroy(
+        this.`disableSslVerification`,
+        this.`proxy`,
+        this.`userAgent`,
+        this.`additionalRootCertificates`,
+        this.`disableBuiltInRootCertificates`
+    )
+    }
+    
+    companion object
+}
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypeHttpSettings: FfiConverterRustBuffer<HttpSettings> {
+    override fun read(buf: ByteBuffer): HttpSettings {
+        return HttpSettings(
+            FfiConverterBoolean.read(buf),
+            FfiConverterOptionalString.read(buf),
+            FfiConverterOptionalString.read(buf),
+            FfiConverterOptionalSequenceTypeHttpCertificate.read(buf),
+            FfiConverterBoolean.read(buf),
+        )
+    }
+
+    override fun allocationSize(value: HttpSettings) = (
+            FfiConverterBoolean.allocationSize(value.`disableSslVerification`) +
+            FfiConverterOptionalString.allocationSize(value.`proxy`) +
+            FfiConverterOptionalString.allocationSize(value.`userAgent`) +
+            FfiConverterOptionalSequenceTypeHttpCertificate.allocationSize(value.`additionalRootCertificates`) +
+            FfiConverterBoolean.allocationSize(value.`disableBuiltInRootCertificates`)
+    )
+
+    override fun write(value: HttpSettings, buf: ByteBuffer) {
+            FfiConverterBoolean.write(value.`disableSslVerification`, buf)
+            FfiConverterOptionalString.write(value.`proxy`, buf)
+            FfiConverterOptionalString.write(value.`userAgent`, buf)
+            FfiConverterOptionalSequenceTypeHttpCertificate.write(value.`additionalRootCertificates`, buf)
+            FfiConverterBoolean.write(value.`disableBuiltInRootCertificates`, buf)
+    }
+}
+
+
+
 data class IdentityStatusChange (
     /**
      * The user ID of the user whose identity status changed
@@ -42722,6 +44062,208 @@ public object FfiConverterTypeImageMessageContent: FfiConverterRustBuffer<ImageM
             FfiConverterOptionalString.write(value.`caption`, buf)
             FfiConverterOptionalTypeFormattedBody.write(value.`formattedCaption`, buf)
             FfiConverterTypeMediaSource.write(value.`source`, buf)
+            FfiConverterOptionalTypeImageInfo.write(value.`info`, buf)
+    }
+}
+
+
+
+/**
+ * An image pack, holding custom emoticons and/or stickers.
+ */
+data class ImagePack (
+    /**
+     * The room the pack is defined in.
+     */
+    var `roomId`: kotlin.String
+    , 
+    /**
+     * The state key of the pack's state event, identifying it within its
+     * room.
+     */
+    var `stateKey`: kotlin.String
+    , 
+    /**
+     * The name to display for the pack: its own display name if it has one,
+     * otherwise the name of its room. `None` only if neither has a name.
+     */
+    var `displayName`: kotlin.String?
+    , 
+    /**
+     * The `mxc://` URL of the avatar to display for the pack: its own avatar
+     * if it has one, otherwise the avatar of its room. `None` only if neither
+     * has an avatar.
+     */
+    var `avatarUrl`: kotlin.String?
+    , 
+    /**
+     * Whether the pack's images can be used as inline emoticons.
+     */
+    var `isEmoticonPack`: kotlin.Boolean
+    , 
+    /**
+     * Whether the pack's images can be sent as stickers.
+     */
+    var `isStickerPack`: kotlin.Boolean
+    , 
+    /**
+     * Whether the user enabled the pack globally, making it usable in all
+     * the rooms.
+     */
+    var `isEnabledGlobally`: kotlin.Boolean
+    , 
+    /**
+     * An attribution for the pack, crediting its original author or source
+     * for example.
+     */
+    var `attribution`: kotlin.String?
+    , 
+    /**
+     * The pack's images.
+     */
+    var `images`: List<ImagePackImage>
+    
+): Disposable{
+    
+
+    
+
+    
+    @Suppress("UNNECESSARY_SAFE_CALL") // codegen is much simpler if we unconditionally emit safe calls here
+    override fun destroy() {
+        
+    Disposable.destroy(
+        this.`roomId`,
+        this.`stateKey`,
+        this.`displayName`,
+        this.`avatarUrl`,
+        this.`isEmoticonPack`,
+        this.`isStickerPack`,
+        this.`isEnabledGlobally`,
+        this.`attribution`,
+        this.`images`
+    )
+    }
+    
+    companion object
+}
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypeImagePack: FfiConverterRustBuffer<ImagePack> {
+    override fun read(buf: ByteBuffer): ImagePack {
+        return ImagePack(
+            FfiConverterString.read(buf),
+            FfiConverterString.read(buf),
+            FfiConverterOptionalString.read(buf),
+            FfiConverterOptionalString.read(buf),
+            FfiConverterBoolean.read(buf),
+            FfiConverterBoolean.read(buf),
+            FfiConverterBoolean.read(buf),
+            FfiConverterOptionalString.read(buf),
+            FfiConverterSequenceTypeImagePackImage.read(buf),
+        )
+    }
+
+    override fun allocationSize(value: ImagePack) = (
+            FfiConverterString.allocationSize(value.`roomId`) +
+            FfiConverterString.allocationSize(value.`stateKey`) +
+            FfiConverterOptionalString.allocationSize(value.`displayName`) +
+            FfiConverterOptionalString.allocationSize(value.`avatarUrl`) +
+            FfiConverterBoolean.allocationSize(value.`isEmoticonPack`) +
+            FfiConverterBoolean.allocationSize(value.`isStickerPack`) +
+            FfiConverterBoolean.allocationSize(value.`isEnabledGlobally`) +
+            FfiConverterOptionalString.allocationSize(value.`attribution`) +
+            FfiConverterSequenceTypeImagePackImage.allocationSize(value.`images`)
+    )
+
+    override fun write(value: ImagePack, buf: ByteBuffer) {
+            FfiConverterString.write(value.`roomId`, buf)
+            FfiConverterString.write(value.`stateKey`, buf)
+            FfiConverterOptionalString.write(value.`displayName`, buf)
+            FfiConverterOptionalString.write(value.`avatarUrl`, buf)
+            FfiConverterBoolean.write(value.`isEmoticonPack`, buf)
+            FfiConverterBoolean.write(value.`isStickerPack`, buf)
+            FfiConverterBoolean.write(value.`isEnabledGlobally`, buf)
+            FfiConverterOptionalString.write(value.`attribution`, buf)
+            FfiConverterSequenceTypeImagePackImage.write(value.`images`, buf)
+    }
+}
+
+
+
+/**
+ * An image of an [`ImagePack`].
+ */
+data class ImagePackImage (
+    /**
+     * The shortcode of the image, unique within its pack.
+     */
+    var `shortcode`: kotlin.String
+    , 
+    /**
+     * The `mxc://` URL of the image.
+     */
+    var `url`: kotlin.String
+    , 
+    /**
+     * A textual description of the image, falling back to its shortcode as
+     * the spec recommends. To be used as the `alt` of emoticons and the
+     * `body` of stickers.
+     */
+    var `body`: kotlin.String
+    , 
+    /**
+     * Metadata about the image, to be used as the `info` of the `m.sticker`
+     * events it's sent as.
+     */
+    var `info`: ImageInfo?
+    
+): Disposable{
+    
+
+    
+
+    
+    @Suppress("UNNECESSARY_SAFE_CALL") // codegen is much simpler if we unconditionally emit safe calls here
+    override fun destroy() {
+        
+    Disposable.destroy(
+        this.`shortcode`,
+        this.`url`,
+        this.`body`,
+        this.`info`
+    )
+    }
+    
+    companion object
+}
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypeImagePackImage: FfiConverterRustBuffer<ImagePackImage> {
+    override fun read(buf: ByteBuffer): ImagePackImage {
+        return ImagePackImage(
+            FfiConverterString.read(buf),
+            FfiConverterString.read(buf),
+            FfiConverterString.read(buf),
+            FfiConverterOptionalTypeImageInfo.read(buf),
+        )
+    }
+
+    override fun allocationSize(value: ImagePackImage) = (
+            FfiConverterString.allocationSize(value.`shortcode`) +
+            FfiConverterString.allocationSize(value.`url`) +
+            FfiConverterString.allocationSize(value.`body`) +
+            FfiConverterOptionalTypeImageInfo.allocationSize(value.`info`)
+    )
+
+    override fun write(value: ImagePackImage, buf: ByteBuffer) {
+            FfiConverterString.write(value.`shortcode`, buf)
+            FfiConverterString.write(value.`url`, buf)
+            FfiConverterString.write(value.`body`, buf)
             FfiConverterOptionalTypeImageInfo.write(value.`info`, buf)
     }
 }
@@ -43927,6 +45469,12 @@ data class NotificationRoomInfo (
     var `isSpace`: kotlin.Boolean
     , 
     var `isDm`: kotlin.Boolean
+    , 
+    /**
+     * Whether the current user is allowed to send an `m.room.message` event
+     * in the room, according to the room's power levels.
+     */
+    var `canSendMessage`: kotlin.Boolean
     
 ){
     
@@ -43955,6 +45503,7 @@ public object FfiConverterTypeNotificationRoomInfo: FfiConverterRustBuffer<Notif
             FfiConverterBoolean.read(buf),
             FfiConverterBoolean.read(buf),
             FfiConverterBoolean.read(buf),
+            FfiConverterBoolean.read(buf),
         )
     }
 
@@ -43970,7 +45519,8 @@ public object FfiConverterTypeNotificationRoomInfo: FfiConverterRustBuffer<Notif
             FfiConverterOptionalBoolean.allocationSize(value.`isEncrypted`) +
             FfiConverterBoolean.allocationSize(value.`isDirect`) +
             FfiConverterBoolean.allocationSize(value.`isSpace`) +
-            FfiConverterBoolean.allocationSize(value.`isDm`)
+            FfiConverterBoolean.allocationSize(value.`isDm`) +
+            FfiConverterBoolean.allocationSize(value.`canSendMessage`)
     )
 
     override fun write(value: NotificationRoomInfo, buf: ByteBuffer) {
@@ -43986,6 +45536,7 @@ public object FfiConverterTypeNotificationRoomInfo: FfiConverterRustBuffer<Notif
             FfiConverterBoolean.write(value.`isDirect`, buf)
             FfiConverterBoolean.write(value.`isSpace`, buf)
             FfiConverterBoolean.write(value.`isDm`, buf)
+            FfiConverterBoolean.write(value.`canSendMessage`, buf)
     }
 }
 
@@ -44837,6 +46388,66 @@ public object FfiConverterTypePredecessorRoom: FfiConverterRustBuffer<Predecesso
 
 
 
+/**
+ * A user's presence, as reported by the homeserver.
+ */
+data class PresenceInfo (
+    var `presence`: PresenceState
+    , 
+    /**
+     * The user's status message, if they set one.
+     */
+    var `statusMsg`: kotlin.String?
+    , 
+    /**
+     * Whether the user is currently active.
+     */
+    var `currentlyActive`: kotlin.Boolean?
+    , 
+    /**
+     * How long ago, in milliseconds, the user last performed an action.
+     */
+    var `lastActiveAgoMs`: kotlin.ULong?
+    
+){
+    
+
+    
+
+    
+    companion object
+}
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypePresenceInfo: FfiConverterRustBuffer<PresenceInfo> {
+    override fun read(buf: ByteBuffer): PresenceInfo {
+        return PresenceInfo(
+            FfiConverterTypePresenceState.read(buf),
+            FfiConverterOptionalString.read(buf),
+            FfiConverterOptionalBoolean.read(buf),
+            FfiConverterOptionalULong.read(buf),
+        )
+    }
+
+    override fun allocationSize(value: PresenceInfo) = (
+            FfiConverterTypePresenceState.allocationSize(value.`presence`) +
+            FfiConverterOptionalString.allocationSize(value.`statusMsg`) +
+            FfiConverterOptionalBoolean.allocationSize(value.`currentlyActive`) +
+            FfiConverterOptionalULong.allocationSize(value.`lastActiveAgoMs`)
+    )
+
+    override fun write(value: PresenceInfo, buf: ByteBuffer) {
+            FfiConverterTypePresenceState.write(value.`presence`, buf)
+            FfiConverterOptionalString.write(value.`statusMsg`, buf)
+            FfiConverterOptionalBoolean.write(value.`currentlyActive`, buf)
+            FfiConverterOptionalULong.write(value.`lastActiveAgoMs`, buf)
+    }
+}
+
+
+
 data class PusherIdentifiers (
     var `pushkey`: kotlin.String
     , 
@@ -45062,6 +46673,12 @@ data class RequestConfig (
      * Base delay between retries.
      */
     var `maxRetryTime`: kotlin.ULong?
+    , 
+    /**
+     * Timeout for each read operation in milliseconds, which resets after a
+     * successful read. Defaults to 60 seconds.
+     */
+    var `readTimeout`: kotlin.ULong? = null 
     
 ){
     
@@ -45082,6 +46699,7 @@ public object FfiConverterTypeRequestConfig: FfiConverterRustBuffer<RequestConfi
             FfiConverterOptionalULong.read(buf),
             FfiConverterOptionalULong.read(buf),
             FfiConverterOptionalULong.read(buf),
+            FfiConverterOptionalULong.read(buf),
         )
     }
 
@@ -45089,7 +46707,8 @@ public object FfiConverterTypeRequestConfig: FfiConverterRustBuffer<RequestConfi
             FfiConverterOptionalULong.allocationSize(value.`retryLimit`) +
             FfiConverterOptionalULong.allocationSize(value.`timeout`) +
             FfiConverterOptionalULong.allocationSize(value.`maxConcurrentRequests`) +
-            FfiConverterOptionalULong.allocationSize(value.`maxRetryTime`)
+            FfiConverterOptionalULong.allocationSize(value.`maxRetryTime`) +
+            FfiConverterOptionalULong.allocationSize(value.`readTimeout`)
     )
 
     override fun write(value: RequestConfig, buf: ByteBuffer) {
@@ -45097,6 +46716,7 @@ public object FfiConverterTypeRequestConfig: FfiConverterRustBuffer<RequestConfi
             FfiConverterOptionalULong.write(value.`timeout`, buf)
             FfiConverterOptionalULong.write(value.`maxConcurrentRequests`, buf)
             FfiConverterOptionalULong.write(value.`maxRetryTime`, buf)
+            FfiConverterOptionalULong.write(value.`readTimeout`, buf)
     }
 }
 
@@ -45193,6 +46813,160 @@ public object FfiConverterTypeResolvedRoomAlias: FfiConverterRustBuffer<Resolved
     override fun write(value: ResolvedRoomAlias, buf: ByteBuffer) {
             FfiConverterString.write(value.`roomId`, buf)
             FfiConverterSequenceString.write(value.`servers`, buf)
+    }
+}
+
+
+
+/**
+ * The server's message retention policy configuration.
+ *
+ * See
+ * [MSC1763](https://github.com/matrix-org/matrix-spec-proposals/pull/1763)
+ * for more info.
+ */
+data class RetentionConfiguration (
+    /**
+     * The server's default retention policy (`"*"`), if any.
+     */
+    var `defaultPolicy`: RoomRetentionPolicy?
+    , 
+    /**
+     * Map between a room ID and the per-room override the server defines for
+     * that room.
+     */
+    var `roomPolicies`: Map<kotlin.String, RoomRetentionPolicy>
+    , 
+    /**
+     * Limits to apply to policies defined by `m.room.retention` state events.
+     */
+    var `limits`: RetentionLimits
+    
+){
+    
+
+    
+
+    
+    companion object
+}
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypeRetentionConfiguration: FfiConverterRustBuffer<RetentionConfiguration> {
+    override fun read(buf: ByteBuffer): RetentionConfiguration {
+        return RetentionConfiguration(
+            FfiConverterOptionalTypeRoomRetentionPolicy.read(buf),
+            FfiConverterMapStringTypeRoomRetentionPolicy.read(buf),
+            FfiConverterTypeRetentionLimits.read(buf),
+        )
+    }
+
+    override fun allocationSize(value: RetentionConfiguration) = (
+            FfiConverterOptionalTypeRoomRetentionPolicy.allocationSize(value.`defaultPolicy`) +
+            FfiConverterMapStringTypeRoomRetentionPolicy.allocationSize(value.`roomPolicies`) +
+            FfiConverterTypeRetentionLimits.allocationSize(value.`limits`)
+    )
+
+    override fun write(value: RetentionConfiguration, buf: ByteBuffer) {
+            FfiConverterOptionalTypeRoomRetentionPolicy.write(value.`defaultPolicy`, buf)
+            FfiConverterMapStringTypeRoomRetentionPolicy.write(value.`roomPolicies`, buf)
+            FfiConverterTypeRetentionLimits.write(value.`limits`, buf)
+    }
+}
+
+
+
+/**
+ * Global limits for the per-room retention policy lifetimes.
+ */
+data class RetentionLifetimeLimits (
+    /**
+     * The minimum accepted value for this limit.
+     */
+    var `min`: java.time.Duration?
+    , 
+    /**
+     * The maximum accepted value for this limit.
+     */
+    var `max`: java.time.Duration?
+    
+){
+    
+
+    
+
+    
+    companion object
+}
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypeRetentionLifetimeLimits: FfiConverterRustBuffer<RetentionLifetimeLimits> {
+    override fun read(buf: ByteBuffer): RetentionLifetimeLimits {
+        return RetentionLifetimeLimits(
+            FfiConverterOptionalDuration.read(buf),
+            FfiConverterOptionalDuration.read(buf),
+        )
+    }
+
+    override fun allocationSize(value: RetentionLifetimeLimits) = (
+            FfiConverterOptionalDuration.allocationSize(value.`min`) +
+            FfiConverterOptionalDuration.allocationSize(value.`max`)
+    )
+
+    override fun write(value: RetentionLifetimeLimits, buf: ByteBuffer) {
+            FfiConverterOptionalDuration.write(value.`min`, buf)
+            FfiConverterOptionalDuration.write(value.`max`, buf)
+    }
+}
+
+
+
+/**
+ * Limits to apply to policies defined by `m.room.retention` state events.
+ */
+data class RetentionLimits (
+    /**
+     * Limits to apply to the minimum lifetime of `m.room.retention` policies.
+     */
+    var `minLifetime`: RetentionLifetimeLimits?
+    , 
+    /**
+     * Limits to apply to the maximum lifetime of `m.room.retention` policies.
+     */
+    var `maxLifetime`: RetentionLifetimeLimits?
+    
+){
+    
+
+    
+
+    
+    companion object
+}
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypeRetentionLimits: FfiConverterRustBuffer<RetentionLimits> {
+    override fun read(buf: ByteBuffer): RetentionLimits {
+        return RetentionLimits(
+            FfiConverterOptionalTypeRetentionLifetimeLimits.read(buf),
+            FfiConverterOptionalTypeRetentionLifetimeLimits.read(buf),
+        )
+    }
+
+    override fun allocationSize(value: RetentionLimits) = (
+            FfiConverterOptionalTypeRetentionLifetimeLimits.allocationSize(value.`minLifetime`) +
+            FfiConverterOptionalTypeRetentionLifetimeLimits.allocationSize(value.`maxLifetime`)
+    )
+
+    override fun write(value: RetentionLimits, buf: ByteBuffer) {
+            FfiConverterOptionalTypeRetentionLifetimeLimits.write(value.`minLifetime`, buf)
+            FfiConverterOptionalTypeRetentionLifetimeLimits.write(value.`maxLifetime`, buf)
     }
 }
 
@@ -45445,11 +47219,6 @@ data class RoomInfo (
     var `numUnreadMentions`: kotlin.ULong
     , 
     /**
-     * Event ID of the user's `m.fully_read` marker for this room, if any.
-     */
-    var `fullyReadEventId`: kotlin.String?
-    , 
-    /**
      * The currently pinned event ids.
      */
     var `pinnedEventIds`: List<kotlin.String>
@@ -45526,7 +47295,6 @@ data class RoomInfo (
         this.`numUnreadMessages`,
         this.`numUnreadNotifications`,
         this.`numUnreadMentions`,
-        this.`fullyReadEventId`,
         this.`pinnedEventIds`,
         this.`joinRule`,
         this.`historyVisibility`,
@@ -45579,7 +47347,6 @@ public object FfiConverterTypeRoomInfo: FfiConverterRustBuffer<RoomInfo> {
             FfiConverterULong.read(buf),
             FfiConverterULong.read(buf),
             FfiConverterULong.read(buf),
-            FfiConverterOptionalString.read(buf),
             FfiConverterSequenceString.read(buf),
             FfiConverterOptionalTypeJoinRule.read(buf),
             FfiConverterTypeRoomHistoryVisibility.read(buf),
@@ -45624,7 +47391,6 @@ public object FfiConverterTypeRoomInfo: FfiConverterRustBuffer<RoomInfo> {
             FfiConverterULong.allocationSize(value.`numUnreadMessages`) +
             FfiConverterULong.allocationSize(value.`numUnreadNotifications`) +
             FfiConverterULong.allocationSize(value.`numUnreadMentions`) +
-            FfiConverterOptionalString.allocationSize(value.`fullyReadEventId`) +
             FfiConverterSequenceString.allocationSize(value.`pinnedEventIds`) +
             FfiConverterOptionalTypeJoinRule.allocationSize(value.`joinRule`) +
             FfiConverterTypeRoomHistoryVisibility.allocationSize(value.`historyVisibility`) +
@@ -45668,13 +47434,50 @@ public object FfiConverterTypeRoomInfo: FfiConverterRustBuffer<RoomInfo> {
             FfiConverterULong.write(value.`numUnreadMessages`, buf)
             FfiConverterULong.write(value.`numUnreadNotifications`, buf)
             FfiConverterULong.write(value.`numUnreadMentions`, buf)
-            FfiConverterOptionalString.write(value.`fullyReadEventId`, buf)
             FfiConverterSequenceString.write(value.`pinnedEventIds`, buf)
             FfiConverterOptionalTypeJoinRule.write(value.`joinRule`, buf)
             FfiConverterTypeRoomHistoryVisibility.write(value.`historyVisibility`, buf)
             FfiConverterOptionalTypeRoomPowerLevels.write(value.`powerLevels`, buf)
             FfiConverterOptionalString.write(value.`roomVersion`, buf)
             FfiConverterBoolean.write(value.`privilegedCreatorsRole`, buf)
+    }
+}
+
+
+
+data class RoomKeyImportSummary (
+    var `importedCount`: kotlin.ULong
+    , 
+    var `totalCount`: kotlin.ULong
+    
+){
+    
+
+    
+
+    
+    companion object
+}
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypeRoomKeyImportSummary: FfiConverterRustBuffer<RoomKeyImportSummary> {
+    override fun read(buf: ByteBuffer): RoomKeyImportSummary {
+        return RoomKeyImportSummary(
+            FfiConverterULong.read(buf),
+            FfiConverterULong.read(buf),
+        )
+    }
+
+    override fun allocationSize(value: RoomKeyImportSummary) = (
+            FfiConverterULong.allocationSize(value.`importedCount`) +
+            FfiConverterULong.allocationSize(value.`totalCount`)
+    )
+
+    override fun write(value: RoomKeyImportSummary, buf: ByteBuffer) {
+            FfiConverterULong.write(value.`importedCount`, buf)
+            FfiConverterULong.write(value.`totalCount`, buf)
     }
 }
 
@@ -46257,6 +48060,54 @@ public object FfiConverterTypeRoomPreviewInfo: FfiConverterRustBuffer<RoomPrevie
             FfiConverterOptionalTypeJoinRule.write(value.`joinRule`, buf)
             FfiConverterOptionalBoolean.write(value.`isDirect`, buf)
             FfiConverterOptionalSequenceTypeRoomHero.write(value.`heroes`, buf)
+    }
+}
+
+
+
+/**
+ * A message retention policy
+ * ([MSC1763](https://github.com/matrix-org/matrix-spec-proposals/pull/1763)).
+ */
+data class RoomRetentionPolicy (
+    /**
+     * The minimum amount of time messages should be kept, if any.
+     */
+    var `minLifetime`: java.time.Duration?
+    , 
+    /**
+     * The maximum amount of time messages should be kept, if any.
+     */
+    var `maxLifetime`: java.time.Duration?
+    
+){
+    
+
+    
+
+    
+    companion object
+}
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypeRoomRetentionPolicy: FfiConverterRustBuffer<RoomRetentionPolicy> {
+    override fun read(buf: ByteBuffer): RoomRetentionPolicy {
+        return RoomRetentionPolicy(
+            FfiConverterOptionalDuration.read(buf),
+            FfiConverterOptionalDuration.read(buf),
+        )
+    }
+
+    override fun allocationSize(value: RoomRetentionPolicy) = (
+            FfiConverterOptionalDuration.allocationSize(value.`minLifetime`) +
+            FfiConverterOptionalDuration.allocationSize(value.`maxLifetime`)
+    )
+
+    override fun write(value: RoomRetentionPolicy, buf: ByteBuffer) {
+            FfiConverterOptionalDuration.write(value.`minLifetime`, buf)
+            FfiConverterOptionalDuration.write(value.`maxLifetime`, buf)
     }
 }
 
@@ -49108,6 +50959,19 @@ data class WidgetCapabilities (
      * session over to the homeserver (MSC4533).
      */
     var `rtcLivekitDelegateDelayedLeave`: kotlin.Boolean
+    , 
+    /**
+     * This allows the widget to send sticky events (MSC4354) of the types it
+     * may send, as per MSC4407.
+     */
+    var `sendStickyEvent`: kotlin.Boolean
+    , 
+    /**
+     * This allows the widget to receive the live sticky events (MSC4354) of
+     * the types it may read when its capabilities are negotiated, as per
+     * MSC4407.
+     */
+    var `receiveStickyEvent`: kotlin.Boolean
     
 ){
     
@@ -49133,6 +50997,8 @@ public object FfiConverterTypeWidgetCapabilities: FfiConverterRustBuffer<WidgetC
             FfiConverterBoolean.read(buf),
             FfiConverterBoolean.read(buf),
             FfiConverterBoolean.read(buf),
+            FfiConverterBoolean.read(buf),
+            FfiConverterBoolean.read(buf),
         )
     }
 
@@ -49145,7 +51011,9 @@ public object FfiConverterTypeWidgetCapabilities: FfiConverterRustBuffer<WidgetC
             FfiConverterBoolean.allocationSize(value.`downloadFiles`) +
             FfiConverterBoolean.allocationSize(value.`rtcTransports`) +
             FfiConverterBoolean.allocationSize(value.`rtcLivekitGetToken`) +
-            FfiConverterBoolean.allocationSize(value.`rtcLivekitDelegateDelayedLeave`)
+            FfiConverterBoolean.allocationSize(value.`rtcLivekitDelegateDelayedLeave`) +
+            FfiConverterBoolean.allocationSize(value.`sendStickyEvent`) +
+            FfiConverterBoolean.allocationSize(value.`receiveStickyEvent`)
     )
 
     override fun write(value: WidgetCapabilities, buf: ByteBuffer) {
@@ -49158,6 +51026,8 @@ public object FfiConverterTypeWidgetCapabilities: FfiConverterRustBuffer<WidgetC
             FfiConverterBoolean.write(value.`rtcTransports`, buf)
             FfiConverterBoolean.write(value.`rtcLivekitGetToken`, buf)
             FfiConverterBoolean.write(value.`rtcLivekitDelegateDelayedLeave`, buf)
+            FfiConverterBoolean.write(value.`sendStickyEvent`, buf)
+            FfiConverterBoolean.write(value.`receiveStickyEvent`, buf)
     }
 }
 
@@ -55430,6 +57300,158 @@ public object FfiConverterTypeHistoryVisibility : FfiConverterRustBuffer<History
 
 
 
+sealed class HttpClientException: kotlin.Exception() {
+    
+    class FailedToFormatCertificate(
+        
+        val `derError`: kotlin.String, 
+        
+        val `pemError`: kotlin.String
+        ) : HttpClientException() {
+        override val message
+            get() = "derError=${ `derError` }, pemError=${ `pemError` }"
+    }
+    
+    class HttpClientCreation(
+        
+        val `error`: kotlin.String
+        ) : HttpClientException() {
+        override val message
+            get() = "error=${ `error` }"
+    }
+    
+    class GetUrl(
+        
+        val `msg`: kotlin.String, 
+        
+        /**
+         * The HTTP status code of the response, if the server responded with
+         * an error. `None` if the request failed before getting a response.
+         */
+        val `statusCode`: kotlin.UShort?, 
+        
+        /**
+         * The body of the response, if the server responded with an error.
+         */
+        val `details`: kotlin.String?
+        ) : HttpClientException() {
+        override val message
+            get() = "msg=${ `msg` }, statusCode=${ `statusCode` }, details=${ `details` }"
+    }
+    
+    class FailedToFormatUrl(
+        
+        val `url`: kotlin.String, 
+        
+        val `msg`: kotlin.String
+        ) : HttpClientException() {
+        override val message
+            get() = "url=${ `url` }, msg=${ `msg` }"
+    }
+    
+
+    
+
+
+    companion object ErrorHandler : UniffiRustCallStatusErrorHandler<HttpClientException> {
+        override fun lift(error_buf: RustBuffer.ByValue): HttpClientException = FfiConverterTypeHttpClientError.lift(error_buf)
+    }
+
+    
+}
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypeHttpClientError : FfiConverterRustBuffer<HttpClientException> {
+    override fun read(buf: ByteBuffer): HttpClientException {
+        
+
+        return when(buf.getInt()) {
+            1 -> HttpClientException.FailedToFormatCertificate(
+                FfiConverterString.read(buf),
+                FfiConverterString.read(buf),
+                )
+            2 -> HttpClientException.HttpClientCreation(
+                FfiConverterString.read(buf),
+                )
+            3 -> HttpClientException.GetUrl(
+                FfiConverterString.read(buf),
+                FfiConverterOptionalUShort.read(buf),
+                FfiConverterOptionalString.read(buf),
+                )
+            4 -> HttpClientException.FailedToFormatUrl(
+                FfiConverterString.read(buf),
+                FfiConverterString.read(buf),
+                )
+            else -> throw RuntimeException("invalid error enum value, something is very wrong!!")
+        }
+    }
+
+    override fun allocationSize(value: HttpClientException): ULong {
+        return when(value) {
+            is HttpClientException.FailedToFormatCertificate -> (
+                // Add the size for the Int that specifies the variant plus the size needed for all fields
+                4UL
+                + FfiConverterString.allocationSize(value.`derError`)
+                + FfiConverterString.allocationSize(value.`pemError`)
+            )
+            is HttpClientException.HttpClientCreation -> (
+                // Add the size for the Int that specifies the variant plus the size needed for all fields
+                4UL
+                + FfiConverterString.allocationSize(value.`error`)
+            )
+            is HttpClientException.GetUrl -> (
+                // Add the size for the Int that specifies the variant plus the size needed for all fields
+                4UL
+                + FfiConverterString.allocationSize(value.`msg`)
+                + FfiConverterOptionalUShort.allocationSize(value.`statusCode`)
+                + FfiConverterOptionalString.allocationSize(value.`details`)
+            )
+            is HttpClientException.FailedToFormatUrl -> (
+                // Add the size for the Int that specifies the variant plus the size needed for all fields
+                4UL
+                + FfiConverterString.allocationSize(value.`url`)
+                + FfiConverterString.allocationSize(value.`msg`)
+            )
+        }
+    }
+
+    override fun write(value: HttpClientException, buf: ByteBuffer) {
+        when(value) {
+            is HttpClientException.FailedToFormatCertificate -> {
+                buf.putInt(1)
+                FfiConverterString.write(value.`derError`, buf)
+                FfiConverterString.write(value.`pemError`, buf)
+                Unit
+            }
+            is HttpClientException.HttpClientCreation -> {
+                buf.putInt(2)
+                FfiConverterString.write(value.`error`, buf)
+                Unit
+            }
+            is HttpClientException.GetUrl -> {
+                buf.putInt(3)
+                FfiConverterString.write(value.`msg`, buf)
+                FfiConverterOptionalUShort.write(value.`statusCode`, buf)
+                FfiConverterOptionalString.write(value.`details`, buf)
+                Unit
+            }
+            is HttpClientException.FailedToFormatUrl -> {
+                buf.putInt(4)
+                FfiConverterString.write(value.`url`, buf)
+                FfiConverterString.write(value.`msg`, buf)
+                Unit
+            }
+        }.let { /* this makes the `when` an expression, which ensures it is exhaustive */ }
+    }
+
+}
+
+
+
+
+
 sealed class HumanQrGrantLoginException(message: String): kotlin.Exception(message) {
         
     /**
@@ -56426,7 +58448,6 @@ sealed class LatestEventValue: Disposable  {
     }
     
     data class RemoteInvite(
-        val `timestamp`: org.matrix.rustcomponents.sdk.Timestamp, 
         val `inviter`: kotlin.String?, 
         val `inviterProfile`: org.matrix.rustcomponents.sdk.ProfileDetails) : LatestEventValue()
         
@@ -56470,7 +58491,6 @@ sealed class LatestEventValue: Disposable  {
             is LatestEventValue.RemoteInvite -> {
                 
     Disposable.destroy(
-        this.`timestamp`,
         this.`inviter`,
         this.`inviterProfile`
     )
@@ -56513,7 +58533,6 @@ public object FfiConverterTypeLatestEventValue : FfiConverterRustBuffer<LatestEv
                 FfiConverterTypeTimelineItemContent.read(buf),
                 )
             3 -> LatestEventValue.RemoteInvite(
-                FfiConverterTypeTimestamp.read(buf),
                 FfiConverterOptionalString.read(buf),
                 FfiConverterTypeProfileDetails.read(buf),
                 )
@@ -56550,7 +58569,6 @@ public object FfiConverterTypeLatestEventValue : FfiConverterRustBuffer<LatestEv
             // Add the size for the Int that specifies the variant plus the size needed for all fields
             (
                 4UL
-                + FfiConverterTypeTimestamp.allocationSize(value.`timestamp`)
                 + FfiConverterOptionalString.allocationSize(value.`inviter`)
                 + FfiConverterTypeProfileDetails.allocationSize(value.`inviterProfile`)
             )
@@ -56585,7 +58603,6 @@ public object FfiConverterTypeLatestEventValue : FfiConverterRustBuffer<LatestEv
             }
             is LatestEventValue.RemoteInvite -> {
                 buf.putInt(3)
-                FfiConverterTypeTimestamp.write(value.`timestamp`, buf)
                 FfiConverterOptionalString.write(value.`inviter`, buf)
                 FfiConverterTypeProfileDetails.write(value.`inviterProfile`, buf)
                 Unit
@@ -61273,7 +63290,7 @@ public object FfiConverterTypeReceiptThread : FfiConverterRustBuffer<ReceiptThre
 
 
 /**
- * A [`TimelineItem`](super::TimelineItem) that doesn't correspond to an event.
+ * A [`TimelineItem`] that doesn't correspond to an event.
  */
 
 enum class ReceiptType {
@@ -64192,21 +66209,39 @@ public object FfiConverterTypeRtcNotificationType: FfiConverterRustBuffer<RtcNot
 sealed class RtcTransport {
     
     /**
-     * A LiveKit RTC transport.
-     *
-     * This covers both the `m.livekit` transport type and the legacy `livekit`
-     * type used by implementations of earlier versions of MSC4195.
+     * A LiveKit RTC transport with the `m.livekit` type, as defined in the
+     * merged state of MSC4195.
      */
     data class LiveKit(
+        /**
+         * The WebSocket URL of the LiveKit SFU.
+         */
+        val `url`: kotlin.String, 
+        /**
+         * The URL of the LiveKit JWT service.
+         *
+         * Deprecated in favor of `url`. Should only be used when backwards
+         * compatibility with older versions of MSC4195 is required.
+         */
+        val `serviceUrl`: kotlin.String?) : RtcTransport()
+        
+    {
+        
+
+        companion object
+    }
+    
+    /**
+     * A LiveKit RTC transport with the legacy `livekit` type, used by
+     * implementations of earlier versions of MSC4195.
+     */
+    data class LegacyLiveKit(
         /**
          * The WebSocket URL of the LiveKit SFU.
          */
         val `url`: kotlin.String?, 
         /**
          * The URL of the LiveKit JWT service.
-         *
-         * Deprecated in favor of `url`. Should only be used when backwards
-         * compatibility with older versions of MSC4195 is required
          */
         val `serviceUrl`: kotlin.String?) : RtcTransport()
         
@@ -64254,10 +66289,14 @@ public object FfiConverterTypeRtcTransport : FfiConverterRustBuffer<RtcTransport
     override fun read(buf: ByteBuffer): RtcTransport {
         return when(buf.getInt()) {
             1 -> RtcTransport.LiveKit(
+                FfiConverterString.read(buf),
+                FfiConverterOptionalString.read(buf),
+                )
+            2 -> RtcTransport.LegacyLiveKit(
                 FfiConverterOptionalString.read(buf),
                 FfiConverterOptionalString.read(buf),
                 )
-            2 -> RtcTransport.Custom(
+            3 -> RtcTransport.Custom(
                 FfiConverterString.read(buf),
                 FfiConverterString.read(buf),
                 )
@@ -64267,6 +66306,14 @@ public object FfiConverterTypeRtcTransport : FfiConverterRustBuffer<RtcTransport
 
     override fun allocationSize(value: RtcTransport): ULong = when(value) {
         is RtcTransport.LiveKit -> {
+            // Add the size for the Int that specifies the variant plus the size needed for all fields
+            (
+                4UL
+                + FfiConverterString.allocationSize(value.`url`)
+                + FfiConverterOptionalString.allocationSize(value.`serviceUrl`)
+            )
+        }
+        is RtcTransport.LegacyLiveKit -> {
             // Add the size for the Int that specifies the variant plus the size needed for all fields
             (
                 4UL
@@ -64288,12 +66335,18 @@ public object FfiConverterTypeRtcTransport : FfiConverterRustBuffer<RtcTransport
         when(value) {
             is RtcTransport.LiveKit -> {
                 buf.putInt(1)
+                FfiConverterString.write(value.`url`, buf)
+                FfiConverterOptionalString.write(value.`serviceUrl`, buf)
+                Unit
+            }
+            is RtcTransport.LegacyLiveKit -> {
+                buf.putInt(2)
                 FfiConverterOptionalString.write(value.`url`, buf)
                 FfiConverterOptionalString.write(value.`serviceUrl`, buf)
                 Unit
             }
             is RtcTransport.Custom -> {
-                buf.putInt(2)
+                buf.putInt(3)
                 FfiConverterString.write(value.`transportType`, buf)
                 FfiConverterString.write(value.`data`, buf)
                 Unit
@@ -65292,7 +67345,8 @@ public object FfiConverterTypeShieldState : FfiConverterRustBuffer<ShieldState>{
 enum class SlidingSyncVersion {
     
     NONE,
-    NATIVE;
+    UNSTABLE,
+    STABLE;
 
     
 
@@ -65326,8 +67380,11 @@ public object FfiConverterTypeSlidingSyncVersion: FfiConverterRustBuffer<Sliding
 enum class SlidingSyncVersionBuilder {
     
     NONE,
-    NATIVE,
-    DISCOVER_NATIVE;
+    UNSTABLE,
+    STABLE,
+    DISCOVER_UNSTABLE,
+    DISCOVER_STABLE,
+    DISCOVER;
 
     
 
@@ -69353,6 +71410,66 @@ public object FfiConverterTypeDuplicateKeyUploadErrorListener: FfiConverterCallb
 
 
 
+public interface EffectiveRetentionListener {
+    
+    fun `call`(`retention`: RoomRetentionPolicy?)
+    
+    companion object
+}
+
+
+
+// Put the implementation in an object so we don't pollute the top-level namespace
+internal object uniffiCallbackInterfaceEffectiveRetentionListener {
+    internal object `call`: UniffiCallbackInterfaceEffectiveRetentionListenerMethod0 {
+        override fun callback(`uniffiHandle`: Long,`retention`: RustBuffer.ByValue,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,) {
+            val uniffiObj = FfiConverterTypeEffectiveRetentionListener.handleMap.get(uniffiHandle)
+            val makeCall = { ->
+                uniffiObj.`call`(
+                    FfiConverterOptionalTypeRoomRetentionPolicy.lift(`retention`),
+                )
+            }
+            val writeReturn = { _: Unit -> Unit }
+            uniffiTraitInterfaceCall(uniffiCallStatus, makeCall, writeReturn)
+        }
+    }
+
+    internal object uniffiFree: UniffiCallbackInterfaceFree {
+        override fun callback(handle: Long) {
+            FfiConverterTypeEffectiveRetentionListener.handleMap.remove(handle)
+        }
+    }
+
+    internal object uniffiClone: UniffiCallbackInterfaceClone {
+        override fun callback(handle: Long): Long {
+            return FfiConverterTypeEffectiveRetentionListener.handleMap.clone(handle)
+        }
+    }
+
+    internal var vtable = UniffiVTableCallbackInterfaceEffectiveRetentionListener.UniffiByValue(
+        uniffiFree,
+        uniffiClone,
+        `call`,
+    )
+
+    // Registers the foreign callback with the Rust side.
+    // This method is generated for each callback interface.
+    internal fun register(lib: UniffiLib) {
+        lib.uniffi_matrix_sdk_ffi_fn_init_callback_vtable_effectiveretentionlistener(vtable)
+    }
+}
+
+/**
+ * The ffiConverter which transforms the Callbacks in to handles to pass to Rust.
+ *
+ * @suppress
+ */
+public object FfiConverterTypeEffectiveRetentionListener: FfiConverterCallbackInterface<EffectiveRetentionListener>()
+
+
+
+
+
 public interface EnableRecoveryProgressListener {
     
     fun `onUpdate`(`status`: EnableRecoveryProgress)
@@ -69408,6 +71525,66 @@ internal object uniffiCallbackInterfaceEnableRecoveryProgressListener {
  * @suppress
  */
 public object FfiConverterTypeEnableRecoveryProgressListener: FfiConverterCallbackInterface<EnableRecoveryProgressListener>()
+
+
+
+
+
+public interface FullyReadEventIdListener {
+    
+    fun `onUpdate`(`eventId`: kotlin.String?)
+    
+    companion object
+}
+
+
+
+// Put the implementation in an object so we don't pollute the top-level namespace
+internal object uniffiCallbackInterfaceFullyReadEventIdListener {
+    internal object `onUpdate`: UniffiCallbackInterfaceFullyReadEventIdListenerMethod0 {
+        override fun callback(`uniffiHandle`: Long,`eventId`: RustBuffer.ByValue,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,) {
+            val uniffiObj = FfiConverterTypeFullyReadEventIdListener.handleMap.get(uniffiHandle)
+            val makeCall = { ->
+                uniffiObj.`onUpdate`(
+                    FfiConverterOptionalString.lift(`eventId`),
+                )
+            }
+            val writeReturn = { _: Unit -> Unit }
+            uniffiTraitInterfaceCall(uniffiCallStatus, makeCall, writeReturn)
+        }
+    }
+
+    internal object uniffiFree: UniffiCallbackInterfaceFree {
+        override fun callback(handle: Long) {
+            FfiConverterTypeFullyReadEventIdListener.handleMap.remove(handle)
+        }
+    }
+
+    internal object uniffiClone: UniffiCallbackInterfaceClone {
+        override fun callback(handle: Long): Long {
+            return FfiConverterTypeFullyReadEventIdListener.handleMap.clone(handle)
+        }
+    }
+
+    internal var vtable = UniffiVTableCallbackInterfaceFullyReadEventIdListener.UniffiByValue(
+        uniffiFree,
+        uniffiClone,
+        `onUpdate`,
+    )
+
+    // Registers the foreign callback with the Rust side.
+    // This method is generated for each callback interface.
+    internal fun register(lib: UniffiLib) {
+        lib.uniffi_matrix_sdk_ffi_fn_init_callback_vtable_fullyreadeventidlistener(vtable)
+    }
+}
+
+/**
+ * The ffiConverter which transforms the Callbacks in to handles to pass to Rust.
+ *
+ * @suppress
+ */
+public object FfiConverterTypeFullyReadEventIdListener: FfiConverterCallbackInterface<FullyReadEventIdListener>()
 
 
 
@@ -73935,6 +76112,70 @@ public object FfiConverterOptionalTypeResolvedRoomAlias: FfiConverterRustBuffer<
 /**
  * @suppress
  */
+public object FfiConverterOptionalTypeRetentionConfiguration: FfiConverterRustBuffer<RetentionConfiguration?> {
+    override fun read(buf: ByteBuffer): RetentionConfiguration? {
+        if (buf.get().toInt() == 0) {
+            return null
+        }
+        return FfiConverterTypeRetentionConfiguration.read(buf)
+    }
+
+    override fun allocationSize(value: RetentionConfiguration?): ULong {
+        if (value == null) {
+            return 1UL
+        } else {
+            return 1UL + FfiConverterTypeRetentionConfiguration.allocationSize(value)
+        }
+    }
+
+    override fun write(value: RetentionConfiguration?, buf: ByteBuffer) {
+        if (value == null) {
+            buf.put(0)
+        } else {
+            buf.put(1)
+            FfiConverterTypeRetentionConfiguration.write(value, buf)
+        }
+    }
+}
+
+
+
+
+/**
+ * @suppress
+ */
+public object FfiConverterOptionalTypeRetentionLifetimeLimits: FfiConverterRustBuffer<RetentionLifetimeLimits?> {
+    override fun read(buf: ByteBuffer): RetentionLifetimeLimits? {
+        if (buf.get().toInt() == 0) {
+            return null
+        }
+        return FfiConverterTypeRetentionLifetimeLimits.read(buf)
+    }
+
+    override fun allocationSize(value: RetentionLifetimeLimits?): ULong {
+        if (value == null) {
+            return 1UL
+        } else {
+            return 1UL + FfiConverterTypeRetentionLifetimeLimits.allocationSize(value)
+        }
+    }
+
+    override fun write(value: RetentionLifetimeLimits?, buf: ByteBuffer) {
+        if (value == null) {
+            buf.put(0)
+        } else {
+            buf.put(1)
+            FfiConverterTypeRetentionLifetimeLimits.write(value, buf)
+        }
+    }
+}
+
+
+
+
+/**
+ * @suppress
+ */
 public object FfiConverterOptionalTypeRoomMember: FfiConverterRustBuffer<RoomMember?> {
     override fun read(buf: ByteBuffer): RoomMember? {
         if (buf.get().toInt() == 0) {
@@ -73989,6 +76230,38 @@ public object FfiConverterOptionalTypeRoomMemberWithSenderInfo: FfiConverterRust
         } else {
             buf.put(1)
             FfiConverterTypeRoomMemberWithSenderInfo.write(value, buf)
+        }
+    }
+}
+
+
+
+
+/**
+ * @suppress
+ */
+public object FfiConverterOptionalTypeRoomRetentionPolicy: FfiConverterRustBuffer<RoomRetentionPolicy?> {
+    override fun read(buf: ByteBuffer): RoomRetentionPolicy? {
+        if (buf.get().toInt() == 0) {
+            return null
+        }
+        return FfiConverterTypeRoomRetentionPolicy.read(buf)
+    }
+
+    override fun allocationSize(value: RoomRetentionPolicy?): ULong {
+        if (value == null) {
+            return 1UL
+        } else {
+            return 1UL + FfiConverterTypeRoomRetentionPolicy.allocationSize(value)
+        }
+    }
+
+    override fun write(value: RoomRetentionPolicy?, buf: ByteBuffer) {
+        if (value == null) {
+            buf.put(0)
+        } else {
+            buf.put(1)
+            FfiConverterTypeRoomRetentionPolicy.write(value, buf)
         }
     }
 }
@@ -75279,6 +77552,38 @@ public object FfiConverterOptionalSequenceString: FfiConverterRustBuffer<List<ko
 /**
  * @suppress
  */
+public object FfiConverterOptionalSequenceTypeHttpCertificate: FfiConverterRustBuffer<List<HttpCertificate>?> {
+    override fun read(buf: ByteBuffer): List<HttpCertificate>? {
+        if (buf.get().toInt() == 0) {
+            return null
+        }
+        return FfiConverterSequenceTypeHttpCertificate.read(buf)
+    }
+
+    override fun allocationSize(value: List<HttpCertificate>?): ULong {
+        if (value == null) {
+            return 1UL
+        } else {
+            return 1UL + FfiConverterSequenceTypeHttpCertificate.allocationSize(value)
+        }
+    }
+
+    override fun write(value: List<HttpCertificate>?, buf: ByteBuffer) {
+        if (value == null) {
+            buf.put(0)
+        } else {
+            buf.put(1)
+            FfiConverterSequenceTypeHttpCertificate.write(value, buf)
+        }
+    }
+}
+
+
+
+
+/**
+ * @suppress
+ */
 public object FfiConverterOptionalSequenceTypeRoomHero: FfiConverterRustBuffer<List<RoomHero>?> {
     override fun read(buf: ByteBuffer): List<RoomHero>? {
         if (buf.get().toInt() == 0) {
@@ -75619,24 +77924,24 @@ public object FfiConverterSequenceString: FfiConverterRustBuffer<List<kotlin.Str
 /**
  * @suppress
  */
-public object FfiConverterSequenceByteArray: FfiConverterRustBuffer<List<kotlin.ByteArray>> {
-    override fun read(buf: ByteBuffer): List<kotlin.ByteArray> {
+public object FfiConverterSequenceTypeHttpCertificate: FfiConverterRustBuffer<List<HttpCertificate>> {
+    override fun read(buf: ByteBuffer): List<HttpCertificate> {
         val len = buf.getInt()
-        return List<kotlin.ByteArray>(len) {
-            FfiConverterByteArray.read(buf)
+        return List<HttpCertificate>(len) {
+            FfiConverterTypeHttpCertificate.read(buf)
         }
     }
 
-    override fun allocationSize(value: List<kotlin.ByteArray>): ULong {
+    override fun allocationSize(value: List<HttpCertificate>): ULong {
         val sizeForLength = 4UL
-        val sizeForItems = value.map { FfiConverterByteArray.allocationSize(it) }.sum()
+        val sizeForItems = value.map { FfiConverterTypeHttpCertificate.allocationSize(it) }.sum()
         return sizeForLength + sizeForItems
     }
 
-    override fun write(value: List<kotlin.ByteArray>, buf: ByteBuffer) {
+    override fun write(value: List<HttpCertificate>, buf: ByteBuffer) {
         buf.putInt(value.size)
         value.iterator().forEach {
-            FfiConverterByteArray.write(it, buf)
+            FfiConverterTypeHttpCertificate.write(it, buf)
         }
     }
 }
@@ -75861,6 +78166,62 @@ public object FfiConverterSequenceTypeIdentityStatusChange: FfiConverterRustBuff
         buf.putInt(value.size)
         value.iterator().forEach {
             FfiConverterTypeIdentityStatusChange.write(it, buf)
+        }
+    }
+}
+
+
+
+
+/**
+ * @suppress
+ */
+public object FfiConverterSequenceTypeImagePack: FfiConverterRustBuffer<List<ImagePack>> {
+    override fun read(buf: ByteBuffer): List<ImagePack> {
+        val len = buf.getInt()
+        return List<ImagePack>(len) {
+            FfiConverterTypeImagePack.read(buf)
+        }
+    }
+
+    override fun allocationSize(value: List<ImagePack>): ULong {
+        val sizeForLength = 4UL
+        val sizeForItems = value.map { FfiConverterTypeImagePack.allocationSize(it) }.sum()
+        return sizeForLength + sizeForItems
+    }
+
+    override fun write(value: List<ImagePack>, buf: ByteBuffer) {
+        buf.putInt(value.size)
+        value.iterator().forEach {
+            FfiConverterTypeImagePack.write(it, buf)
+        }
+    }
+}
+
+
+
+
+/**
+ * @suppress
+ */
+public object FfiConverterSequenceTypeImagePackImage: FfiConverterRustBuffer<List<ImagePackImage>> {
+    override fun read(buf: ByteBuffer): List<ImagePackImage> {
+        val len = buf.getInt()
+        return List<ImagePackImage>(len) {
+            FfiConverterTypeImagePackImage.read(buf)
+        }
+    }
+
+    override fun allocationSize(value: List<ImagePackImage>): ULong {
+        val sizeForLength = 4UL
+        val sizeForItems = value.map { FfiConverterTypeImagePackImage.allocationSize(it) }.sum()
+        return sizeForLength + sizeForItems
+    }
+
+    override fun write(value: List<ImagePackImage>, buf: ByteBuffer) {
+        buf.putInt(value.size)
+        value.iterator().forEach {
+            FfiConverterTypeImagePackImage.write(it, buf)
         }
     }
 }
@@ -77354,6 +79715,45 @@ public object FfiConverterMapStringTypeReceipt: FfiConverterRustBuffer<Map<kotli
 /**
  * @suppress
  */
+public object FfiConverterMapStringTypeRoomRetentionPolicy: FfiConverterRustBuffer<Map<kotlin.String, RoomRetentionPolicy>> {
+    override fun read(buf: ByteBuffer): Map<kotlin.String, RoomRetentionPolicy> {
+        val len = buf.getInt()
+        return buildMap<kotlin.String, RoomRetentionPolicy>(len) {
+            repeat(len) {
+                val k = FfiConverterString.read(buf)
+                val v = FfiConverterTypeRoomRetentionPolicy.read(buf)
+                this[k] = v
+            }
+        }
+    }
+
+    override fun allocationSize(value: Map<kotlin.String, RoomRetentionPolicy>): ULong {
+        val spaceForMapSize = 4UL
+        val spaceForChildren = value.map { (k, v) ->
+            FfiConverterString.allocationSize(k) +
+            FfiConverterTypeRoomRetentionPolicy.allocationSize(v)
+        }.sum()
+        return spaceForMapSize + spaceForChildren
+    }
+
+    override fun write(value: Map<kotlin.String, RoomRetentionPolicy>, buf: ByteBuffer) {
+        buf.putInt(value.size)
+        // The parens on `(k, v)` here ensure we're calling the right method,
+        // which is important for compatibility with older android devices.
+        // Ref https://blog.danlew.net/2017/03/16/kotlin-puzzler-whose-line-is-it-anyways/
+        value.forEach { (k, v) ->
+            FfiConverterString.write(k, buf)
+            FfiConverterTypeRoomRetentionPolicy.write(v, buf)
+        }
+    }
+}
+
+
+
+
+/**
+ * @suppress
+ */
 public object FfiConverterMapStringTypeBatchNotificationResult: FfiConverterRustBuffer<Map<kotlin.String, BatchNotificationResult>> {
     override fun read(buf: ByteBuffer): Map<kotlin.String, BatchNotificationResult> {
         val len = buf.getInt()
@@ -77532,6 +79932,19 @@ public typealias FfiConverterTypeTimestamp = FfiConverterULong
 
 
 
+
+
+
+object RoomKeyImportExceptionExternalErrorHandler : UniffiRustCallStatusErrorHandler<RoomKeyImportException> {
+    override fun lift(error_buf: RustBuffer.ByValue): RoomKeyImportException =
+        uniffi.matrix_sdk.RoomKeyImportException.ErrorHandler.lift(
+            RustBufferRoomKeyImportError.ByValue().apply {
+                capacity = error_buf.capacity
+                len = error_buf.len
+                data = error_buf.data
+            }
+        )
+}
 
 
 
@@ -77732,6 +80145,21 @@ public typealias FfiConverterTypeTimestamp = FfiConverterULong
     
 
         /**
+         * Generates a `matrix:` URI permalink to the given room alias.
+         */
+    @Throws(ClientException::class) fun `matrixRoomAliasPermalink`(`roomAlias`: kotlin.String): kotlin.String {
+            return FfiConverterString.lift(
+    uniffiRustCallWithError(ClientException) { _status ->
+    UniffiLib.uniffi_matrix_sdk_ffi_fn_func_matrix_room_alias_permalink(
+    
+        
+        FfiConverterString.lower(`roomAlias`),_status)
+}
+    )
+    }
+    
+
+        /**
          * Generates a `matrix.to` permalink to the given room alias.
          */
     @Throws(ClientException::class) fun `matrixToRoomAliasPermalink`(`roomAlias`: kotlin.String): kotlin.String {
@@ -77785,6 +80213,21 @@ public typealias FfiConverterTypeTimestamp = FfiConverterULong
             return FfiConverterString.lift(
     uniffiRustCallWithError(ClientException) { _status ->
     UniffiLib.uniffi_matrix_sdk_ffi_fn_func_matrix_to_user_permalink(
+    
+        
+        FfiConverterString.lower(`userId`),_status)
+}
+    )
+    }
+    
+
+        /**
+         * Generates a `matrix:` URI permalink to the given userID.
+         */
+    @Throws(ClientException::class) fun `matrixUserPermalink`(`userId`: kotlin.String): kotlin.String {
+            return FfiConverterString.lift(
+    uniffiRustCallWithError(ClientException) { _status ->
+    UniffiLib.uniffi_matrix_sdk_ffi_fn_func_matrix_user_permalink(
     
         
         FfiConverterString.lower(`userId`),_status)

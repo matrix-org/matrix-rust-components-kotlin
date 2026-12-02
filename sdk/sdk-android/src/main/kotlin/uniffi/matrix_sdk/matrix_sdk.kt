@@ -675,6 +675,8 @@ internal object IntegrityCheckingUniffiLib {
         uniffiCheckContractApiVersion(this)
         uniffiCheckApiChecksums(this)
     }
+
+    internal fun ensureInitialized() = Unit
     external fun uniffi_matrix_sdk_checksum_method_oauthauthorizationdata_login_url(
     ): Int
     external fun ffi_matrix_sdk_uniffi_contract_version(
@@ -695,6 +697,8 @@ internal object UniffiLib {
         Native.register(UniffiLib::class.java, findLibraryName(componentName = "matrix_sdk"))
         
     }
+
+    internal fun ensureInitialized() = Unit
     external fun uniffi_matrix_sdk_fn_clone_oauthauthorizationdata(`handle`: Long,uniffi_out_err: UniffiRustCallStatus, 
     ): Long
     external fun uniffi_matrix_sdk_fn_free_oauthauthorizationdata(`handle`: Long,uniffi_out_err: UniffiRustCallStatus, 
@@ -829,10 +833,10 @@ private fun uniffiCheckApiChecksums(lib: IntegrityCheckingUniffiLib) {
  * @suppress
  */
 public fun uniffiEnsureInitialized() {
-    IntegrityCheckingUniffiLib
-    // UniffiLib() initialized as objects are used, but we still need to explicitly
-    // reference it so initialization across crates works as expected.
-    UniffiLib
+    // Call arbitrary methods on IntegrityCheckingUniffiLib and UniffiLib to ensure that
+    // their init blocks run. This ensures initialization across crates works as expected.
+    IntegrityCheckingUniffiLib.ensureInitialized()
+    UniffiLib.ensureInitialized()
 }
 
 // Async support
@@ -2493,6 +2497,95 @@ public object FfiConverterTypeQRCodeLoginError : FfiConverterRustBuffer<QrCodeLo
             }
             is QrCodeLoginException.ServerReset -> {
                 buf.putInt(11)
+                Unit
+            }
+        }.let { /* this makes the `when` an expression, which ensures it is exhaustive */ }
+    }
+
+}
+
+
+
+
+
+/**
+ * Error for the room key importing functionality.
+ */
+sealed class RoomKeyImportException(message: String): kotlin.Exception(message) {
+        
+    /**
+     * An error de/serializing type for the `StateStore`
+     */
+        class SerdeJson(message: String) : RoomKeyImportException(message)
+        
+    /**
+     * The crypto store isn't yet open. Logging in is required to open the
+     * crypto store.
+     */
+        class StoreClosed(message: String) : RoomKeyImportException(message)
+        
+    /**
+     * An IO error happened.
+     */
+        class Io(message: String) : RoomKeyImportException(message)
+        
+    /**
+     * An error occurred in the crypto store.
+     */
+        class CryptoStore(message: String) : RoomKeyImportException(message)
+        
+    /**
+     * An error occurred while importing the key export.
+     */
+        class Export(message: String) : RoomKeyImportException(message)
+        
+
+    companion object ErrorHandler : UniffiRustCallStatusErrorHandler<RoomKeyImportException> {
+        override fun lift(error_buf: RustBuffer.ByValue): RoomKeyImportException = FfiConverterTypeRoomKeyImportError.lift(error_buf)
+    }
+}
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypeRoomKeyImportError : FfiConverterRustBuffer<RoomKeyImportException> {
+    override fun read(buf: ByteBuffer): RoomKeyImportException {
+        
+            return when(buf.getInt()) {
+            1 -> RoomKeyImportException.SerdeJson(FfiConverterString.read(buf))
+            2 -> RoomKeyImportException.StoreClosed(FfiConverterString.read(buf))
+            3 -> RoomKeyImportException.Io(FfiConverterString.read(buf))
+            4 -> RoomKeyImportException.CryptoStore(FfiConverterString.read(buf))
+            5 -> RoomKeyImportException.Export(FfiConverterString.read(buf))
+            else -> throw RuntimeException("invalid error enum value, something is very wrong!!")
+        }
+        
+    }
+
+    override fun allocationSize(value: RoomKeyImportException): ULong {
+        return 4UL
+    }
+
+    override fun write(value: RoomKeyImportException, buf: ByteBuffer) {
+        when(value) {
+            is RoomKeyImportException.SerdeJson -> {
+                buf.putInt(1)
+                Unit
+            }
+            is RoomKeyImportException.StoreClosed -> {
+                buf.putInt(2)
+                Unit
+            }
+            is RoomKeyImportException.Io -> {
+                buf.putInt(3)
+                Unit
+            }
+            is RoomKeyImportException.CryptoStore -> {
+                buf.putInt(4)
+                Unit
+            }
+            is RoomKeyImportException.Export -> {
+                buf.putInt(5)
                 Unit
             }
         }.let { /* this makes the `when` an expression, which ensures it is exhaustive */ }
