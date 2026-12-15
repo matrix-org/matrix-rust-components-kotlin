@@ -44,6 +44,7 @@ import uniffi.matrix_sdk.BackupDownloadStrategy
 import uniffi.matrix_sdk.FfiConverterTypeBackupDownloadStrategy
 import uniffi.matrix_sdk.FfiConverterTypeOAuthAuthorizationData
 import uniffi.matrix_sdk.FfiConverterTypePaginationStatus
+import uniffi.matrix_sdk.FfiConverterTypeQrCodeLoginSupport
 import uniffi.matrix_sdk.FfiConverterTypeRoomKeyImportError
 import uniffi.matrix_sdk.FfiConverterTypeRoomMemberRole
 import uniffi.matrix_sdk.FfiConverterTypeRoomPowerLevelChanges
@@ -54,6 +55,7 @@ import uniffi.matrix_sdk.FfiConverterTypeVirtualElementCallWidgetConfig
 import uniffi.matrix_sdk.FfiConverterTypeVirtualElementCallWidgetProperties
 import uniffi.matrix_sdk.OAuthAuthorizationData
 import uniffi.matrix_sdk.PaginationStatus
+import uniffi.matrix_sdk.QrCodeLoginSupport
 import uniffi.matrix_sdk.RoomKeyImportException
 import uniffi.matrix_sdk.RoomMemberRole
 import uniffi.matrix_sdk.RoomPowerLevelChanges
@@ -123,6 +125,7 @@ import uniffi.ruma_events.StateEventType
 import uniffi.matrix_sdk.RustBuffer as RustBufferBackupDownloadStrategy
 import uniffi.matrix_sdk.RustBuffer as RustBufferOAuthAuthorizationData
 import uniffi.matrix_sdk.RustBuffer as RustBufferPaginationStatus
+import uniffi.matrix_sdk.RustBuffer as RustBufferQrCodeLoginSupport
 import uniffi.matrix_sdk.RustBuffer as RustBufferRoomKeyImportError
 import uniffi.matrix_sdk.RustBuffer as RustBufferRoomMemberRole
 import uniffi.matrix_sdk.RustBuffer as RustBufferRoomPowerLevelChanges
@@ -884,6 +887,9 @@ internal interface UniffiCallbackInterfaceKnockRequestsListenerMethod0 : com.sun
 internal interface UniffiCallbackInterfaceRoomInfoListenerMethod0 : com.sun.jna.Callback {
     fun callback(`uniffiHandle`: Long,`roomInfo`: RustBuffer.ByValue,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,)
 }
+internal interface UniffiCallbackInterfaceRoomMembersUpdatesListenerMethod0 : com.sun.jna.Callback {
+    fun callback(`uniffiHandle`: Long,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,)
+}
 internal interface UniffiCallbackInterfaceRoomStateEventsListenerMethod0 : com.sun.jna.Callback {
     fun callback(`uniffiHandle`: Long,`events`: RustBuffer.ByValue,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,)
 }
@@ -1626,6 +1632,25 @@ internal open class UniffiVTableCallbackInterfaceRoomInfoListener(
 
 }
 @Structure.FieldOrder("uniffiFree", "uniffiClone", "onUpdate")
+internal open class UniffiVTableCallbackInterfaceRoomMembersUpdatesListener(
+    @JvmField internal var `uniffiFree`: UniffiCallbackInterfaceFree? = null,
+    @JvmField internal var `uniffiClone`: UniffiCallbackInterfaceClone? = null,
+    @JvmField internal var `onUpdate`: UniffiCallbackInterfaceRoomMembersUpdatesListenerMethod0? = null,
+) : Structure() {
+    class UniffiByValue(
+        `uniffiFree`: UniffiCallbackInterfaceFree? = null,
+        `uniffiClone`: UniffiCallbackInterfaceClone? = null,
+        `onUpdate`: UniffiCallbackInterfaceRoomMembersUpdatesListenerMethod0? = null,
+    ): UniffiVTableCallbackInterfaceRoomMembersUpdatesListener(`uniffiFree`,`uniffiClone`,`onUpdate`,), Structure.ByValue
+
+   internal fun uniffiSetValue(other: UniffiVTableCallbackInterfaceRoomMembersUpdatesListener) {
+        `uniffiFree` = other.`uniffiFree`
+        `uniffiClone` = other.`uniffiClone`
+        `onUpdate` = other.`onUpdate`
+    }
+
+}
+@Structure.FieldOrder("uniffiFree", "uniffiClone", "onUpdate")
 internal open class UniffiVTableCallbackInterfaceRoomStateEventsListener(
     @JvmField internal var `uniffiFree`: UniffiCallbackInterfaceFree? = null,
     @JvmField internal var `uniffiClone`: UniffiCallbackInterfaceClone? = null,
@@ -2314,6 +2339,10 @@ internal object IntegrityCheckingUniffiLib {
     ): Int
     external fun uniffi_matrix_sdk_ffi_checksum_method_client_can_deactivate_account(
     ): Int
+    external fun uniffi_matrix_sdk_ffi_checksum_method_client_check_qr_grant_login_support(
+    ): Int
+    external fun uniffi_matrix_sdk_ffi_checksum_method_client_check_qr_login_support(
+    ): Int
     external fun uniffi_matrix_sdk_ffi_checksum_method_client_clear_caches(
     ): Int
     external fun uniffi_matrix_sdk_ffi_checksum_method_client_clear_user_status(
@@ -2372,6 +2401,8 @@ internal object IntegrityCheckingUniffiLib {
     ): Int
     external fun uniffi_matrix_sdk_ffi_checksum_method_client_get_media_thumbnail(
     ): Int
+    external fun uniffi_matrix_sdk_ffi_checksum_method_client_get_mutual_rooms(
+    ): Int
     external fun uniffi_matrix_sdk_ffi_checksum_method_client_get_notification_settings(
     ): Int
     external fun uniffi_matrix_sdk_ffi_checksum_method_client_get_profile(
@@ -2406,7 +2437,7 @@ internal object IntegrityCheckingUniffiLib {
     ): Int
     external fun uniffi_matrix_sdk_ffi_checksum_method_client_is_livekit_rtc_supported(
     ): Int
-    external fun uniffi_matrix_sdk_ffi_checksum_method_client_is_login_with_qr_code_supported(
+    external fun uniffi_matrix_sdk_ffi_checksum_method_client_is_mutual_rooms_api_supported(
     ): Int
     external fun uniffi_matrix_sdk_ffi_checksum_method_client_is_profiles_sliding_sync_extension_supported(
     ): Int
@@ -2575,6 +2606,8 @@ internal object IntegrityCheckingUniffiLib {
     external fun uniffi_matrix_sdk_ffi_checksum_method_client_user_id(
     ): Int
     external fun uniffi_matrix_sdk_ffi_checksum_method_client_user_id_server_name(
+    ): Int
+    external fun uniffi_matrix_sdk_ffi_checksum_method_client_is_login_with_qr_code_supported(
     ): Int
     external fun uniffi_matrix_sdk_ffi_checksum_method_client_add_recent_emoji(
     ): Int
@@ -3048,6 +3081,8 @@ internal object IntegrityCheckingUniffiLib {
     ): Int
     external fun uniffi_matrix_sdk_ffi_checksum_method_room_subscribe_to_knock_requests(
     ): Int
+    external fun uniffi_matrix_sdk_ffi_checksum_method_room_subscribe_to_members_updates(
+    ): Int
     external fun uniffi_matrix_sdk_ffi_checksum_method_room_subscribe_to_room_info_updates(
     ): Int
     external fun uniffi_matrix_sdk_ffi_checksum_method_room_subscribe_to_send_queue_updates(
@@ -3303,8 +3338,6 @@ internal object IntegrityCheckingUniffiLib {
     external fun uniffi_matrix_sdk_ffi_checksum_method_sqlitestorebuilder_passphrase(
     ): Int
     external fun uniffi_matrix_sdk_ffi_checksum_method_sqlitestorebuilder_pool_max_size(
-    ): Int
-    external fun uniffi_matrix_sdk_ffi_checksum_method_sqlitestorebuilder_system_is_memory_constrained(
     ): Int
     external fun uniffi_matrix_sdk_ffi_checksum_method_syncservice_expire_sessions(
     ): Int
@@ -3574,6 +3607,8 @@ internal object IntegrityCheckingUniffiLib {
     ): Int
     external fun uniffi_matrix_sdk_ffi_checksum_method_roominfolistener_call(
     ): Int
+    external fun uniffi_matrix_sdk_ffi_checksum_method_roommembersupdateslistener_on_update(
+    ): Int
     external fun uniffi_matrix_sdk_ffi_checksum_method_roomstateeventslistener_on_update(
     ): Int
     external fun uniffi_matrix_sdk_ffi_checksum_method_sendqueuelistener_on_update(
@@ -3692,6 +3727,7 @@ internal object UniffiLib {
         uniffiCallbackInterfaceRoomListLoadingStateListener.register(this)
         uniffiCallbackInterfaceRoomListServiceStateListener.register(this)
         uniffiCallbackInterfaceRoomListServiceSyncIndicatorListener.register(this)
+        uniffiCallbackInterfaceRoomMembersUpdatesListener.register(this)
         uniffiCallbackInterfaceRoomMessageLikeEventsListener.register(this)
         uniffiCallbackInterfaceRoomStateEventsListener.register(this)
         uniffiCallbackInterfaceSearchServicePaginationStateListener.register(this)
@@ -3780,6 +3816,10 @@ internal object UniffiLib {
     ): Long
     external fun uniffi_matrix_sdk_ffi_fn_method_client_can_deactivate_account(`ptr`: Long,uniffi_out_err: UniffiRustCallStatus, 
     ): Byte
+    external fun uniffi_matrix_sdk_ffi_fn_method_client_check_qr_grant_login_support(`ptr`: Long,
+    ): Long
+    external fun uniffi_matrix_sdk_ffi_fn_method_client_check_qr_login_support(`ptr`: Long,
+    ): Long
     external fun uniffi_matrix_sdk_ffi_fn_method_client_clear_caches(`ptr`: Long,`syncService`: RustBuffer.ByValue,
     ): Long
     external fun uniffi_matrix_sdk_ffi_fn_method_client_clear_user_status(`ptr`: Long,
@@ -3830,13 +3870,15 @@ internal object UniffiLib {
     ): Long
     external fun uniffi_matrix_sdk_ffi_fn_method_client_get_max_media_upload_size(`ptr`: Long,
     ): Long
-    external fun uniffi_matrix_sdk_ffi_fn_method_client_get_media_content(`ptr`: Long,`mediaSource`: Long,
+    external fun uniffi_matrix_sdk_ffi_fn_method_client_get_media_content(`ptr`: Long,`mediaSource`: Long,`progressWatcher`: RustBuffer.ByValue,
     ): Long
-    external fun uniffi_matrix_sdk_ffi_fn_method_client_get_media_file(`ptr`: Long,`mediaSource`: Long,`filename`: RustBuffer.ByValue,`mimeType`: RustBuffer.ByValue,`useCache`: Byte,`tempDir`: RustBuffer.ByValue,
+    external fun uniffi_matrix_sdk_ffi_fn_method_client_get_media_file(`ptr`: Long,`mediaSource`: Long,`filename`: RustBuffer.ByValue,`mimeType`: RustBuffer.ByValue,`useCache`: Byte,`tempDir`: RustBuffer.ByValue,`progressWatcher`: RustBuffer.ByValue,
     ): Long
     external fun uniffi_matrix_sdk_ffi_fn_method_client_get_media_preview_display_policy(`ptr`: Long,
     ): Long
     external fun uniffi_matrix_sdk_ffi_fn_method_client_get_media_thumbnail(`ptr`: Long,`mediaSource`: Long,`width`: Long,`height`: Long,`animated`: Byte,
+    ): Long
+    external fun uniffi_matrix_sdk_ffi_fn_method_client_get_mutual_rooms(`ptr`: Long,`userId`: RustBuffer.ByValue,`from`: RustBuffer.ByValue,
     ): Long
     external fun uniffi_matrix_sdk_ffi_fn_method_client_get_notification_settings(`ptr`: Long,
     ): Long
@@ -3872,7 +3914,7 @@ internal object UniffiLib {
     ): Long
     external fun uniffi_matrix_sdk_ffi_fn_method_client_is_livekit_rtc_supported(`ptr`: Long,
     ): Long
-    external fun uniffi_matrix_sdk_ffi_fn_method_client_is_login_with_qr_code_supported(`ptr`: Long,
+    external fun uniffi_matrix_sdk_ffi_fn_method_client_is_mutual_rooms_api_supported(`ptr`: Long,
     ): Long
     external fun uniffi_matrix_sdk_ffi_fn_method_client_is_profiles_sliding_sync_extension_supported(`ptr`: Long,
     ): Long
@@ -4042,6 +4084,8 @@ internal object UniffiLib {
     ): RustBuffer.ByValue
     external fun uniffi_matrix_sdk_ffi_fn_method_client_user_id_server_name(`ptr`: Long,uniffi_out_err: UniffiRustCallStatus, 
     ): RustBuffer.ByValue
+    external fun uniffi_matrix_sdk_ffi_fn_method_client_is_login_with_qr_code_supported(`ptr`: Long,
+    ): Long
     external fun uniffi_matrix_sdk_ffi_fn_method_client_add_recent_emoji(`ptr`: Long,`emoji`: RustBuffer.ByValue,
     ): Long
     external fun uniffi_matrix_sdk_ffi_fn_method_client_get_recent_emojis(`ptr`: Long,
@@ -4660,6 +4704,8 @@ internal object UniffiLib {
     ): Long
     external fun uniffi_matrix_sdk_ffi_fn_method_room_subscribe_to_knock_requests(`ptr`: Long,`listener`: Long,
     ): Long
+    external fun uniffi_matrix_sdk_ffi_fn_method_room_subscribe_to_members_updates(`ptr`: Long,`listener`: Long,uniffi_out_err: UniffiRustCallStatus, 
+    ): Long
     external fun uniffi_matrix_sdk_ffi_fn_method_room_subscribe_to_room_info_updates(`ptr`: Long,`listener`: Long,uniffi_out_err: UniffiRustCallStatus, 
     ): Long
     external fun uniffi_matrix_sdk_ffi_fn_method_room_subscribe_to_send_queue_updates(`ptr`: Long,`listener`: Long,
@@ -4990,8 +5036,6 @@ internal object UniffiLib {
     ): Long
     external fun uniffi_matrix_sdk_ffi_fn_method_sqlitestorebuilder_pool_max_size(`ptr`: Long,`poolMaxSize`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
     ): Long
-    external fun uniffi_matrix_sdk_ffi_fn_method_sqlitestorebuilder_system_is_memory_constrained(`ptr`: Long,uniffi_out_err: UniffiRustCallStatus, 
-    ): Long
     external fun uniffi_matrix_sdk_ffi_fn_clone_syncservice(`handle`: Long,uniffi_out_err: UniffiRustCallStatus, 
     ): Long
     external fun uniffi_matrix_sdk_ffi_fn_free_syncservice(`handle`: Long,uniffi_out_err: UniffiRustCallStatus, 
@@ -5275,6 +5319,8 @@ internal object UniffiLib {
     external fun uniffi_matrix_sdk_ffi_fn_init_callback_vtable_knockrequestslistener(`vtable`: UniffiVTableCallbackInterfaceKnockRequestsListener,
     ): Unit
     external fun uniffi_matrix_sdk_ffi_fn_init_callback_vtable_roominfolistener(`vtable`: UniffiVTableCallbackInterfaceRoomInfoListener,
+    ): Unit
+    external fun uniffi_matrix_sdk_ffi_fn_init_callback_vtable_roommembersupdateslistener(`vtable`: UniffiVTableCallbackInterfaceRoomMembersUpdatesListener,
     ): Unit
     external fun uniffi_matrix_sdk_ffi_fn_init_callback_vtable_roomstateeventslistener(`vtable`: UniffiVTableCallbackInterfaceRoomStateEventsListener,
     ): Unit
@@ -5659,6 +5705,12 @@ private fun uniffiCheckApiChecksums(lib: IntegrityCheckingUniffiLib) {
     if ((lib.uniffi_matrix_sdk_ffi_checksum_method_client_can_deactivate_account() and 0xFFFF) != 46985) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
+    if ((lib.uniffi_matrix_sdk_ffi_checksum_method_client_check_qr_grant_login_support() and 0xFFFF) != 37820) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_matrix_sdk_ffi_checksum_method_client_check_qr_login_support() and 0xFFFF) != 9566) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
     if ((lib.uniffi_matrix_sdk_ffi_checksum_method_client_clear_caches() and 0xFFFF) != 23784) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
@@ -5734,16 +5786,19 @@ private fun uniffiCheckApiChecksums(lib: IntegrityCheckingUniffiLib) {
     if ((lib.uniffi_matrix_sdk_ffi_checksum_method_client_get_max_media_upload_size() and 0xFFFF) != 31461) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
-    if ((lib.uniffi_matrix_sdk_ffi_checksum_method_client_get_media_content() and 0xFFFF) != 13672) {
+    if ((lib.uniffi_matrix_sdk_ffi_checksum_method_client_get_media_content() and 0xFFFF) != 55500) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
-    if ((lib.uniffi_matrix_sdk_ffi_checksum_method_client_get_media_file() and 0xFFFF) != 46613) {
+    if ((lib.uniffi_matrix_sdk_ffi_checksum_method_client_get_media_file() and 0xFFFF) != 33194) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if ((lib.uniffi_matrix_sdk_ffi_checksum_method_client_get_media_preview_display_policy() and 0xFFFF) != 54801) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if ((lib.uniffi_matrix_sdk_ffi_checksum_method_client_get_media_thumbnail() and 0xFFFF) != 39373) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_matrix_sdk_ffi_checksum_method_client_get_mutual_rooms() and 0xFFFF) != 61044) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if ((lib.uniffi_matrix_sdk_ffi_checksum_method_client_get_notification_settings() and 0xFFFF) != 23861) {
@@ -5797,7 +5852,7 @@ private fun uniffiCheckApiChecksums(lib: IntegrityCheckingUniffiLib) {
     if ((lib.uniffi_matrix_sdk_ffi_checksum_method_client_is_livekit_rtc_supported() and 0xFFFF) != 40384) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
-    if ((lib.uniffi_matrix_sdk_ffi_checksum_method_client_is_login_with_qr_code_supported() and 0xFFFF) != 48668) {
+    if ((lib.uniffi_matrix_sdk_ffi_checksum_method_client_is_mutual_rooms_api_supported() and 0xFFFF) != 18066) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if ((lib.uniffi_matrix_sdk_ffi_checksum_method_client_is_profiles_sliding_sync_extension_supported() and 0xFFFF) != 2146) {
@@ -6052,6 +6107,9 @@ private fun uniffiCheckApiChecksums(lib: IntegrityCheckingUniffiLib) {
     if ((lib.uniffi_matrix_sdk_ffi_checksum_method_client_user_id_server_name() and 0xFFFF) != 46746) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
+    if ((lib.uniffi_matrix_sdk_ffi_checksum_method_client_is_login_with_qr_code_supported() and 0xFFFF) != 8824) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
     if ((lib.uniffi_matrix_sdk_ffi_checksum_method_client_add_recent_emoji() and 0xFFFF) != 6775) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
@@ -6169,7 +6227,7 @@ private fun uniffiCheckApiChecksums(lib: IntegrityCheckingUniffiLib) {
     if ((lib.uniffi_matrix_sdk_ffi_checksum_method_clientbuilder_sqlite_store() and 0xFFFF) != 59413) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
-    if ((lib.uniffi_matrix_sdk_ffi_checksum_method_clientbuilder_system_is_memory_constrained() and 0xFFFF) != 25170) {
+    if ((lib.uniffi_matrix_sdk_ffi_checksum_method_clientbuilder_system_is_memory_constrained() and 0xFFFF) != 9454) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if ((lib.uniffi_matrix_sdk_ffi_checksum_method_clientbuilder_threads_enabled() and 0xFFFF) != 10730) {
@@ -6196,7 +6254,7 @@ private fun uniffiCheckApiChecksums(lib: IntegrityCheckingUniffiLib) {
     if ((lib.uniffi_matrix_sdk_ffi_checksum_method_encryption_backup_state_listener() and 0xFFFF) != 47643) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
-    if ((lib.uniffi_matrix_sdk_ffi_checksum_method_encryption_create_dehydrated_device() and 0xFFFF) != 40440) {
+    if ((lib.uniffi_matrix_sdk_ffi_checksum_method_encryption_create_dehydrated_device() and 0xFFFF) != 36404) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if ((lib.uniffi_matrix_sdk_ffi_checksum_method_encryption_curve25519_key() and 0xFFFF) != 31520) {
@@ -6262,7 +6320,7 @@ private fun uniffiCheckApiChecksums(lib: IntegrityCheckingUniffiLib) {
     if ((lib.uniffi_matrix_sdk_ffi_checksum_method_encryption_reset_recovery_key() and 0xFFFF) != 28581) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
-    if ((lib.uniffi_matrix_sdk_ffi_checksum_method_encryption_start_dehydrated_devices() and 0xFFFF) != 2412) {
+    if ((lib.uniffi_matrix_sdk_ffi_checksum_method_encryption_start_dehydrated_devices() and 0xFFFF) != 10913) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if ((lib.uniffi_matrix_sdk_ffi_checksum_method_encryption_stop_dehydrated_devices() and 0xFFFF) != 55485) {
@@ -6760,6 +6818,9 @@ private fun uniffiCheckApiChecksums(lib: IntegrityCheckingUniffiLib) {
     if ((lib.uniffi_matrix_sdk_ffi_checksum_method_room_subscribe_to_knock_requests() and 0xFFFF) != 30200) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
+    if ((lib.uniffi_matrix_sdk_ffi_checksum_method_room_subscribe_to_members_updates() and 0xFFFF) != 43909) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
     if ((lib.uniffi_matrix_sdk_ffi_checksum_method_room_subscribe_to_room_info_updates() and 0xFFFF) != 21243) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
@@ -7142,9 +7203,6 @@ private fun uniffiCheckApiChecksums(lib: IntegrityCheckingUniffiLib) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if ((lib.uniffi_matrix_sdk_ffi_checksum_method_sqlitestorebuilder_pool_max_size() and 0xFFFF) != 11712) {
-        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
-    }
-    if ((lib.uniffi_matrix_sdk_ffi_checksum_method_sqlitestorebuilder_system_is_memory_constrained() and 0xFFFF) != 13762) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if ((lib.uniffi_matrix_sdk_ffi_checksum_method_syncservice_expire_sessions() and 0xFFFF) != 7864) {
@@ -7547,6 +7605,9 @@ private fun uniffiCheckApiChecksums(lib: IntegrityCheckingUniffiLib) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if ((lib.uniffi_matrix_sdk_ffi_checksum_method_roominfolistener_call() and 0xFFFF) != 26634) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_matrix_sdk_ffi_checksum_method_roommembersupdateslistener_on_update() and 0xFFFF) != 10141) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if ((lib.uniffi_matrix_sdk_ffi_checksum_method_roomstateeventslistener_on_update() and 0xFFFF) != 57215) {
@@ -8740,6 +8801,58 @@ public interface ClientInterface {
     fun `canDeactivateAccount`(): kotlin.Boolean
     
     /**
+     * Checks which modes of QR code login this client supports to grant a
+     * login to a new client.
+     *
+     * This is meant for an existing client that is logged in. For a new
+     * client that wants to log in, use
+     * [`Client::check_qr_login_support()`] instead.
+     *
+     * Call this before offering to grant a login with a QR code, to only offer
+     * the supported modes to the user. For example, this avoids the
+     * [`HumanQrGrantLoginError::UnsupportedProtocol`] error when the
+     * authorization server doesn't support the device authorization grant.
+     *
+     * This returns [`QrCodeLoginSupport::Unsupported`] unless OAuth 2.0 was
+     * used to log in this client and the authorization server supports the
+     * device authorization grant. Otherwise, scanning a QR code is supported,
+     * and generating a QR code is supported if the homeserver supports
+     * creating rendezvous sessions.
+     *
+     * Returns an error if the support can't be fetched from the servers, so
+     * that it can be retried later.
+     *
+     * Granting a login also requires this device to have the private
+     * cross-signing keys, which is usually the case once it is verified. This
+     * isn't checked here, because it can change when this device is verified.
+     * Otherwise, granting a login fails with
+     * [`HumanQrGrantLoginError::MissingSecretsBackup`].
+     *
+     * [`HumanQrGrantLoginError::MissingSecretsBackup`]: crate::qr_code::HumanQrGrantLoginError::MissingSecretsBackup
+     * [`HumanQrGrantLoginError::UnsupportedProtocol`]: crate::qr_code::HumanQrGrantLoginError::UnsupportedProtocol
+     */
+    suspend fun `checkQrGrantLoginSupport`(): QrCodeLoginSupport
+    
+    /**
+     * Checks which modes of QR code login this client supports to log in.
+     *
+     * This is meant for a new client that isn't logged in yet. For an
+     * existing client that wants to grant a login to a new client, use
+     * [`Client::check_qr_grant_login_support()`] instead.
+     *
+     * Call this before offering to log in with a QR code, to only offer the
+     * supported modes to the user.
+     *
+     * Scanning a QR code is always supported, so this never returns
+     * [`QrCodeLoginSupport::Unsupported`]. Generating a QR code is supported
+     * if the homeserver supports creating rendezvous sessions.
+     *
+     * Returns an error if the support can't be fetched from the homeserver,
+     * so that it can be retried later.
+     */
+    suspend fun `checkQrLoginSupport`(): QrCodeLoginSupport
+    
+    /**
      * Clear all the non-critical caches for this Client instance.
      *
      * WARNING: This will clear all the caches, including the base store (state
@@ -8937,14 +9050,14 @@ public interface ClientInterface {
      */
     suspend fun `getMaxMediaUploadSize`(): kotlin.ULong
     
-    suspend fun `getMediaContent`(`mediaSource`: MediaSource): kotlin.ByteArray
+    suspend fun `getMediaContent`(`mediaSource`: MediaSource, `progressWatcher`: ProgressWatcher?): kotlin.ByteArray
     
     /**
      * Retrieves a media file from the media source
      *
      * Not available on Wasm platforms, due to lack of accessible file system.
      */
-    suspend fun `getMediaFile`(`mediaSource`: MediaSource, `filename`: kotlin.String?, `mimeType`: kotlin.String, `useCache`: kotlin.Boolean, `tempDir`: kotlin.String?): MediaFileHandle
+    suspend fun `getMediaFile`(`mediaSource`: MediaSource, `filename`: kotlin.String?, `mimeType`: kotlin.String, `useCache`: kotlin.Boolean, `tempDir`: kotlin.String?, `progressWatcher`: ProgressWatcher?): MediaFileHandle
     
     /**
      * Get the media previews timeline display policy currently stored in the
@@ -8953,6 +9066,14 @@ public interface ClientInterface {
     suspend fun `getMediaPreviewDisplayPolicy`(): MediaPreviews?
     
     suspend fun `getMediaThumbnail`(`mediaSource`: MediaSource, `width`: kotlin.ULong, `height`: kotlin.ULong, `animated`: kotlin.Boolean = false): kotlin.ByteArray
+    
+    /**
+     * Gets the rooms the current user shares with `user_id`.
+     *
+     * Pass the `next_batch` of a previous result as `from` to get the next
+     * batch, or `None` for the first one.
+     */
+    suspend fun `getMutualRooms`(`userId`: kotlin.String, `from`: kotlin.String?): MutualRooms
     
     suspend fun `getNotificationSettings`(): NotificationSettings
     
@@ -9057,9 +9178,9 @@ public interface ClientInterface {
     suspend fun `isLivekitRtcSupported`(): kotlin.Boolean
     
     /**
-     * Checks if the server supports login using a QR code.
+     * Checks if the server supports the mutual rooms API.
      */
-    suspend fun `isLoginWithQrCodeSupported`(): kotlin.Boolean
+    suspend fun `isMutualRoomsApiSupported`(): kotlin.Boolean
     
     /**
      * Checks if the server supports the Profiles sliding sync extension.
@@ -9732,6 +9853,17 @@ public interface ClientInterface {
     fun `userIdServerName`(): kotlin.String
     
     /**
+     * Checks if this client can grant a login to a new client by
+     * generating a QR code.
+     *
+     * This is only meant for an existing client that is logged in,
+     * despite its name. It is equivalent to checking whether
+     * [`Client::check_qr_grant_login_support()`] returns
+     * `QrCodeLoginSupport::ScanAndGenerate`.
+     */
+    suspend fun `isLoginWithQrCodeSupported`(): kotlin.Boolean
+    
+    /**
      * Adds a recently used emoji to the list and uploads the updated
      * `io.element.recent_emoji` content to the global account data.
      */
@@ -10057,6 +10189,96 @@ open class Client: Disposable, AutoCloseable, ClientInterface
     )
     }
     
+
+    
+    /**
+     * Checks which modes of QR code login this client supports to grant a
+     * login to a new client.
+     *
+     * This is meant for an existing client that is logged in. For a new
+     * client that wants to log in, use
+     * [`Client::check_qr_login_support()`] instead.
+     *
+     * Call this before offering to grant a login with a QR code, to only offer
+     * the supported modes to the user. For example, this avoids the
+     * [`HumanQrGrantLoginError::UnsupportedProtocol`] error when the
+     * authorization server doesn't support the device authorization grant.
+     *
+     * This returns [`QrCodeLoginSupport::Unsupported`] unless OAuth 2.0 was
+     * used to log in this client and the authorization server supports the
+     * device authorization grant. Otherwise, scanning a QR code is supported,
+     * and generating a QR code is supported if the homeserver supports
+     * creating rendezvous sessions.
+     *
+     * Returns an error if the support can't be fetched from the servers, so
+     * that it can be retried later.
+     *
+     * Granting a login also requires this device to have the private
+     * cross-signing keys, which is usually the case once it is verified. This
+     * isn't checked here, because it can change when this device is verified.
+     * Otherwise, granting a login fails with
+     * [`HumanQrGrantLoginError::MissingSecretsBackup`].
+     *
+     * [`HumanQrGrantLoginError::MissingSecretsBackup`]: crate::qr_code::HumanQrGrantLoginError::MissingSecretsBackup
+     * [`HumanQrGrantLoginError::UnsupportedProtocol`]: crate::qr_code::HumanQrGrantLoginError::UnsupportedProtocol
+     */
+    @Throws(ClientException::class)
+    @Suppress("ASSIGNED_BUT_NEVER_ACCESSED_VARIABLE")
+    override suspend fun `checkQrGrantLoginSupport`() : QrCodeLoginSupport {
+        return uniffiRustCallAsync(
+        callWithHandle { uniffiHandle ->
+            UniffiLib.uniffi_matrix_sdk_ffi_fn_method_client_check_qr_grant_login_support(
+                uniffiHandle,
+                
+            )
+        },
+        { future, callback, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_poll_rust_buffer(future, callback, continuation) },
+        { future, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_complete_rust_buffer(future, continuation).let { RustBufferQrCodeLoginSupport.create(it.capacity.toULong(), it.len.toULong(), it.data) } },
+        { future -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_free_rust_buffer(future) },
+        // lift function
+        { FfiConverterTypeQrCodeLoginSupport.lift(it) },
+        // Error FFI converter
+        ClientException.ErrorHandler,
+    )
+    }
+
+    
+    /**
+     * Checks which modes of QR code login this client supports to log in.
+     *
+     * This is meant for a new client that isn't logged in yet. For an
+     * existing client that wants to grant a login to a new client, use
+     * [`Client::check_qr_grant_login_support()`] instead.
+     *
+     * Call this before offering to log in with a QR code, to only offer the
+     * supported modes to the user.
+     *
+     * Scanning a QR code is always supported, so this never returns
+     * [`QrCodeLoginSupport::Unsupported`]. Generating a QR code is supported
+     * if the homeserver supports creating rendezvous sessions.
+     *
+     * Returns an error if the support can't be fetched from the homeserver,
+     * so that it can be retried later.
+     */
+    @Throws(ClientException::class)
+    @Suppress("ASSIGNED_BUT_NEVER_ACCESSED_VARIABLE")
+    override suspend fun `checkQrLoginSupport`() : QrCodeLoginSupport {
+        return uniffiRustCallAsync(
+        callWithHandle { uniffiHandle ->
+            UniffiLib.uniffi_matrix_sdk_ffi_fn_method_client_check_qr_login_support(
+                uniffiHandle,
+                
+            )
+        },
+        { future, callback, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_poll_rust_buffer(future, callback, continuation) },
+        { future, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_complete_rust_buffer(future, continuation).let { RustBufferQrCodeLoginSupport.create(it.capacity.toULong(), it.len.toULong(), it.data) } },
+        { future -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_free_rust_buffer(future) },
+        // lift function
+        { FfiConverterTypeQrCodeLoginSupport.lift(it) },
+        // Error FFI converter
+        ClientException.ErrorHandler,
+    )
+    }
 
     
     /**
@@ -10702,13 +10924,14 @@ open class Client: Disposable, AutoCloseable, ClientInterface
     
     @Throws(ClientException::class)
     @Suppress("ASSIGNED_BUT_NEVER_ACCESSED_VARIABLE")
-    override suspend fun `getMediaContent`(`mediaSource`: MediaSource) : kotlin.ByteArray {
+    override suspend fun `getMediaContent`(`mediaSource`: MediaSource, `progressWatcher`: ProgressWatcher?) : kotlin.ByteArray {
         return uniffiRustCallAsync(
         callWithHandle { uniffiHandle ->
             UniffiLib.uniffi_matrix_sdk_ffi_fn_method_client_get_media_content(
                 uniffiHandle,
                 
         FfiConverterTypeMediaSource.lower(`mediaSource`),
+        FfiConverterOptionalTypeProgressWatcher.lower(`progressWatcher`),
             )
         },
         { future, callback, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_poll_rust_buffer(future, callback, continuation) },
@@ -10729,7 +10952,7 @@ open class Client: Disposable, AutoCloseable, ClientInterface
      */
     @Throws(ClientException::class)
     @Suppress("ASSIGNED_BUT_NEVER_ACCESSED_VARIABLE")
-    override suspend fun `getMediaFile`(`mediaSource`: MediaSource, `filename`: kotlin.String?, `mimeType`: kotlin.String, `useCache`: kotlin.Boolean, `tempDir`: kotlin.String?) : MediaFileHandle {
+    override suspend fun `getMediaFile`(`mediaSource`: MediaSource, `filename`: kotlin.String?, `mimeType`: kotlin.String, `useCache`: kotlin.Boolean, `tempDir`: kotlin.String?, `progressWatcher`: ProgressWatcher?) : MediaFileHandle {
         return uniffiRustCallAsync(
         callWithHandle { uniffiHandle ->
             UniffiLib.uniffi_matrix_sdk_ffi_fn_method_client_get_media_file(
@@ -10740,6 +10963,7 @@ open class Client: Disposable, AutoCloseable, ClientInterface
         FfiConverterString.lower(`mimeType`),
         FfiConverterBoolean.lower(`useCache`),
         FfiConverterOptionalString.lower(`tempDir`),
+        FfiConverterOptionalTypeProgressWatcher.lower(`progressWatcher`),
             )
         },
         { future, callback, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_poll_u64(future, callback, continuation) },
@@ -10797,6 +11021,35 @@ open class Client: Disposable, AutoCloseable, ClientInterface
         { future -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_free_rust_buffer(future) },
         // lift function
         { FfiConverterByteArray.lift(it) },
+        // Error FFI converter
+        ClientException.ErrorHandler,
+    )
+    }
+
+    
+    /**
+     * Gets the rooms the current user shares with `user_id`.
+     *
+     * Pass the `next_batch` of a previous result as `from` to get the next
+     * batch, or `None` for the first one.
+     */
+    @Throws(ClientException::class)
+    @Suppress("ASSIGNED_BUT_NEVER_ACCESSED_VARIABLE")
+    override suspend fun `getMutualRooms`(`userId`: kotlin.String, `from`: kotlin.String?) : MutualRooms {
+        return uniffiRustCallAsync(
+        callWithHandle { uniffiHandle ->
+            UniffiLib.uniffi_matrix_sdk_ffi_fn_method_client_get_mutual_rooms(
+                uniffiHandle,
+                
+        FfiConverterString.lower(`userId`),
+        FfiConverterOptionalString.lower(`from`),
+            )
+        },
+        { future, callback, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_poll_rust_buffer(future, callback, continuation) },
+        { future, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_complete_rust_buffer(future, continuation) },
+        { future -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_free_rust_buffer(future) },
+        // lift function
+        { FfiConverterTypeMutualRooms.lift(it) },
         // Error FFI converter
         ClientException.ErrorHandler,
     )
@@ -11206,14 +11459,14 @@ open class Client: Disposable, AutoCloseable, ClientInterface
 
     
     /**
-     * Checks if the server supports login using a QR code.
+     * Checks if the server supports the mutual rooms API.
      */
     @Throws(ClientException::class)
     @Suppress("ASSIGNED_BUT_NEVER_ACCESSED_VARIABLE")
-    override suspend fun `isLoginWithQrCodeSupported`() : kotlin.Boolean {
+    override suspend fun `isMutualRoomsApiSupported`() : kotlin.Boolean {
         return uniffiRustCallAsync(
         callWithHandle { uniffiHandle ->
-            UniffiLib.uniffi_matrix_sdk_ffi_fn_method_client_is_login_with_qr_code_supported(
+            UniffiLib.uniffi_matrix_sdk_ffi_fn_method_client_is_mutual_rooms_api_supported(
                 uniffiHandle,
                 
             )
@@ -13451,6 +13704,36 @@ open class Client: Disposable, AutoCloseable, ClientInterface
 
     
     /**
+     * Checks if this client can grant a login to a new client by
+     * generating a QR code.
+     *
+     * This is only meant for an existing client that is logged in,
+     * despite its name. It is equivalent to checking whether
+     * [`Client::check_qr_grant_login_support()`] returns
+     * `QrCodeLoginSupport::ScanAndGenerate`.
+     */
+    @Throws(ClientException::class)
+    @Suppress("ASSIGNED_BUT_NEVER_ACCESSED_VARIABLE")
+    override suspend fun `isLoginWithQrCodeSupported`() : kotlin.Boolean {
+        return uniffiRustCallAsync(
+        callWithHandle { uniffiHandle ->
+            UniffiLib.uniffi_matrix_sdk_ffi_fn_method_client_is_login_with_qr_code_supported(
+                uniffiHandle,
+                
+            )
+        },
+        { future, callback, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_poll_i8(future, callback, continuation) },
+        { future, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_complete_i8(future, continuation) },
+        { future -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_free_i8(future) },
+        // lift function
+        { FfiConverterBoolean.lift(it) },
+        // Error FFI converter
+        ClientException.ErrorHandler,
+    )
+    }
+
+    
+    /**
      * Adds a recently used emoji to the list and uploads the updated
      * `io.element.recent_emoji` content to the global account data.
      */
@@ -13838,7 +14121,10 @@ public interface ClientBuilderInterface {
      * notification process for example.
      *
      * It disables the Event Cache and the Latest Events, see
-     * [`matrix_sdk::ClientBuilder::with_event_cache`].
+     * [`matrix_sdk::ClientBuilder::with_event_cache`]. With a SQLite store,
+     * it also stops existing databases from being converted to incremental
+     * auto-vacuum, see
+     * `matrix_sdk_sqlite::SqliteStoreConfig::convert_to_incremental_auto_vacuum`.
      */
     fun `systemIsMemoryConstrained`(): ClientBuilder
     
@@ -14441,7 +14727,10 @@ open class ClientBuilder: Disposable, AutoCloseable, ClientBuilderInterface
      * notification process for example.
      *
      * It disables the Event Cache and the Latest Events, see
-     * [`matrix_sdk::ClientBuilder::with_event_cache`].
+     * [`matrix_sdk::ClientBuilder::with_event_cache`]. With a SQLite store,
+     * it also stops existing databases from being converted to incremental
+     * auto-vacuum, see
+     * `matrix_sdk_sqlite::SqliteStoreConfig::convert_to_incremental_auto_vacuum`.
      */override fun `systemIsMemoryConstrained`(): ClientBuilder {
             return FfiConverterTypeClientBuilder.lift(
     callWithHandle {
@@ -15279,11 +15568,12 @@ public interface EncryptionInterface {
     fun `backupStateListener`(`listener`: BackupStateListener): TaskHandle
     
     /**
-     * Build a fresh dehydrated device, encrypt it with the supplied pickle
-     * key, and upload it to the homeserver. Returns the new device ID.
+     * Build a fresh dehydrated device, encrypt it with the supplied
+     * dehydration key, and upload it to the homeserver. Returns the new device
+     * ID.
      *
-     * The pickle key is a 32-byte secret, base64 encoded. Callers are
-     * responsible for storing the pickle key safely (typically in Secret
+     * The dehydration key is a 32-byte secret, base64 encoded. Callers are
+     * responsible for storing the dehydration key safely (typically in Secret
      * Storage via [`Encryption::start_dehydrated_devices`]).
      */
     suspend fun `createDehydratedDevice`(`displayName`: kotlin.String?, `pickleKey`: kotlin.String): kotlin.String
@@ -15413,8 +15703,9 @@ public interface EncryptionInterface {
     suspend fun `resetRecoveryKey`(): kotlin.String
     
     /**
-     * Start using dehydrated devices for this client, resolving the pickle key
-     * through Secret Storage and scheduling weekly rotation.
+     * Start using dehydrated devices for this client, resolving the
+     * dehydration key through Secret Storage and scheduling weekly
+     * rotation.
      *
      * The Rust-side copy of the recovery key is zeroized after Secret Storage
      * has been unlocked; the caller keeps responsibility for the string it
@@ -15629,11 +15920,12 @@ open class Encryption: Disposable, AutoCloseable, EncryptionInterface
 
     
     /**
-     * Build a fresh dehydrated device, encrypt it with the supplied pickle
-     * key, and upload it to the homeserver. Returns the new device ID.
+     * Build a fresh dehydrated device, encrypt it with the supplied
+     * dehydration key, and upload it to the homeserver. Returns the new device
+     * ID.
      *
-     * The pickle key is a 32-byte secret, base64 encoded. Callers are
-     * responsible for storing the pickle key safely (typically in Secret
+     * The dehydration key is a 32-byte secret, base64 encoded. Callers are
+     * responsible for storing the dehydration key safely (typically in Secret
      * Storage via [`Encryption::start_dehydrated_devices`]).
      */
     @Throws(DehydratedDeviceException::class)
@@ -16178,8 +16470,9 @@ open class Encryption: Disposable, AutoCloseable, EncryptionInterface
 
     
     /**
-     * Start using dehydrated devices for this client, resolving the pickle key
-     * through Secret Storage and scheduling weekly rotation.
+     * Start using dehydrated devices for this client, resolving the
+     * dehydration key through Secret Storage and scheduling weekly
+     * rotation.
      *
      * The Rust-side copy of the recovery key is zeroized after Secret Storage
      * has been unlocked; the caller keeps responsibility for the string it
@@ -25136,6 +25429,29 @@ public interface RoomInterface {
      */
     suspend fun `subscribeToKnockRequests`(`listener`: KnockRequestsListener): TaskHandle
     
+    /**
+     * Subscribe to the updates of this room's members.
+     *
+     * The listener is called whenever something happened that may change the
+     * members returned by [`Room::members_no_sync`]:
+     *
+     * - an `m.room.member` state event is received in a sync response,
+     * - an `m.room.power_levels` state event is received in a sync response,
+     * as it changes the members' power levels and roles,
+     * - the global profile of one of the members changes,
+     * - the whole list of members is reloaded from the homeserver.
+     *
+     * The listener carries no payload: the members should be reloaded with
+     * [`Room::members_no_sync`] when it is called. A reload may find that
+     * nothing changed.
+     *
+     * This is a simple substitution for the lack of a reactive room members
+     * API.
+     *
+     * Use the returned [`TaskHandle`] to cancel the subscription.
+     */
+    fun `subscribeToMembersUpdates`(`listener`: RoomMembersUpdatesListener): TaskHandle
+    
     fun `subscribeToRoomInfoUpdates`(`listener`: RoomInfoListener): TaskHandle
     
     /**
@@ -27747,6 +28063,41 @@ open class Room: Disposable, AutoCloseable, RoomInterface
         ClientException.ErrorHandler,
     )
     }
+
+    
+    /**
+     * Subscribe to the updates of this room's members.
+     *
+     * The listener is called whenever something happened that may change the
+     * members returned by [`Room::members_no_sync`]:
+     *
+     * - an `m.room.member` state event is received in a sync response,
+     * - an `m.room.power_levels` state event is received in a sync response,
+     * as it changes the members' power levels and roles,
+     * - the global profile of one of the members changes,
+     * - the whole list of members is reloaded from the homeserver.
+     *
+     * The listener carries no payload: the members should be reloaded with
+     * [`Room::members_no_sync`] when it is called. A reload may find that
+     * nothing changed.
+     *
+     * This is a simple substitution for the lack of a reactive room members
+     * API.
+     *
+     * Use the returned [`TaskHandle`] to cancel the subscription.
+     */override fun `subscribeToMembersUpdates`(`listener`: RoomMembersUpdatesListener): TaskHandle {
+            return FfiConverterTypeTaskHandle.lift(
+    callWithHandle {
+    uniffiRustCall() { _status ->
+    UniffiLib.uniffi_matrix_sdk_ffi_fn_method_room_subscribe_to_members_updates(
+        it,
+        
+        FfiConverterTypeRoomMembersUpdatesListener.lower(`listener`),_status)
+}
+    }
+    )
+    }
+    
 
     override fun `subscribeToRoomInfoUpdates`(`listener`: RoomInfoListener): TaskHandle {
             return FfiConverterTypeTaskHandle.lift(
@@ -36414,16 +36765,6 @@ public interface SqliteStoreBuilderInterface {
      */
     fun `poolMaxSize`(`poolMaxSize`: kotlin.UInt?): SqliteStoreBuilder
     
-    /**
-     * Tell the client that the system is memory constrained, like in a
-     * push notification process for example.
-     *
-     * So far, at the time of writing (2025-04-07), it changes the defaults
-     * of [`SqliteStoreConfig`]. Please check
-     * [`SqliteStoreConfig::with_low_memory_config`].
-     */
-    fun `systemIsMemoryConstrained`(): SqliteStoreBuilder
-    
     companion object
 }
 
@@ -36684,27 +37025,6 @@ open class SqliteStoreBuilder: Disposable, AutoCloseable, SqliteStoreBuilderInte
         it,
         
         FfiConverterOptionalUInt.lower(`poolMaxSize`),_status)
-}
-    }
-    )
-    }
-    
-
-    
-    /**
-     * Tell the client that the system is memory constrained, like in a
-     * push notification process for example.
-     *
-     * So far, at the time of writing (2025-04-07), it changes the defaults
-     * of [`SqliteStoreConfig`]. Please check
-     * [`SqliteStoreConfig::with_low_memory_config`].
-     */override fun `systemIsMemoryConstrained`(): SqliteStoreBuilder {
-            return FfiConverterTypeSqliteStoreBuilder.lift(
-    callWithHandle {
-    uniffiRustCall() { _status ->
-    UniffiLib.uniffi_matrix_sdk_ffi_fn_method_sqlitestorebuilder_system_is_memory_constrained(
-        it,
-        _status)
 }
     }
     )
@@ -45149,6 +45469,61 @@ public object FfiConverterTypeMsgLikeContent: FfiConverterRustBuffer<MsgLikeCont
 
 
 
+/**
+ * A batch of the rooms the current user shares with another user.
+ */
+data class MutualRooms (
+    /**
+     * The total number of shared rooms, across all batches.
+     */
+    var `count`: kotlin.ULong
+    , 
+    /**
+     * The IDs of the shared rooms in this batch.
+     */
+    var `joined`: List<kotlin.String>
+    , 
+    /**
+     * The token to pass as `from` to get the next batch, if there is one.
+     */
+    var `nextBatch`: kotlin.String?
+    
+){
+    
+
+    
+
+    
+    companion object
+}
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypeMutualRooms: FfiConverterRustBuffer<MutualRooms> {
+    override fun read(buf: ByteBuffer): MutualRooms {
+        return MutualRooms(
+            FfiConverterULong.read(buf),
+            FfiConverterSequenceString.read(buf),
+            FfiConverterOptionalString.read(buf),
+        )
+    }
+
+    override fun allocationSize(value: MutualRooms) = (
+            FfiConverterULong.allocationSize(value.`count`) +
+            FfiConverterSequenceString.allocationSize(value.`joined`) +
+            FfiConverterOptionalString.allocationSize(value.`nextBatch`)
+    )
+
+    override fun write(value: MutualRooms, buf: ByteBuffer) {
+            FfiConverterULong.write(value.`count`, buf)
+            FfiConverterSequenceString.write(value.`joined`, buf)
+            FfiConverterOptionalString.write(value.`nextBatch`, buf)
+    }
+}
+
+
+
 data class NoticeMessageContent (
     var `body`: kotlin.String
     , 
@@ -48936,8 +49311,8 @@ public object FfiConverterTypeSpaceRoom: FfiConverterRustBuffer<SpaceRoom> {
  */
 data class StartDehydratedDevicesSettings (
     /**
-     * Force generation of a fresh random pickle key on start, replacing any
-     * existing entry in Secret Storage and the local cache.
+     * Force generation of a fresh random dehydration key on start, replacing
+     * any existing entry in Secret Storage and the local cache.
      */
     var `createNewKey`: kotlin.Boolean = false 
     , 
@@ -48948,7 +49323,7 @@ data class StartDehydratedDevicesSettings (
     var `rehydrate`: kotlin.Boolean = true 
     , 
     /**
-     * If `true`, the call becomes a no-op when no pickle key is cached
+     * If `true`, the call becomes a no-op when no dehydration key is cached
      * locally.
      */
     var `onlyIfKeyCached`: kotlin.Boolean = false 
@@ -53257,7 +53632,7 @@ sealed class DehydratedDeviceException(message: String): kotlin.Exception(messag
         class NotLoggedIn(message: String) : DehydratedDeviceException(message)
         
     /**
-     * The supplied base64-encoded pickle key did not decode to 32 bytes.
+     * The supplied base64-encoded dehydration key did not decode to 32 bytes.
      */
         class InvalidPickleKey(message: String) : DehydratedDeviceException(message)
         
@@ -53362,7 +53737,7 @@ sealed class DehydratedDeviceEvent {
     
     
     /**
-     * A pickle key was cached in the local crypto store.
+     * A dehydration key was cached in the local crypto store.
      */
     object KeyCached : DehydratedDeviceEvent()
     
@@ -72936,6 +73311,69 @@ public object FfiConverterTypeRoomListServiceSyncIndicatorListener: FfiConverter
 
 
 /**
+ * A listener for the updates of a room's members, registered with
+ * [`Room::subscribe_to_members_updates`].
+ */
+public interface RoomMembersUpdatesListener {
+    
+    fun `onUpdate`()
+    
+    companion object
+}
+
+
+
+// Put the implementation in an object so we don't pollute the top-level namespace
+internal object uniffiCallbackInterfaceRoomMembersUpdatesListener {
+    internal object `onUpdate`: UniffiCallbackInterfaceRoomMembersUpdatesListenerMethod0 {
+        override fun callback(`uniffiHandle`: Long,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,) {
+            val uniffiObj = FfiConverterTypeRoomMembersUpdatesListener.handleMap.get(uniffiHandle)
+            val makeCall = { ->
+                uniffiObj.`onUpdate`(
+                )
+            }
+            val writeReturn = { _: Unit -> Unit }
+            uniffiTraitInterfaceCall(uniffiCallStatus, makeCall, writeReturn)
+        }
+    }
+
+    internal object uniffiFree: UniffiCallbackInterfaceFree {
+        override fun callback(handle: Long) {
+            FfiConverterTypeRoomMembersUpdatesListener.handleMap.remove(handle)
+        }
+    }
+
+    internal object uniffiClone: UniffiCallbackInterfaceClone {
+        override fun callback(handle: Long): Long {
+            return FfiConverterTypeRoomMembersUpdatesListener.handleMap.clone(handle)
+        }
+    }
+
+    internal var vtable = UniffiVTableCallbackInterfaceRoomMembersUpdatesListener.UniffiByValue(
+        uniffiFree,
+        uniffiClone,
+        `onUpdate`,
+    )
+
+    // Registers the foreign callback with the Rust side.
+    // This method is generated for each callback interface.
+    internal fun register(lib: UniffiLib) {
+        lib.uniffi_matrix_sdk_ffi_fn_init_callback_vtable_roommembersupdateslistener(vtable)
+    }
+}
+
+/**
+ * The ffiConverter which transforms the Callbacks in to handles to pass to Rust.
+ *
+ * @suppress
+ */
+public object FfiConverterTypeRoomMembersUpdatesListener: FfiConverterCallbackInterface<RoomMembersUpdatesListener>()
+
+
+
+
+
+/**
  * A listener for the message-like events of a single type, registered with
  * [`Room::subscribe_to_message_like_events`].
  */
@@ -79908,6 +80346,8 @@ public object FfiConverterMapTypeTagNameTypeTagInfo: FfiConverterRustBuffer<Map<
 
 public typealias Timestamp = kotlin.ULong
 public typealias FfiConverterTypeTimestamp = FfiConverterULong
+
+
 
 
 
