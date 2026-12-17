@@ -14,9 +14,9 @@ afterEvaluate {
         }
         publications {
             release(MavenPublication) {
-                groupId PUBLISH_GROUP_ID
-                artifactId PUBLISH_ARTIFACT_ID
-                version PUBLISH_VERSION
+                groupId = PUBLISH_GROUP_ID
+                artifactId = PUBLISH_ARTIFACT_ID
+                version = PUBLISH_VERSION
 
                 if (project.plugins.findPlugin("com.android.library")) {
                     from components.release
@@ -53,7 +53,8 @@ afterEvaluate {
     }
 }
 
-nexusPublishing {
+// The nexusPublishing extension is declared in the root project (see scripts/publish-root.gradle)
+rootProject.nexusPublishing {
     useStaging.convention(project.provider {
         !PUBLISH_VERSION.endsWith("-SNAPSHOT")
     })

@@ -1,8 +1,8 @@
 import Dependencies
 
 plugins {
+    // Kotlin support is built into AGP 9, so the org.jetbrains.kotlin.android plugin is not needed anymore
     id 'com.android.library'
-    id 'org.jetbrains.kotlin.android'
 }
 
 ext {
@@ -15,31 +15,35 @@ ext {
 apply from: "${rootDir}/scripts/publish-module.gradle"
 
 android {
-    namespace 'org.matrix.rustcomponents.sdk.crypto'
+    namespace = 'org.matrix.rustcomponents.sdk.crypto'
 
-    compileSdk ConfigurationData.compileSdk
+    compileSdk = ConfigurationData.compileSdk
 
     defaultConfig {
-        minSdk ConfigurationData.minSdk
-        targetSdk ConfigurationData.targetSdk
-        versionName ConfigurationData.versionNameCrypto
+        minSdk = ConfigurationData.minSdk
+        targetSdk = ConfigurationData.targetSdk
+        versionName = ConfigurationData.versionNameCrypto
 
-        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         consumerProguardFiles "consumer-rules.pro"
     }
 
     buildTypes {
         release {
-            minifyEnabled false
+            minifyEnabled = false
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
     }
     compileOptions {
-        sourceCompatibility JavaVersion.VERSION_1_8
-        targetCompatibility JavaVersion.VERSION_1_8
+        sourceCompatibility = JavaVersion.VERSION_1_8
+        targetCompatibility = JavaVersion.VERSION_1_8
     }
-    kotlinOptions {
-        jvmTarget = '1.8'
+
+    // AGP 9 only creates the software component used by scripts/publish-module.gradle when it is requested
+    publishing {
+        singleVariant('release') {
+            withSourcesJar()
+        }
     }
 }
 
