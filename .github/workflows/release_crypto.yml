@@ -137,9 +137,12 @@ jobs:
           retention-days: 7
 
   release_library:
-    name: "Release SDK Library"
+    name: "Release Crypto Library"
     needs: build_targets
     runs-on: ubuntu-26.04
+    permissions: {
+      contents: 'write', # Needed for creating a release
+    }
 
     concurrency:
       group: ${{ github.ref }}-${{ github.job }}
@@ -149,7 +152,7 @@ jobs:
       - name: Checkout this repo
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          persist-credentials: false
+          persist-credentials: true # Needed to push the commit with the updated library
 
       - name: Configure git user
         run: |
@@ -209,7 +212,7 @@ jobs:
         if: success() || failure()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: sdk-android-release
+          name: crypto-android-release
           if-no-files-found: error
-          path: ./sdk/sdk-android/build/**/*.aar
+          path: ./crypto/crypto-android/build/**/*.aar
           retention-days: 7
