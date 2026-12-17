@@ -1,0 +1,44 @@
+name: Build
+
+# Builds the Gradle modules on every pull request, so that dependency and tooling upgrades
+# (Gradle, AGP, Kotlin, libraries) are checked before being merged.
+# It uses the Kotlin bindings committed in the repository, without the native libraries, so
+# it does not check the Rust build: only the release workflows do that.
+
+on:
+  pull_request: { }
+  push:
+    branches: [ main ]
+
+permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build the Gradle modules
+    runs-on: ubuntu-26.04
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout this repo
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+          # Cache the Gradle dependencies, to avoid downloading them from Maven Central on every run (and being rate limited)
+          cache: 'gradle'
+
+      # The Android SDK preinstalled on the runner image is used.
+      # Publishing to the local `Dist` repository (see scripts/publish-module.gradle) checks the
+      # publication configuration too, without signing or uploading anything.
+      - name: Build and publish locally
+        run: ./gradlew --warning-mode all assembleRelease :sdk:sdk-jvm:build :crypto:crypto-jvm:build publishAllPublicationsToDistRepository
