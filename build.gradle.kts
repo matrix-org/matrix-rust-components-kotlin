@@ -9,7 +9,6 @@ buildscript {
 
 plugins {
     id("com.android.library") version DependenciesVersions.androidGradlePlugin apply false
-    id("org.jetbrains.kotlin.android") version DependenciesVersions.kotlin apply false
     id("org.jetbrains.kotlin.jvm") version DependenciesVersions.kotlin apply false
     id("io.github.gradle-nexus.publish-plugin") version DependenciesVersions.nexusPublishGradlePlugin
 }
