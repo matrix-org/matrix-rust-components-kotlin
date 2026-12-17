@@ -250,6 +250,8 @@ jobs:
         with:
           java-version: '17'
           distribution: 'temurin'
+          # Cache the Gradle dependencies, to avoid downloading them from Maven Central on every run (and being rate limited)
+          cache: 'gradle'
 
       - name: Install android sdk
         uses: malinskiy/action-android/install-sdk@fa103ef30331e95f266418a6a97e98f61f626887 # v0.1.7
