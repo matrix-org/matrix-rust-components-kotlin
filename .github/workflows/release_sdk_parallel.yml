@@ -19,7 +19,7 @@ jobs:
       matrix:
         target: [ "aarch64-linux-android", "armv7-linux-androideabi", "i686-linux-android", "x86_64-linux-android" ]
     name: "Build Rust target: ${{ matrix.target }}"
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     env:
       NDK_VERSION: 29.0.14206865
       # This is a workaround needed to link .so libraries with stripped debug symbols to the extracted debug symbols
@@ -177,7 +177,7 @@ jobs:
   release_library:
     name: "Release SDK Library"
     needs: build_targets
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     permissions: {
       contents: 'write', # Needed for creating a release
     }
@@ -259,7 +259,7 @@ jobs:
     name: "Upload debug info to Sentry"
     # Runs last, in its own job, so a Sentry failure doesn't affect the release
     needs: release_library
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     permissions: {}
 
     steps:

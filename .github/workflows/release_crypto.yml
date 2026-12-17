@@ -19,7 +19,7 @@ jobs:
       matrix:
         target: [ "aarch64-linux-android", "armv7-linux-androideabi", "i686-linux-android", "x86_64-linux-android" ]
     name: "Build Rust target: ${{ matrix.target }}"
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     env:
       NDK_VERSION: 29.0.14206865
     outputs:
@@ -139,7 +139,7 @@ jobs:
   release_library:
     name: "Release SDK Library"
     needs: build_targets
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
 
     concurrency:
       group: ${{ github.ref }}-${{ github.job }}

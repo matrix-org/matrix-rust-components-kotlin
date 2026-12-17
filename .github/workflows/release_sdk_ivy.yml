@@ -19,7 +19,7 @@ permissions: {}
 jobs:
   prepare:
     name: "Compute release parameters"
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     outputs:
       version: ${{ steps.params.outputs.version }}
       rust_ref: ${{ steps.params.outputs.rust_ref }}
@@ -55,7 +55,7 @@ jobs:
       matrix:
         target: [ "aarch64-linux-android", "armv7-linux-androideabi", "i686-linux-android", "x86_64-linux-android" ]
     name: "Build Rust target: ${{ matrix.target }}"
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     env:
       NDK_VERSION: 29.0.14206865
       # This is a workaround needed to link .so libraries with stripped debug symbols to the extracted debug symbols
@@ -213,7 +213,7 @@ jobs:
   release_library:
     name: "Create GitHub release"
     needs: [prepare, build_targets]
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     permissions:
       contents: write # Needed for pushing the version bump and creating a release
 
@@ -309,7 +309,7 @@ jobs:
   update_element_x_android:
     name: "Open or update the Element X Android PR"
     needs: [prepare, build_targets, release_library]
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     permissions: {}
 
     concurrency:
@@ -335,7 +335,7 @@ jobs:
     name: "Upload debug info to Sentry"
     # Runs last, in its own job, so a Sentry failure doesn't affect the release
     needs: [release_library, update_element_x_android]
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     permissions: {}
 
     steps:
