@@ -84,12 +84,12 @@ import uniffi.matrix_sdk_crypto.FfiConverterTypeCollectStrategy
 import uniffi.matrix_sdk_crypto.FfiConverterTypeDecryptionSettings
 import uniffi.matrix_sdk_crypto.FfiConverterTypeIdentityState
 import uniffi.matrix_sdk_crypto.FfiConverterTypeQrCodeIntent
-import uniffi.matrix_sdk_crypto.FfiConverterTypeRawX509Signature
 import uniffi.matrix_sdk_crypto.FfiConverterTypeUtdCause
+import uniffi.matrix_sdk_crypto.FfiConverterTypeX509SignatureScheme
 import uniffi.matrix_sdk_crypto.IdentityState
 import uniffi.matrix_sdk_crypto.QrCodeIntent
-import uniffi.matrix_sdk_crypto.RawX509Signature
 import uniffi.matrix_sdk_crypto.UtdCause
+import uniffi.matrix_sdk_crypto.X509SignatureScheme
 import uniffi.matrix_sdk_sqlite.Base64Variant
 import uniffi.matrix_sdk_sqlite.FfiConverterTypeBase64Variant
 import uniffi.matrix_sdk_ui.EventItemOrigin
@@ -145,8 +145,8 @@ import uniffi.matrix_sdk_crypto.RustBuffer as RustBufferCollectStrategy
 import uniffi.matrix_sdk_crypto.RustBuffer as RustBufferDecryptionSettings
 import uniffi.matrix_sdk_crypto.RustBuffer as RustBufferIdentityState
 import uniffi.matrix_sdk_crypto.RustBuffer as RustBufferQrCodeIntent
-import uniffi.matrix_sdk_crypto.RustBuffer as RustBufferRawX509Signature
 import uniffi.matrix_sdk_crypto.RustBuffer as RustBufferUtdCause
+import uniffi.matrix_sdk_crypto.RustBuffer as RustBufferX509SignatureScheme
 import uniffi.matrix_sdk_sqlite.RustBuffer as RustBufferBase64Variant
 import uniffi.matrix_sdk_ui.RustBuffer as RustBufferEventItemOrigin
 import uniffi.matrix_sdk_ui.RustBuffer as RustBufferLatestEventValueLocalState
@@ -990,13 +990,13 @@ internal interface UniffiCallbackInterfaceWidgetCapabilitiesProviderMethod0 : co
     fun callback(`uniffiHandle`: Long,`capabilities`: RustBuffer.ByValue,`uniffiFutureCallback`: UniffiForeignFutureCompleteRustBuffer,`uniffiCallbackData`: Long,`uniffiOutDroppedCallback`: UniffiForeignFutureDroppedCallbackStruct,)
 }
 internal interface UniffiCallbackInterfaceRawX509SignerMethod0 : com.sun.jna.Callback {
-    fun callback(`uniffiHandle`: Long,`message`: RustBuffer.ByValue,`uniffiOutReturn`: RustBufferRawX509Signature,uniffiCallStatus: UniffiRustCallStatus,)
+    fun callback(`uniffiHandle`: Long,`signingUserId`: RustBuffer.ByValue,`message`: RustBuffer.ByValue,`uniffiFutureCallback`: UniffiForeignFutureCompleteRustBuffer,`uniffiCallbackData`: Long,`uniffiOutDroppedCallback`: UniffiForeignFutureDroppedCallbackStruct,)
 }
 internal interface UniffiCallbackInterfaceRawX509SignerMethod1 : com.sun.jna.Callback {
     fun callback(`uniffiHandle`: Long,`uniffiOutReturn`: LongByReference,uniffiCallStatus: UniffiRustCallStatus,)
 }
 internal interface UniffiCallbackInterfaceRawX509VerifierMethod0 : com.sun.jna.Callback {
-    fun callback(`uniffiHandle`: Long,`message`: RustBuffer.ByValue,`sig`: RustBufferRawX509Signature.ByValue,`uniffiOutReturn`: ByteByReference,uniffiCallStatus: UniffiRustCallStatus,)
+    fun callback(`uniffiHandle`: Long,`message`: RustBuffer.ByValue,`sig`: RustBuffer.ByValue,`uniffiOutReturn`: ByteByReference,uniffiCallStatus: UniffiRustCallStatus,)
 }
 @Structure.FieldOrder("uniffiFree", "uniffiClone", "onChange")
 internal open class UniffiVTableCallbackInterfaceAccountDataListener(
@@ -2254,6 +2254,8 @@ internal object IntegrityCheckingUniffiLib {
     external fun uniffi_matrix_sdk_ffi_checksum_func_database_contains_secrets_bundle(
     ): Int
     external fun uniffi_matrix_sdk_ffi_checksum_func_json_string_contains_secrets_bundle(
+    ): Int
+    external fun uniffi_matrix_sdk_ffi_checksum_func_x509_cert_matches_user_id(
     ): Int
     external fun uniffi_matrix_sdk_ffi_checksum_func_enable_sentry_logging(
     ): Int
@@ -4126,8 +4128,8 @@ internal object UniffiLib {
     ): Unit
     external fun uniffi_matrix_sdk_ffi_fn_init_callback_vtable_rawx509signer(`vtable`: UniffiVTableCallbackInterfaceRawX509Signer,
     ): Unit
-    external fun uniffi_matrix_sdk_ffi_fn_method_rawx509signer_sign(`ptr`: Long,`message`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
-    ): RustBufferRawX509Signature.ByValue
+    external fun uniffi_matrix_sdk_ffi_fn_method_rawx509signer_sign(`ptr`: Long,`signingUserId`: RustBuffer.ByValue,`message`: RustBuffer.ByValue,
+    ): Long
     external fun uniffi_matrix_sdk_ffi_fn_method_rawx509signer_validity_not_after(`ptr`: Long,uniffi_out_err: UniffiRustCallStatus, 
     ): Long
     external fun uniffi_matrix_sdk_ffi_fn_clone_rawx509verifier(`handle`: Long,uniffi_out_err: UniffiRustCallStatus, 
@@ -4136,7 +4138,7 @@ internal object UniffiLib {
     ): Unit
     external fun uniffi_matrix_sdk_ffi_fn_init_callback_vtable_rawx509verifier(`vtable`: UniffiVTableCallbackInterfaceRawX509Verifier,
     ): Unit
-    external fun uniffi_matrix_sdk_ffi_fn_method_rawx509verifier_verify(`ptr`: Long,`message`: RustBuffer.ByValue,`sig`: RustBufferRawX509Signature.ByValue,uniffi_out_err: UniffiRustCallStatus, 
+    external fun uniffi_matrix_sdk_ffi_fn_method_rawx509verifier_verify(`ptr`: Long,`message`: RustBuffer.ByValue,`sig`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
     ): Byte
     external fun uniffi_matrix_sdk_ffi_fn_clone_clientbuilder(`handle`: Long,uniffi_out_err: UniffiRustCallStatus, 
     ): Long
@@ -5398,6 +5400,8 @@ internal object UniffiLib {
     ): Long
     external fun uniffi_matrix_sdk_ffi_fn_func_json_string_contains_secrets_bundle(`bundle`: RustBuffer.ByValue,`backupInfo`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
     ): RustBuffer.ByValue
+    external fun uniffi_matrix_sdk_ffi_fn_func_x509_cert_matches_user_id(`userId`: RustBuffer.ByValue,`certificatePem`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
+    ): Byte
     external fun uniffi_matrix_sdk_ffi_fn_func_enable_sentry_logging(`enabled`: Byte,uniffi_out_err: UniffiRustCallStatus, 
     ): Unit
     external fun uniffi_matrix_sdk_ffi_fn_func_init_platform(`config`: RustBuffer.ByValue,`useLightweightTokioRuntime`: Byte,uniffi_out_err: UniffiRustCallStatus, 
@@ -5577,6 +5581,9 @@ private fun uniffiCheckApiChecksums(lib: IntegrityCheckingUniffiLib) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if ((lib.uniffi_matrix_sdk_ffi_checksum_func_json_string_contains_secrets_bundle() and 0xFFFF) != 44533) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_matrix_sdk_ffi_checksum_func_x509_cert_matches_user_id() and 0xFFFF) != 26414) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if ((lib.uniffi_matrix_sdk_ffi_checksum_func_enable_sentry_logging() and 0xFFFF) != 25711) {
@@ -6149,13 +6156,13 @@ private fun uniffiCheckApiChecksums(lib: IntegrityCheckingUniffiLib) {
     if ((lib.uniffi_matrix_sdk_ffi_checksum_method_mediafilehandle_persist() and 0xFFFF) != 65270) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
-    if ((lib.uniffi_matrix_sdk_ffi_checksum_method_rawx509signer_sign() and 0xFFFF) != 31874) {
+    if ((lib.uniffi_matrix_sdk_ffi_checksum_method_rawx509signer_sign() and 0xFFFF) != 24989) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if ((lib.uniffi_matrix_sdk_ffi_checksum_method_rawx509signer_validity_not_after() and 0xFFFF) != 29001) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
-    if ((lib.uniffi_matrix_sdk_ffi_checksum_method_rawx509verifier_verify() and 0xFFFF) != 41140) {
+    if ((lib.uniffi_matrix_sdk_ffi_checksum_method_rawx509verifier_verify() and 0xFFFF) != 35629) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if ((lib.uniffi_matrix_sdk_ffi_checksum_method_clientbuilder_auto_enable_backups() and 0xFFFF) != 3029) {
@@ -24141,10 +24148,13 @@ public interface RawX509Signer {
     /**
      * Create a signature for the given message using our private key
      *
-     * Note: the matrix-rust-sdk implementation supports asynchronous signing,
-     * but (for now) in this FFI we only support synchronous.
+     * # Arguments
+     *
+     * * `signing_user_id`: The user we are signing for. Can be used by
+     * implementations to check that we have a valid certificate.
+     * * `message`: The message to be signed.
      */
-    fun `sign`(`message`: kotlin.ByteArray): RawX509Signature
+    suspend fun `sign`(`signingUserId`: kotlin.String, `message`: kotlin.ByteArray): RawX509Signature
     
     /**
      * Return the "not after" time for the certificate's validity period as a
@@ -24264,22 +24274,33 @@ open class RawX509SignerImpl: Disposable, AutoCloseable, RawX509Signer
     /**
      * Create a signature for the given message using our private key
      *
-     * Note: the matrix-rust-sdk implementation supports asynchronous signing,
-     * but (for now) in this FFI we only support synchronous.
+     * # Arguments
+     *
+     * * `signing_user_id`: The user we are signing for. Can be used by
+     * implementations to check that we have a valid certificate.
+     * * `message`: The message to be signed.
      */
-    @Throws(ClientException::class)override fun `sign`(`message`: kotlin.ByteArray): RawX509Signature {
-            return FfiConverterTypeRawX509Signature.lift(
-    callWithHandle {
-    uniffiRustCallWithError(ClientException) { _status ->
-    UniffiLib.uniffi_matrix_sdk_ffi_fn_method_rawx509signer_sign(
-        it,
-        
-        FfiConverterByteArray.lower(`message`),_status)
-}
-    }
+    @Throws(ClientException::class)
+    @Suppress("ASSIGNED_BUT_NEVER_ACCESSED_VARIABLE")
+    override suspend fun `sign`(`signingUserId`: kotlin.String, `message`: kotlin.ByteArray) : RawX509Signature {
+        return uniffiRustCallAsync(
+        callWithHandle { uniffiHandle ->
+            UniffiLib.uniffi_matrix_sdk_ffi_fn_method_rawx509signer_sign(
+                uniffiHandle,
+                
+        FfiConverterString.lower(`signingUserId`),
+        FfiConverterByteArray.lower(`message`),
+            )
+        },
+        { future, callback, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_poll_rust_buffer(future, callback, continuation) },
+        { future, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_complete_rust_buffer(future, continuation) },
+        { future -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_free_rust_buffer(future) },
+        // lift function
+        { FfiConverterTypeRawX509Signature.lift(it) },
+        // Error FFI converter
+        ClientException.ErrorHandler,
     )
     }
-    
 
     
     /**
@@ -24318,19 +24339,37 @@ open class RawX509SignerImpl: Disposable, AutoCloseable, RawX509Signer
 // Put the implementation in an object so we don't pollute the top-level namespace
 internal object uniffiCallbackInterfaceRawX509Signer {
     internal object `sign`: UniffiCallbackInterfaceRawX509SignerMethod0 {
-        override fun callback(`uniffiHandle`: Long,`message`: RustBuffer.ByValue,`uniffiOutReturn`: RustBufferRawX509Signature,uniffiCallStatus: UniffiRustCallStatus,) {
+        override fun callback(`uniffiHandle`: Long,`signingUserId`: RustBuffer.ByValue,`message`: RustBuffer.ByValue,`uniffiFutureCallback`: UniffiForeignFutureCompleteRustBuffer,`uniffiCallbackData`: Long,`uniffiOutDroppedCallback`: UniffiForeignFutureDroppedCallbackStruct,) {
             val uniffiObj = FfiConverterTypeRawX509Signer.handleMap.get(uniffiHandle)
-            val makeCall = { ->
+            val makeCall = suspend { ->
                 uniffiObj.`sign`(
+                    FfiConverterString.lift(`signingUserId`),
                     FfiConverterByteArray.lift(`message`),
                 )
             }
-            val writeReturn = { value: RawX509Signature -> uniffiOutReturn.setValue(FfiConverterTypeRawX509Signature.lower(value)) }
-            uniffiTraitInterfaceCallWithError(
-                uniffiCallStatus,
+            val uniffiHandleSuccess = { returnValue: RawX509Signature ->
+                val uniffiResult = UniffiForeignFutureResultRustBuffer.UniffiByValue(
+                    FfiConverterTypeRawX509Signature.lower(returnValue),
+                    UniffiRustCallStatus.ByValue()
+                )
+                uniffiResult.write()
+                uniffiFutureCallback.callback(uniffiCallbackData, uniffiResult)
+            }
+            val uniffiHandleError = { callStatus: UniffiRustCallStatus.ByValue ->
+                uniffiFutureCallback.callback(
+                    uniffiCallbackData,
+                    UniffiForeignFutureResultRustBuffer.UniffiByValue(
+                        RustBuffer.ByValue(),
+                        callStatus,
+                    ),
+                )
+            }
+            uniffiTraitInterfaceCallAsyncWithError(
                 makeCall,
-                writeReturn,
-                { e: ClientException -> FfiConverterTypeClientError.lower(e) }
+                uniffiHandleSuccess,
+                uniffiHandleError,
+                { e: ClientException -> FfiConverterTypeClientError.lower(e) },
+                uniffiOutDroppedCallback
             )
         }
     }
@@ -24675,7 +24714,7 @@ open class RawX509VerifierImpl: Disposable, AutoCloseable, RawX509Verifier
 // Put the implementation in an object so we don't pollute the top-level namespace
 internal object uniffiCallbackInterfaceRawX509Verifier {
     internal object `verify`: UniffiCallbackInterfaceRawX509VerifierMethod0 {
-        override fun callback(`uniffiHandle`: Long,`message`: RustBuffer.ByValue,`sig`: RustBufferRawX509Signature.ByValue,`uniffiOutReturn`: ByteByReference,uniffiCallStatus: UniffiRustCallStatus,) {
+        override fun callback(`uniffiHandle`: Long,`message`: RustBuffer.ByValue,`sig`: RustBuffer.ByValue,`uniffiOutReturn`: ByteByReference,uniffiCallStatus: UniffiRustCallStatus,) {
             val uniffiObj = FfiConverterTypeRawX509Verifier.handleMap.get(uniffiHandle)
             val makeCall = { ->
                 uniffiObj.`verify`(
@@ -46856,6 +46895,63 @@ public object FfiConverterTypePusherIdentifiers: FfiConverterRustBuffer<PusherId
     override fun write(value: PusherIdentifiers, buf: ByteBuffer) {
             FfiConverterString.write(value.`pushkey`, buf)
             FfiConverterString.write(value.`appId`, buf)
+    }
+}
+
+
+
+/**
+ * A signature produced by a [`RawX509Signer`], or checked by a
+ * [`RawX509Verifier`].
+ */
+data class RawX509Signature (
+    /**
+     * The raw bytes of the signature.
+     */
+    var `signatureBytes`: kotlin.ByteArray
+    , 
+    /**
+     * The PEM-encoded certificate chain, starting with the device's own
+     * certificate, followed by intermediate certificates.
+     */
+    var `certificateChain`: kotlin.String
+    , 
+    /**
+     * The algorithm that the signer used to construct the signature.
+     */
+    var `signatureScheme`: X509SignatureScheme
+    
+){
+    
+
+    
+
+    
+    companion object
+}
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypeRawX509Signature: FfiConverterRustBuffer<RawX509Signature> {
+    override fun read(buf: ByteBuffer): RawX509Signature {
+        return RawX509Signature(
+            FfiConverterByteArray.read(buf),
+            FfiConverterString.read(buf),
+            FfiConverterTypeX509SignatureScheme.read(buf),
+        )
+    }
+
+    override fun allocationSize(value: RawX509Signature) = (
+            FfiConverterByteArray.allocationSize(value.`signatureBytes`) +
+            FfiConverterString.allocationSize(value.`certificateChain`) +
+            FfiConverterTypeX509SignatureScheme.allocationSize(value.`signatureScheme`)
+    )
+
+    override fun write(value: RawX509Signature, buf: ByteBuffer) {
+            FfiConverterByteArray.write(value.`signatureBytes`, buf)
+            FfiConverterString.write(value.`certificateChain`, buf)
+            FfiConverterTypeX509SignatureScheme.write(value.`signatureScheme`, buf)
     }
 }
 
@@ -80373,8 +80469,6 @@ public typealias FfiConverterTypeTimestamp = FfiConverterULong
 
 
 
-
-
 object RoomKeyImportExceptionExternalErrorHandler : UniffiRustCallStatusErrorHandler<RoomKeyImportException> {
     override fun lift(error_buf: RustBuffer.ByValue): RoomKeyImportException =
         uniffi.matrix_sdk.RoomKeyImportException.ErrorHandler.lift(
@@ -80385,6 +80479,8 @@ object RoomKeyImportExceptionExternalErrorHandler : UniffiRustCallStatusErrorHan
             }
         )
 }
+
+
 
 
 
@@ -80499,6 +80595,28 @@ object RoomKeyImportExceptionExternalErrorHandler : UniffiRustCallStatusErrorHan
         
         FfiConverterString.lower(`bundle`),
         FfiConverterOptionalString.lower(`backupInfo`),_status)
+}
+    )
+    }
+    
+
+        /**
+         * Parse the given PEM-encoded certificate, and determine if it matches the
+         * given User ID.
+         *
+         * Returns `false` for unparsable certificates.
+         *
+         * Everything after the first certificate in `certificate_pem` is ignored, so
+         * it is safe to pass a certificate chain.
+         */
+    @Throws(ClientException::class) fun `x509CertMatchesUserId`(`userId`: kotlin.String, `certificatePem`: kotlin.String): kotlin.Boolean {
+            return FfiConverterBoolean.lift(
+    uniffiRustCallWithError(ClientException) { _status ->
+    UniffiLib.uniffi_matrix_sdk_ffi_fn_func_x509_cert_matches_user_id(
+    
+        
+        FfiConverterString.lower(`userId`),
+        FfiConverterString.lower(`certificatePem`),_status)
 }
     )
     }

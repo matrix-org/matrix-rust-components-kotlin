@@ -1042,25 +1042,6 @@ public object FfiConverterString: FfiConverter<String, RustBuffer.ByValue> {
     }
 }
 
-/**
- * @suppress
- */
-public object FfiConverterByteArray: FfiConverterRustBuffer<ByteArray> {
-    override fun read(buf: ByteBuffer): ByteArray {
-        val len = buf.getInt()
-        val byteArr = ByteArray(len)
-        buf.get(byteArr)
-        return byteArr
-    }
-    override fun allocationSize(value: ByteArray): ULong {
-        return 4UL + value.size.toULong()
-    }
-    override fun write(value: ByteArray, buf: ByteBuffer) {
-        buf.putInt(value.size)
-        buf.put(value)
-    }
-}
-
 
 // This template implements a class for working with a Rust struct via a handle
 // to the live Rust struct on the other side of the FFI.
@@ -1839,65 +1820,6 @@ public object FfiConverterTypeDecryptionSettings: FfiConverterRustBuffer<Decrypt
 
     override fun write(value: DecryptionSettings, buf: ByteBuffer) {
             FfiConverterTypeTrustRequirement.write(value.`senderDeviceTrustRequirement`, buf)
-    }
-}
-
-
-
-/**
- * The object we receive from [`RawX509Signer`], and pass to
- * [`RawX509Verifier`].
- *
- * A simplified representation of the data in the signature object.
- */
-data class RawX509Signature (
-    /**
-     * The raw bytes of the signature.
-     */
-    var `signatureBytes`: kotlin.ByteArray
-    , 
-    /**
-     * The PEM-encoded certificate chain, starting with the device's own
-     * certificate, followed by intermediate certificates.
-     */
-    var `certificateChain`: kotlin.String
-    , 
-    /**
-     * The algorithm that the signer used to construct the signature.
-     */
-    var `signatureScheme`: X509SignatureScheme
-    
-){
-    
-
-    
-
-    
-    companion object
-}
-
-/**
- * @suppress
- */
-public object FfiConverterTypeRawX509Signature: FfiConverterRustBuffer<RawX509Signature> {
-    override fun read(buf: ByteBuffer): RawX509Signature {
-        return RawX509Signature(
-            FfiConverterByteArray.read(buf),
-            FfiConverterString.read(buf),
-            FfiConverterTypeX509SignatureScheme.read(buf),
-        )
-    }
-
-    override fun allocationSize(value: RawX509Signature) = (
-            FfiConverterByteArray.allocationSize(value.`signatureBytes`) +
-            FfiConverterString.allocationSize(value.`certificateChain`) +
-            FfiConverterTypeX509SignatureScheme.allocationSize(value.`signatureScheme`)
-    )
-
-    override fun write(value: RawX509Signature, buf: ByteBuffer) {
-            FfiConverterByteArray.write(value.`signatureBytes`, buf)
-            FfiConverterString.write(value.`certificateChain`, buf)
-            FfiConverterTypeX509SignatureScheme.write(value.`signatureScheme`, buf)
     }
 }
 
