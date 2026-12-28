@@ -115,18 +115,18 @@ fi
 
 if ${is_release}; then
   if [ "$gradle_module" = "sdk" ]; then
-    ./gradlew :sdk:sdk-android:assembleRelease
+    echo_and_exec ./gradlew :sdk:sdk-android:assembleRelease
     moveFunction "sdk/sdk-android/build/outputs/aar/sdk-android-release.aar"
   else
-    ./gradlew :crypto:crypto-android:assembleRelease
+    echo_and_exec ./gradlew :crypto:crypto-android:assembleRelease
     moveFunction "crypto/crypto-android/build/outputs/aar/crypto-android-release.aar"
   fi
 else
   if [ "$gradle_module" = "sdk" ]; then
-    ./gradlew :sdk:sdk-android:assembleDebug
+    echo_and_exec ./gradlew :sdk:sdk-android:assembleDebug
     moveFunction "sdk/sdk-android/build/outputs/aar/sdk-android-debug.aar"
   else
-    ./gradlew :crypto:crypto-android:assembleDebug
+    echo_and_exec ./gradlew :crypto:crypto-android:assembleDebug
     moveFunction "crypto/crypto-android/build/outputs/aar/crypto-android-debug.aar"
   fi
 fi
